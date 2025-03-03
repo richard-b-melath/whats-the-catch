@@ -7,3 +7,4 @@ langchain_google_genai==0.0.9
 openai==1.11.1
 tiktoken==0.6.0
 flask
+beautifulsoup4
