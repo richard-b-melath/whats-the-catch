@@ -9,7 +9,7 @@ export const READER_MUST_NOT =
 
 /** A company power, as opposed to something that merely happens. */
 export const POWER =
-  /\b(?:may|can|will|could|must|reserves?|right to|entitled|decide|necessary|won't)\b/i;
+  /\b(?:may|can|will|could|must|reserves?|right to|entitled|decide|necessary|won't)\b|'ll\b|\bby (?:\w+ or )?us\b/i;
 
 export const ANY_TIME: Adjustment = {
   pattern: /\bat any time\b(?!,? if\b)|\b(?:any|no|any or no) reason\b|\bwith or without cause\b/i,

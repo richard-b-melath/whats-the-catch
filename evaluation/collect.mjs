@@ -9,16 +9,18 @@ import { chromium } from '@playwright/test';
 
 const here = import.meta.dirname;
 const manifestPath = join(here, 'manifest.json');
-const { development } = JSON.parse(readFileSync(join(here, 'sources.json'), 'utf8'));
+const sources = Object.entries(
+  JSON.parse(readFileSync(join(here, 'sources.json'), 'utf8')),
+).flatMap(([set, list]) => list.map((source) => ({ set, ...source })));
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
 const wanted = process.argv.slice(2);
 mkdirSync(join(here, 'texts'), { recursive: true });
 
 const browser = await chromium.launch();
 await Promise.all(
-  development
+  sources
     .filter(({ id }) => wanted.length === 0 || wanted.includes(id))
-    .map(async ({ id, url }) => {
+    .map(async ({ id, url, set }) => {
       const page = await browser.newPage({ locale: 'en-US' });
       try {
         const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30_000 });
@@ -31,7 +33,7 @@ await Promise.all(
         }
         writeFileSync(join(here, 'texts', `${id}.txt`), text);
         manifest[id] = {
-          set: 'development',
+          set,
           url: page.url(),
           retrieved: new Date().toISOString().slice(0, 10),
           characters: text.length,

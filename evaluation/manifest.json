@@ -1,4 +1,39 @@
 {
+  "airbnb-terms": {
+    "set": "development",
+    "url": "https://www.airbnb.com/help/article/2908",
+    "retrieved": "2026-12-31",
+    "characters": 258016,
+    "sha256": "48fa89887397a245c14da952e068eae8dd88899e8b287356745174fb28c77cb8"
+  },
+  "bbc-terms": {
+    "set": "development",
+    "url": "https://www.bbc.co.uk/usingthebbc/terms-of-use/",
+    "retrieved": "2026-12-31",
+    "characters": 24120,
+    "sha256": "16b5c5d1d073b0fd9293adf506dfc92b0539855ea008f54308f686d55ef886fd"
+  },
+  "bumble-terms": {
+    "set": "held-out",
+    "url": "https://bumble.com/en/terms",
+    "retrieved": "2026-12-31",
+    "characters": 95022,
+    "sha256": "780ae7f09243a5d2fd0c1cca0e23d9ad347f0a8662047442357e6da76f53c3d0"
+  },
+  "coursera-terms": {
+    "set": "development",
+    "url": "https://www.coursera.org/about/terms",
+    "retrieved": "2026-12-31",
+    "characters": 60792,
+    "sha256": "35cbc62e8a6f99ae4bc48f2c396cf38ba892ababe2128dc04da6797c21067c8b"
+  },
+  "deliveroo-terms": {
+    "set": "held-out",
+    "url": "https://deliveroo.co.uk/legal",
+    "retrieved": "2026-12-31",
+    "characters": 163776,
+    "sha256": "074b4cfa9597840f9491ecd6046a21ea2e9f5edd5836152ff5eb8eddbeef1b98"
+  },
   "discord-terms": {
     "set": "development",
     "url": "https://discord.com/terms",
@@ -20,12 +55,33 @@
     "characters": 31022,
     "sha256": "e79b9db96ffc0a4ab5b2c9cbfb78a38a74e7c66b7ab7c3bda25b14b14c69953e"
   },
+  "evernote-terms": {
+    "set": "held-out",
+    "url": "https://evernote.com/legal/terms-of-service",
+    "retrieved": "2026-12-31",
+    "characters": 109747,
+    "sha256": "bbdf10f8185376a38217609f38dda98ff75dd2290a2e92355ccd3219d2b2e44e"
+  },
   "github-terms": {
     "set": "development",
     "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
     "retrieved": "2026-12-31",
     "characters": 45855,
     "sha256": "54c597d1f6f8c760967e6a173a1dbacd7c613dc9f30e6de810e3ca860158cf74"
+  },
+  "grammarly-terms": {
+    "set": "development",
+    "url": "https://www.grammarly.com/terms",
+    "retrieved": "2026-12-31",
+    "characters": 57288,
+    "sha256": "420e2a8ff0b08aa45f94a3168ee661b8c10a90711e016cf7ce2c3b2535780270"
+  },
+  "monzo-terms": {
+    "set": "development",
+    "url": "https://monzo.com/legal/terms-and-conditions",
+    "retrieved": "2026-12-31",
+    "characters": 36160,
+    "sha256": "d8f716776d15e3d2cd69c40e05c3ac89d4dc097b3d17e3eb8ab5fe839241c927"
   },
   "netflix-terms": {
     "set": "development",
@@ -34,12 +90,61 @@
     "characters": 19624,
     "sha256": "2836be2e1d3172a665c8fdb76a7b1d00ffc2634163d4c1dfc917378d8c324a20"
   },
+  "nytimes-terms": {
+    "set": "held-out",
+    "url": "https://help.nytimes.com/115014893428-Terms-of-Service",
+    "retrieved": "2026-12-31",
+    "characters": 58275,
+    "sha256": "0665d4e9a913e8f9c63c20e793087a6e9cc970264097a70449244a02499811b9"
+  },
+  "patreon-terms": {
+    "set": "held-out",
+    "url": "https://www.patreon.com/policy/legal",
+    "retrieved": "2026-12-31",
+    "characters": 47839,
+    "sha256": "9b560bd3841f96a0d4f2357fde0b9a97b8cc46597503db1eacbee03646bf064e"
+  },
+  "peloton-terms": {
+    "set": "development",
+    "url": "https://www.onepeloton.com/terms-of-service",
+    "retrieved": "2026-12-31",
+    "characters": 62340,
+    "sha256": "c028685c2bd51779d432c7c8e5b0651e8cac769c915aa715356755f7b36f592e"
+  },
+  "pinterest-terms": {
+    "set": "held-out",
+    "url": "https://policy.pinterest.com/en/terms-of-service",
+    "retrieved": "2026-12-31",
+    "characters": 32268,
+    "sha256": "14f90de3d37b6482df0cfd643accbe2fdf6874097ce2a04c65ca10429f33bd5e"
+  },
   "reddit-terms": {
     "set": "development",
     "url": "https://redditinc.com/policies/user-agreement",
     "retrieved": "2026-12-31",
     "characters": 52720,
     "sha256": "200b3525e6853b2fc1c653e349d6ded35ee1ada2afd2ff5873a30d1fb71bb39b"
+  },
+  "signal-terms": {
+    "set": "development",
+    "url": "https://signal.org/legal/",
+    "retrieved": "2026-12-31",
+    "characters": 13711,
+    "sha256": "c965cac3d8308b2635b75d05315172d94bacb6f54b4bfc53bcdc2d381e11e0c1"
+  },
+  "slack-terms": {
+    "set": "development",
+    "url": "https://slack.com/terms-of-service/user",
+    "retrieved": "2026-12-31",
+    "characters": 13739,
+    "sha256": "948eab0535a138345949c0b1dd5aefffd7ea178c821bb2d02ab455e3d8db4a30"
+  },
+  "snap-privacy": {
+    "set": "held-out",
+    "url": "https://values.snap.com/privacy/privacy-policy",
+    "retrieved": "2026-12-31",
+    "characters": 35811,
+    "sha256": "2aa5980f1e79e2e3316140eaf2e8d69d611dc99107d24e488c950a8da760cddd"
   },
   "spotify-terms": {
     "set": "development",
@@ -48,11 +153,60 @@
     "characters": 55286,
     "sha256": "4a60a085f451c1103785941376f3199403c4ea3d7b5f1ff34ac46aacffc14598"
   },
+  "steam-terms": {
+    "set": "development",
+    "url": "https://store.steampowered.com/subscriber_agreement/",
+    "retrieved": "2026-12-31",
+    "characters": 48183,
+    "sha256": "fc8c18449c7af754c1a8853b113882fcf03d940105f345e3125d624d16885457"
+  },
+  "strava-privacy": {
+    "set": "development",
+    "url": "https://www.strava.com/legal/privacy",
+    "retrieved": "2026-12-31",
+    "characters": 27162,
+    "sha256": "d0bdb3286d6a1dfc271a3796eb47b336bdc9ab3693a9445e58ab8ae855a6e382"
+  },
+  "tiktok-terms": {
+    "set": "held-out",
+    "url": "https://www.tiktok.com/legal/page/us/terms-of-service/en",
+    "retrieved": "2026-12-31",
+    "characters": 41580,
+    "sha256": "09f3494b590ecc72fd2159811680c769db927dacf426558d9b4b1fca51289f4a"
+  },
+  "tinder-terms": {
+    "set": "development",
+    "url": "https://policies.tinder.com/terms/intl/en/",
+    "retrieved": "2026-12-31",
+    "characters": 100528,
+    "sha256": "7c3e4ae412acbe549b81646070731b68dca4cc905832b10503c31a2dd1c039e9"
+  },
+  "tmobile-terms": {
+    "set": "development",
+    "url": "https://www.t-mobile.com/responsibility/legal/terms-and-conditions",
+    "retrieved": "2026-12-31",
+    "characters": 58404,
+    "sha256": "1d13d56bfd0778fc4cc27b31a2773effa66604e3237b2782eea5576a848b0b94"
+  },
+  "trainline-terms": {
+    "set": "held-out",
+    "url": "https://www.thetrainline.com/terms",
+    "retrieved": "2026-12-31",
+    "characters": 11303,
+    "sha256": "f1eeeff95829216b64ff9690843536fd38af33dbeb91502a22b9fadbae2aecaf"
+  },
   "wikimedia-terms": {
     "set": "development",
     "url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
     "retrieved": "2026-12-31",
     "characters": 50894,
     "sha256": "e26249975007564b1fb79b9ed749bd784e964bd03eac9b1ecbe112253b8a53fa"
+  },
+  "wyze-privacy": {
+    "set": "held-out",
+    "url": "https://www.wyze.com/policies/privacy-policy",
+    "retrieved": "2026-12-31",
+    "characters": 43830,
+    "sha256": "f8205e343bb771ff55c621da418bb911bcb0d2ec98393ebaad2906fc00e1e62a"
   }
 }

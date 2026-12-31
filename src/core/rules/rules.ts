@@ -12,7 +12,7 @@ import {
 import type { Rule } from './types.ts';
 
 const PERSONAL_DATA =
-  /\b(?:personal|your|user|usage|customer)(?: \w+)? (?:information|data)\b|\binformation about you\b|\bdata (?:about|regarding) your\b|\byour (?:activit|visits|usage|location|contact)|\bpersonal(?:ly identifiable)? (?:information|data)\b/i;
+  /\b(?:personal|your|user|usage|customer)(?: \w+)? (?:information|data)\b|\binformation about you\b|\bdata (?:about|regarding) your\b|\byour (?:activit|visits|usage|location|contact)|\bpersonal(?:ly identifiable)? (?:information|data)\b|\b(?:shar\w+|disclos\w+) (?:information|data) (?:with|to)\b/i;
 const NOT_SELLING =
   /(?:\b(?:not|never|neither|nor)\b|n't\b)[^.;]{0,80}\b(?:sell|sale|share|disclose|rent|provide|use)/i;
 const BROAD_USE =
@@ -64,6 +64,7 @@ export const RULES: readonly Rule[] = [
       /\b(?:help us|on our behalf|for us|vendors?|required by law|to comply with|legal (?:requests?|obligations?)|not permitted to|on its behalf|export the)\b/i,
       /\brights? (?:in relation|to)\b|\bopt out of the sharing\b|\bknow what\b/i,
       /\bwebsites?\b[^.]{0,80}\byou (?:visit|click)/i,
+      /\bde-?identified\b|\baggregated?\b|\banonym/i,
     ],
     start: 'medium',
     startReason: 'your personal data can reach others who use it for their own purposes',
@@ -84,7 +85,7 @@ export const RULES: readonly Rule[] = [
     category: 'privacy',
     title: 'Keeps data after you leave',
     match: [
-      /\b(?:retain|keep|store)s?\b[^.]{0,120}\b(?:information|data)\b[^.]{0,200}\b(?:longer|indefinitely|as (?:long as )?necessary|after (?:you|your|the)\b)/i,
+      /\b(?:retain|keep|store)s?\b[^.]{0,120}\b(?:information|data)\b[^.]{0,200}\b(?:longer|indefinitely|as (?:long as )?(?:necessary|needed|required)|as long as we need|after (?:you|your|the)\b)/i,
     ],
     exclude: [
       READER_MUST_NOT,
@@ -105,7 +106,7 @@ export const RULES: readonly Rule[] = [
     category: 'financial',
     title: 'Can change the price',
     match: [
-      /\b(?:chang|increas|modif|adjust|rais)\w*\b[^.]{0,80}\b(?:prices?|pricing|fees?)\b/i,
+      /\b(?:chang|increas|modif|adjust|rais)\w*\b[^.]{0,80}\b(?:prices?|pricing|fees?(?!-)|charges|interest rates?)\b/i,
       /\b(?:prices?|pricing|fees?)\b[^.]{0,60}\b(?:changes?|increase|adjust)/i,
     ],
     require: [/\b(?:may|can|reserves?|right to|subject to change|from time to time)\b/i],
@@ -113,7 +114,7 @@ export const RULES: readonly Rule[] = [
       READER_MUST_NOT,
       /\bliable\b|\bliability\b|\bamend these\b|\barbitrat/i,
       /\bnotify\b[^.]{0,60}\bmaterial changes\b/i,
-      /\bif you do not agree\b/i,
+      /\bif you do(?: not|n't) agree\b/i,
     ],
     start: 'medium',
     startReason: 'you could pay more than you planned',
@@ -137,6 +138,7 @@ export const RULES: readonly Rule[] = [
       /\bcharge interest\b|\binterest (?:on|at)\b[^.]{0,40}(?:past due|late|overdue|%)/i,
       /\b(?:late|cancellation|early termination|reactivation|restocking|inactivity|administrative) (?:payment )?(?:fees?|charges?)\b/i,
       /\bpenalt(?:y|ies)\b[^.]{0,60}\b(?:pay|charge|fee)/i,
+      /\b(?:may|can|will|must)\b[^.]{0,30}\b(?:charged?|pay) (?:you |us )?an? (?:\w+ ){0,2}fee\b/i,
     ],
     exclude: [/\b(?:no|not|without)\b[^.]{0,30}\b(?:fees?|charges?|penalt)/i, /\barbitrat/i],
     start: 'medium',
@@ -168,6 +170,7 @@ export const RULES: readonly Rule[] = [
       /\b(?:continues?|renews?)\b[^.]{0,60}\buntil\b[^.]{0,30}\b(?:cancel|terminat)/i,
       /\bunless you cancel\b[^.]{0,160}\b(?:charge|bill|renew)/i,
       /\b(?:billed|charged)\b[^.]{0,40}\brecurring\b/i,
+      /\brecurring (?:payments?|charges?|billing)\b/i,
     ],
     require: [
       /\b(?:subscri\w+|plans?|memberships?|bill(?:ed|ing)?|charged?|paid|payments?|trial)\b/i,
@@ -204,6 +207,7 @@ export const RULES: readonly Rule[] = [
       /\bnon-?refundable\b/i,
       /\bno refunds?\b|\brefunds? (?:are|is|will be) (?:not|only)\b/i,
       /(?:\bnot|n't)\b[^.]{0,40}\brefunds?\b/i,
+      /\b(?:purchases?|sales?|payments?|charges)\b[^.]{0,40}\b(?:are|is) final\b/i,
     ],
     exclude: [
       /\brefundable deposit\b/i,
@@ -272,7 +276,7 @@ export const RULES: readonly Rule[] = [
       LICENCE_TO_READER,
       FEEDBACK_ONLY,
       BROAD_USE,
-      /\bapp permission\b|\bpermission for\b|\blaws that give\b/i,
+      /\bapp permission\b|\bpermission (?:for|through)\b|\blaws that give\b/i,
       /\bthe permissions we need\b/i,
     ],
     start: 'low',
@@ -292,10 +296,15 @@ export const RULES: readonly Rule[] = [
       /\bliability\b[^.]{0,160}\b(?:exceed|limited to|more than)\b/i,
       /\blimits? (?:our|its|the) liability\b[^.]{0,40}\bto\b/i,
       /\bsole and exclusive remedy\b/i,
-      /\b(?:you|to) release\b[^.]{0,120}\b(?:claims|liabilit)/i,
+      /\b(?:you|to) (?:hereby )?release\b[^.]{0,200}\b(?:claims?|liabilit)/i,
+      /\bnot (?:be )?(?:held )?responsible (?:or liable )?for\b[^.]{0,60}\b(?:loss|losses|damages?|harm|injur(?:y|ies))\b/i,
+      /(?:\bnot|n't|\bcannot)\b[^.]{0,30}\bclaim (?:back|for)\b[^.]{0,30}\b(?:money|loss|losses|lost)\b/i,
+      /\bwe(?:'re|'ll| are| will)? only (?:be )?(?:liable|responsible) for\b/i,
+      /\b(?:disclaims?|excludes?) (?:all|any) (?:\w+ )?liabilit/i,
     ],
     exclude: [
-      /(?:\bnot|n't)\b (?:exclude|limit|restrict|affect)/i,
+      /(?:\bnot|n't)\b (?:\w+ )?(?:exclude|limit|restrict|affect)\b/i,
+      /\bcarriers\b[^.]{0,20}\bnot liable\b|\byou (?:are|will) not (?:be )?(?:liable|responsible)\b/i,
       /\bremain liable\b/i,
       /\bApple\b/,
       /\bentrant\b/i,
@@ -325,6 +334,7 @@ export const RULES: readonly Rule[] = [
     match: [
       /\b(?:you|users?|customer)\b[^.]{0,120}\bindemnify\b/i,
       /\b(?:you|users?|customer)\b[^.]{0,80}\bhold\b[^.]{0,160}\bharmless\b/i,
+      /\byou(?:'ll| will| must| agree to| shall)\b[^.]{0,60}\b(?:reimburse|compensate) us\b/i,
     ],
     exclude: [
       /(?:\bnot|n't)\b (?:be )?(?:required|obliged|have|need) (?:to )?(?:\w+ )?indemnify/i,
@@ -360,7 +370,7 @@ export const RULES: readonly Rule[] = [
       /(?:\bnot|n't|\bnever)\b (?:require|agree to|be subject to|subject to)\b/i,
       /\b(?:possibility|option|right) (?:\w+ ){0,3}to (?:invoke|choose|elect)\b|\bunder certain conditions\b/i,
       /\bnot participate in\b[^.]{0,60}\barbitration\b/i,
-      /^\W*agreement to arbitrate\W*$/i,
+      /^[\d.\W]*(?:\w+ ){0,4}agreement to arbitrate\W*$/i,
     ],
     start: 'high',
     startReason: 'you give up the right to have a court or jury decide',
@@ -399,6 +409,7 @@ export const RULES: readonly Rule[] = [
       /\bcourts?\b[^.]{0,80}\bexclusive jurisdiction\b/i,
       /\b(?:exclusive(?:ly)?|solely)\b[^.]{0,200}\bcourts?\b/i,
       /\bwill be brought in\b[^.]{0,60}\bcourts?\b/i,
+      /\bonly (?:the )?(?:\w+ ){0,3}courts?\b[^.]{0,40}\b(?:can|may|will|have|has|shall)\b/i,
       /\b(?:claims?|actions?)\b[^]{0,400}\b(?:within|more than)\b[^.]{0,60}\b(?:one|two|six|1|2|6)\b[^.]{0,6}\b(?:years?|months?)\b/i,
     ],
     exclude: [
@@ -426,8 +437,9 @@ export const RULES: readonly Rule[] = [
     category: 'termination',
     title: 'Can suspend or close your account',
     match: [
-      /\b(?:suspend|terminat|clos|disabl|deactivat|cancel|block|ban)\w*\b[^.]{0,120}\b(?:accounts?|access|your use|paid subscription|membership|you as a user)\b/i,
+      /\b(?:suspend|terminat|clos|disabl|deactivat|cancel|block|ban|revok|withdraw)\w*\b[^.]{0,120}\b(?:accounts?|access|your (?:use|services?|subscription)|paid subscription|membership|you as a user)\b/i,
       /\bban a user\b/i,
+      /\b(?:accounts?|access)\b[^.]{0,80}\bbe(?:ing)? (?:suspended|terminated|disabled|closed|blocked|revoked|restricted)\b/i,
     ],
     require: [POWER],
     exclude: [
@@ -436,7 +448,8 @@ export const RULES: readonly Rule[] = [
       /(?:^to|\bhow to|\bwhen you|\bafter you|\bif you) (?:cancel|terminate|close|delete|disable)\b/i,
       /\b(?:members?|subscribers?|organi[sz]ations?)\b[^.]{0,80}\b(?:may|can|must|able to)\b/i,
       /\b(?:users|consumers)\b[^.]{0,80}\bright to cancel\b/i,
-      /\bwish to cancel\b/i,
+      /\bwish to cancel\b|\bopportunity to (?:cancel|close)\b|\bclosing your account\b/i,
+      /\byou (?:cancel|suspend|close|terminate|become disabled)\b/i,
       /\bAccount Owner\b|\badministrators\b/,
       /\bnot (?:terminate|cancel|able to)\b|\bwill not ban\b/i,
       /\bsurviv/i,
@@ -459,8 +472,9 @@ export const RULES: readonly Rule[] = [
     category: 'unilateral-changes',
     title: 'Can change the agreement',
     match: [
-      /\b(?:these|this|our|the) (?:\w+ ){0,2}(?:terms|agreement|policy|conditions)\b[^.]{0,20}\b(?:may|can|could)\b[^.]{0,20}\b(?:chang|modif|updat|revis|amend)/i,
-      /\b(?:chang|modif|updat|revis|amend)\w*\b[^.]{0,60}\b(?:these|this|our|the) (?:(?:\w+ ){0,3}(?:terms|agreement|conditions)|(?:privacy )?policy)\b/i,
+      /\b(?:these|this|our|the) (?:\w+ ){0,2}(?:terms|agreement|policy|conditions|notice|statement)\b[^.]{0,20}\b(?:may|can|could)\b[^.]{0,20}\b(?:chang|modif|updat|revis|amend)/i,
+      /\b(?:chang|modif|updat|revis|amend)\w*\b[^.]{0,60}\b(?:these|this|our|the) (?:(?:\w+ ){0,3}(?:terms|agreement|conditions)|(?:privacy )?(?:policy|notice|statement))\b/i,
+      /\b(?:latest|current) version\b[^.]{0,30}\bappl(?:y|ies)\b/i,
     ],
     require: [/\b(?:we|us|our|may|reserves?)\b/i, POWER],
     exclude: [
@@ -468,7 +482,7 @@ export const RULES: readonly Rule[] = [
       READER_MUST_NOT,
       /\bif you do(?: not|n't) agree\b|\bby continuing\b|\bcontinued use\b/i,
       /\bonly be modified\b|\bliable\b/i,
-      /\binformation about\b|\bto learn more\b|\brefer to\b|\bdescribed in\b|\bnotices, including\b|\byou can view\b/i,
+      /\binformation about\b|\bto learn more\b|\brefer to\b|\b(?:as|is|are) described in\b|\bupdate this software\b|\bnotices, including\b|\byou can view\b/i,
     ],
     start: 'medium',
     startReason: 'the deal you accepted can be replaced',
@@ -488,7 +502,8 @@ export const RULES: readonly Rule[] = [
     category: 'consumer-rights',
     title: 'Asks you to give up legal rights',
     match: [
-      /\bwaiv\w*\b[^.]{0,120}\b(?:statutory|consumer (?:protection|rights|laws?)|right (?:of|to) (?:withdraw|withdrawal|a refund|cancel)|section 1542|cooling[- ]off)\b/i,
+      /\bwaiv\w*\b[^.]{0,120}\b(?:statutory|consumer (?:protection|rights|laws?)|right (?:of|to) (?:withdraw|withdrawal|a refund|cancel|cancellation)|section 1542|cooling[- ]off)\b/i,
+      /\bconsumer (?:protection )?(?:laws?|rights) (?:do|does|will|shall) not apply\b/i,
       /\b(?:lose|give up|forfeit)\b[^.]{0,60}\bright (?:of|to) (?:withdraw|withdrawal|a refund|cancel)/i,
     ],
     exclude: [

@@ -1,15 +1,126 @@
 {
   "development": [
-    { "id": "spotify-terms", "url": "https://www.spotify.com/us/legal/end-user-agreement/" },
-    { "id": "netflix-terms", "url": "https://help.netflix.com/legal/termsofuse" },
-    { "id": "dropbox-terms", "url": "https://www.dropbox.com/terms" },
-    { "id": "reddit-terms", "url": "https://redditinc.com/policies/user-agreement" },
+    {
+      "id": "spotify-terms",
+      "url": "https://www.spotify.com/us/legal/end-user-agreement/"
+    },
+    {
+      "id": "netflix-terms",
+      "url": "https://help.netflix.com/legal/termsofuse"
+    },
+    {
+      "id": "dropbox-terms",
+      "url": "https://www.dropbox.com/terms"
+    },
+    {
+      "id": "reddit-terms",
+      "url": "https://redditinc.com/policies/user-agreement"
+    },
     {
       "id": "github-terms",
       "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
     },
-    { "id": "discord-terms", "url": "https://discord.com/terms" },
-    { "id": "duolingo-privacy", "url": "https://www.duolingo.com/privacy" },
-    { "id": "wikimedia-terms", "url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use" }
+    {
+      "id": "discord-terms",
+      "url": "https://discord.com/terms"
+    },
+    {
+      "id": "duolingo-privacy",
+      "url": "https://www.duolingo.com/privacy"
+    },
+    {
+      "id": "wikimedia-terms",
+      "url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
+    },
+    {
+      "id": "airbnb-terms",
+      "url": "https://www.airbnb.com/help/article/2908"
+    },
+    {
+      "id": "steam-terms",
+      "url": "https://store.steampowered.com/subscriber_agreement/"
+    },
+    {
+      "id": "peloton-terms",
+      "url": "https://www.onepeloton.com/terms-of-service"
+    },
+    {
+      "id": "bbc-terms",
+      "url": "https://www.bbc.co.uk/usingthebbc/terms-of-use/"
+    },
+    {
+      "id": "strava-privacy",
+      "url": "https://www.strava.com/legal/privacy"
+    },
+    {
+      "id": "tinder-terms",
+      "url": "https://policies.tinder.com/terms/us/en"
+    },
+    {
+      "id": "monzo-terms",
+      "url": "https://monzo.com/legal/terms-and-conditions"
+    },
+    {
+      "id": "coursera-terms",
+      "url": "https://www.coursera.org/about/terms"
+    },
+    {
+      "id": "grammarly-terms",
+      "url": "https://www.grammarly.com/terms"
+    },
+    {
+      "id": "signal-terms",
+      "url": "https://signal.org/legal/"
+    },
+    {
+      "id": "tmobile-terms",
+      "url": "https://www.t-mobile.com/responsibility/legal/terms-and-conditions"
+    },
+    {
+      "id": "slack-terms",
+      "url": "https://slack.com/terms-of-service/user"
+    }
+  ],
+  "held-out": [
+    {
+      "id": "pinterest-terms",
+      "url": "https://policy.pinterest.com/en/terms-of-service"
+    },
+    {
+      "id": "trainline-terms",
+      "url": "https://www.thetrainline.com/terms"
+    },
+    {
+      "id": "snap-privacy",
+      "url": "https://values.snap.com/privacy/privacy-policy"
+    },
+    {
+      "id": "bumble-terms",
+      "url": "https://bumble.com/en/terms"
+    },
+    {
+      "id": "deliveroo-terms",
+      "url": "https://deliveroo.co.uk/legal"
+    },
+    {
+      "id": "nytimes-terms",
+      "url": "https://help.nytimes.com/hc/en-us/articles/115014893428-Terms-of-Service"
+    },
+    {
+      "id": "patreon-terms",
+      "url": "https://www.patreon.com/policy/legal"
+    },
+    {
+      "id": "wyze-privacy",
+      "url": "https://www.wyze.com/policies/privacy-policy"
+    },
+    {
+      "id": "tiktok-terms",
+      "url": "https://www.tiktok.com/legal/page/us/terms-of-service/en"
+    },
+    {
+      "id": "evernote-terms",
+      "url": "https://evernote.com/legal/terms-of-service"
+    }
   ]
 }

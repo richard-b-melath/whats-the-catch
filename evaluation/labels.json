@@ -270,6 +270,365 @@
           "optional": [41872, 42894]
         }
       }
+    },
+    "steam-terms": {
+      "sections": [
+        [0, 5000],
+        [21591, 26591],
+        [43183, 48183]
+      ],
+      "categories": {
+        "financial": {
+          "required": [22273],
+          "optional": [21876, 24196]
+        },
+        "cancellation-refunds": {
+          "required": [43912],
+          "optional": [24934, 25190]
+        },
+        "termination": {
+          "required": [43912],
+          "optional": [22273, 24196]
+        },
+        "dispute-resolution": {
+          "required": [44967],
+          "optional": [44671, 45954, 46298]
+        },
+        "unilateral-changes": {
+          "required": [],
+          "optional": [2595, 22273, 47899]
+        },
+        "liability": {
+          "required": [],
+          "optional": [3564, 24196]
+        }
+      }
+    },
+    "peloton-terms": {
+      "sections": [
+        [0, 5000],
+        [28670, 33670],
+        [57340, 62340]
+      ],
+      "categories": {
+        "dispute-resolution": {
+          "required": [1592],
+          "optional": []
+        },
+        "termination": {
+          "required": [],
+          "optional": [3943, 4534]
+        },
+        "liability": {
+          "required": [31358],
+          "optional": [29688, 30328, 30843, 32071, 33373, 57627]
+        },
+        "unilateral-changes": {
+          "required": [],
+          "optional": [3943, 29075, 58781]
+        }
+      }
+    },
+    "bbc-terms": {
+      "sections": [
+        [0, 5000],
+        [9560, 14560],
+        [19120, 24120]
+      ],
+      "categories": {
+        "termination": {
+          "required": [1571],
+          "optional": [4249, 20791]
+        },
+        "unilateral-changes": {
+          "required": [1115],
+          "optional": []
+        },
+        "content-licence": {
+          "required": [14496],
+          "optional": [12823, 13349, 14296, 14357]
+        },
+        "liability": {
+          "required": [11605, 20791],
+          "optional": [20231, 21631]
+        },
+        "dispute-resolution": {
+          "required": [23830],
+          "optional": []
+        },
+        "privacy": {
+          "required": [],
+          "optional": [14054, 19620]
+        }
+      }
+    },
+    "strava-privacy": {
+      "sections": [
+        [0, 5000],
+        [11081, 16081],
+        [22162, 27162]
+      ],
+      "categories": {
+        "privacy": {
+          "required": [11567, 13412],
+          "optional": [
+            244, 3947, 11864, 12297, 12631, 13022, 14139, 14500, 14824, 15063, 15531, 16020, 24227,
+            24372, 24942
+          ]
+        },
+        "unilateral-changes": {
+          "required": [26140],
+          "optional": []
+        }
+      }
+    },
+    "tinder-terms": {
+      "sections": [
+        [0, 5000],
+        [47764, 52764],
+        [95528, 100528]
+      ],
+      "categories": {
+        "dispute-resolution": {
+          "required": [2742],
+          "optional": [2558]
+        },
+        "unilateral-changes": {
+          "required": [3248],
+          "optional": []
+        },
+        "liability": {
+          "required": [48277, 51848, 52709],
+          "optional": [47812, 50586, 50781, 51739]
+        },
+        "termination": {
+          "required": [],
+          "optional": [50301]
+        },
+        "cancellation-refunds": {
+          "required": [99279],
+          "optional": [133, 512, 730, 97449, 97835, 98174, 98404]
+        },
+        "consumer-rights": {
+          "required": [99279],
+          "optional": []
+        }
+      }
+    },
+    "monzo-terms": {
+      "sections": [
+        [0, 5000],
+        [15580, 20580],
+        [31160, 36160]
+      ],
+      "categories": {
+        "financial": {
+          "required": [33197],
+          "optional": [3696, 4772, 17164, 17944, 20151, 33429, 34151]
+        },
+        "termination": {
+          "required": [32029],
+          "optional": [4252, 4926, 31422]
+        },
+        "unilateral-changes": {
+          "required": [33197],
+          "optional": [17944, 33429, 34151, 34373, 34589, 34770, 34878, 34986]
+        },
+        "liability": {
+          "required": [31264],
+          "optional": []
+        },
+        "privacy": {
+          "required": [],
+          "optional": [19441]
+        }
+      }
+    },
+    "coursera-terms": {
+      "sections": [
+        [0, 5000],
+        [27896, 32896],
+        [55792, 60792]
+      ],
+      "categories": {
+        "dispute-resolution": {
+          "required": [3173, 28086],
+          "optional": [29317, 30449, 31394, 32230]
+        },
+        "termination": {
+          "required": [4571],
+          "optional": [60033]
+        },
+        "cancellation-refunds": {
+          "required": [60260],
+          "optional": []
+        },
+        "financial": {
+          "required": [],
+          "optional": [1540]
+        }
+      }
+    },
+    "grammarly-terms": {
+      "sections": [
+        [0, 5000],
+        [26144, 31144],
+        [52288, 57288]
+      ],
+      "categories": {
+        "dispute-resolution": {
+          "required": [1077, 1510],
+          "optional": [1975, 27917]
+        },
+        "auto-renewal": {
+          "required": [2145],
+          "optional": []
+        },
+        "financial": {
+          "required": [],
+          "optional": [2145]
+        },
+        "unilateral-changes": {
+          "required": [3426],
+          "optional": []
+        },
+        "termination": {
+          "required": [26641],
+          "optional": [27917]
+        },
+        "liability": {
+          "required": [30767],
+          "optional": [26641, 27917, 28505, 29353, 53908, 56483]
+        },
+        "cancellation-refunds": {
+          "required": [],
+          "optional": [53908]
+        }
+      }
+    },
+    "signal-terms": {
+      "sections": [[0, 13711]],
+      "categories": {
+        "privacy": {
+          "required": [],
+          "optional": [1259, 11390, 11806, 12286, 12592]
+        },
+        "termination": {
+          "required": [8089],
+          "optional": [2044, 7192]
+        },
+        "liability": {
+          "required": [5018, 6198],
+          "optional": []
+        },
+        "dispute-resolution": {
+          "required": [7466],
+          "optional": []
+        },
+        "unilateral-changes": {
+          "required": [8675, 12720],
+          "optional": []
+        }
+      }
+    },
+    "slack-terms": {
+      "sections": [[0, 13739]],
+      "categories": {
+        "liability": {
+          "required": [5897],
+          "optional": [3624, 7284]
+        },
+        "termination": {
+          "required": [5488, 5897],
+          "optional": [2259]
+        },
+        "consumer-rights": {
+          "required": [7284],
+          "optional": []
+        },
+        "unilateral-changes": {
+          "required": [9110],
+          "optional": [981]
+        },
+        "dispute-resolution": {
+          "required": [11415],
+          "optional": [11992]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [2259]
+        }
+      }
+    },
+    "airbnb-terms": {
+      "sections": [
+        [0, 5000],
+        [126508, 131508],
+        [253016, 258016]
+      ],
+      "categories": {
+        "dispute-resolution": {
+          "required": [869],
+          "optional": [127943, 128346, 128652, 129648, 253597, 253890, 254884]
+        },
+        "unilateral-changes": {
+          "required": [130750],
+          "optional": [253890]
+        },
+        "termination": {
+          "required": [],
+          "optional": [126723, 126908, 127195]
+        },
+        "cancellation-refunds": {
+          "required": [],
+          "optional": [1150, 127195]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [1150]
+        },
+        "financial": {
+          "required": [],
+          "optional": [1150]
+        },
+        "liability": {
+          "required": [],
+          "optional": [1150]
+        }
+      }
+    },
+    "tmobile-terms": {
+      "sections": [
+        [0, 5000],
+        [26702, 31702],
+        [53404, 58404]
+      ],
+      "categories": {
+        "dispute-resolution": {
+          "required": [64],
+          "optional": [2020, 3411, 27650, 28338, 28969, 29784, 31060, 31429]
+        },
+        "termination": {
+          "required": [4213],
+          "optional": [4645, 54004, 57812]
+        },
+        "unilateral-changes": {
+          "required": [4213],
+          "optional": [64, 1186]
+        },
+        "financial": {
+          "required": [4645],
+          "optional": [3411, 55314]
+        },
+        "liability": {
+          "required": [54004],
+          "optional": [3411, 55314]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [416]
+        }
+      }
     }
   }
 }

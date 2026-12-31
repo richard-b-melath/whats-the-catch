@@ -25,11 +25,13 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'privacy.sharing': {
     yes: [
+      'We may disclose information to marketing partners.',
       'We share your personal information with advertising partners.',
       'We may disclose your data to third parties for their own marketing.',
       'Advertisers may collect information about you and use it for marketing.',
     ],
     no: [
+      'We may share aggregated information with third parties.',
       'We share data with service providers who process your information on our behalf.',
       'You may share your personal data with third parties at your own risk.',
     ],
@@ -45,15 +47,21 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'financial.price-change': {
     yes: [
+      'We can change our interest rates and charges from time to time.',
       'We may increase the price of your plan.',
       'Subscription fees are subject to change.',
       'Prices can change from time to time.',
     ],
-    no: ['You may change your plan at any time.', 'The price is shown at checkout.'],
+    no: [
+      "If you don't agree to the changes, we'll close your account fee-free.",
+      'You may change your plan at any time.',
+      'The price is shown at checkout.',
+    ],
     negated: ['We will not raise your price during your contract.'],
   },
   'financial.fees': {
     yes: [
+      'You may be charged a fee to restore a suspended account.',
       'A late fee applies if you miss a payment.',
       'An early termination fee of $50 will be charged.',
       'We may charge interest on overdue amounts.',
@@ -63,6 +71,7 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'renewal.automatic': {
     yes: [
+      'Your plan is paid by recurring payments.',
       'Your subscription renews automatically each month.',
       'Your plan will auto-renew unless cancelled.',
       'Your membership continues until you cancel it.',
@@ -73,6 +82,7 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'cancellation.non-refundable': {
     yes: [
+      'All purchases of digital items are final.',
       'All payments are non-refundable.',
       'We do not offer refunds.',
       'No refunds will be given for unused time.',
@@ -96,16 +106,25 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'liability.limit': {
     yes: [
+      'In no event will we be liable for any losses, including but not limited to lost profits.',
+      'We are not responsible for any loss or damage to your device.',
+      "You won't be able to claim back money you lost.",
+      'You release us from any claim you have.',
       'We are not liable for any loss of data.',
       'Our total liability will not exceed $50.',
       'In no event shall the company be liable for indirect damages.',
       'We accept no liability for service failures.',
     ],
-    no: ['You are liable for charges on your account.'],
+    no: [
+      'Mobile carriers are not liable for delayed messages.',
+      'You are not liable for charges you did not make.',
+      'You are liable for charges on your account.',
+    ],
     negated: ['Nothing in these terms limits our liability for fraud.'],
   },
   'liability.indemnity': {
     yes: [
+      'You must reimburse us for any costs your breach causes.',
       'You agree to indemnify us against any claims.',
       'You will defend and hold the company harmless from all losses.',
     ],
@@ -132,6 +151,7 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'disputes.forum': {
     yes: [
+      'Only Scottish courts can decide a dispute.',
       'The courts of Delaware have exclusive jurisdiction.',
       'Any claim must be filed within one year.',
       'You agree that disputes will be heard exclusively in the courts of Singapore.',
@@ -141,11 +161,15 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'termination.account': {
     yes: [
+      'Breaking the rules may result in your access being suspended.',
+      'We may limit or terminate your services at any time.',
       'We may close your account at any time.',
       'We reserve the right to suspend your access without notice.',
       'The company can terminate your membership for any reason.',
     ],
     no: [
+      'You must still pay if you suspend your service.',
+      'You will have the opportunity to cancel your subscription.',
       'You may cancel your account at any time.',
       'You must not block access to other accounts.',
     ],
@@ -153,15 +177,22 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'changes.terms': {
     yes: [
+      "Check back often, as the latest version always applies and we'll update it when needed.",
+      'We may update this Privacy Notice.',
       'We may change these terms at any time.',
       'We reserve the right to modify this agreement.',
       'These terms may be updated by us from time to time.',
     ],
-    no: ['You may not modify these terms.'],
+    no: [
+      'We may update this software automatically and these terms apply to it.',
+      'You may not modify these terms.',
+    ],
     negated: ['We will not change these terms during your contract.'],
   },
   'rights.waiver': {
     yes: [
+      'You waive your right of cancellation when the download starts.',
+      'You agree that consumer laws do not apply.',
       'You waive any statutory rights you may have.',
       'By downloading, you lose your right to withdraw from the purchase.',
       'You waive your rights under consumer protection laws.',

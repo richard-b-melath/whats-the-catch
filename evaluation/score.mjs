@@ -1,4 +1,5 @@
-// Compares the rules with the labels. Usage: node evaluation/score.mjs [--errors]
+// Compares the rules with the labels.
+// Usage: node evaluation/score.mjs [--errors] [--held-out | id ...]
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -9,13 +10,19 @@ const here = import.meta.dirname;
 const read = (name) => JSON.parse(readFileSync(join(here, name), 'utf8'));
 const { documents } = read('labels.json');
 const manifest = read('manifest.json');
-const showErrors = process.argv.includes('--errors');
+const args = process.argv.slice(2);
+const showErrors = args.includes('--errors');
+const set = args.includes('--held-out') ? 'held-out' : 'development';
+const wanted = args.filter((arg) => !arg.startsWith('--'));
 const totals = Object.fromEntries(
   RISK_CATEGORIES.map((category) => [category, { found: 0, missed: 0, wrong: 0, optional: 0 }]),
 );
 const levels = [];
 
-for (const [id, { labelledUntil, categories }] of Object.entries(documents)) {
+for (const [id, { labelledUntil, sections = [[0, labelledUntil]], categories }] of Object.entries(
+  documents,
+)) {
+  if (wanted.length > 0 ? !wanted.includes(id) : manifest[id].set !== set) continue;
   const text = readFileSync(join(here, 'texts', `${id}.txt`), 'utf8');
   if (createHash('sha256').update(text).digest('hex') !== manifest[id].sha256) {
     throw new Error(`${id} has changed since it was labelled`);
@@ -24,7 +31,11 @@ for (const [id, { labelledUntil, categories }] of Object.entries(documents)) {
   const clauseAt = (position) =>
     clauses.find(({ span }) => position >= span.start && position < span.end);
   const spanOf = new Map(clauses.map((clause) => [clause.id, clause.span]));
-  const scoped = findings.filter(({ clauseId }) => spanOf.get(clauseId).start < labelledUntil);
+  // Long agreements were labelled only in fixed sections.
+  const scoped = findings.filter(({ clauseId }) => {
+    const { start } = spanOf.get(clauseId);
+    return sections.some(([from, to]) => start >= from && start < to);
+  });
   const report = (kind, category, { start, end }) => {
     if (!showErrors) return;
     console.log(
