@@ -3,6 +3,8 @@ import { flushSync } from 'react-dom';
 import type { Report, SourceDocument } from '../core/types.ts';
 import { AgreementForm } from '../features/analyze/AgreementForm.tsx';
 import { runAnalysis } from '../features/analyze/runAnalysis.ts';
+import { AiOptions } from '../features/explain/AiOptions.tsx';
+import { useAi } from '../features/explain/useAi.ts';
 import { ReportView } from '../features/report/ReportView.tsx';
 import { applyTheme, saveTheme, type Theme } from './theme.ts';
 
@@ -15,6 +17,7 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
   // The agreement lives only in memory and is gone when the page closes.
   const [text, setText] = useState('');
   const [state, setState] = useState<State>({ step: 'form' });
+  const ai = useAi();
   const cancel = useRef<() => void>(undefined);
 
   function changeText(next: string) {
@@ -71,6 +74,7 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
           <ReportView
             document={state.document}
             report={state.report}
+            ai={ai}
             onEdit={() => {
               returnToForm();
             }}
@@ -80,17 +84,22 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
             }}
           />
         ) : (
-          <AgreementForm
-            text={text}
-            busy={state.step === 'checking'}
-            failed={state.step === 'failed'}
-            onTextChange={changeText}
-            onSubmit={check}
-            onCancel={() => {
-              cancel.current?.();
-              setState({ step: 'form' });
-            }}
-          />
+          <>
+            <AgreementForm
+              text={text}
+              busy={state.step === 'checking'}
+              failed={state.step === 'failed'}
+              onTextChange={changeText}
+              onSubmit={check}
+              onCancel={() => {
+                cancel.current?.();
+                setState({ step: 'form' });
+              }}
+            />
+            <section className="card" aria-label="AI options">
+              <AiOptions ai={ai} />
+            </section>
+          </>
         )}
       </main>
 

@@ -3,17 +3,20 @@ import { groupFindings } from '../../core/rules/group.ts';
 import { RISK_CATEGORIES, SEVERITIES } from '../../core/schemas.ts';
 import type { Report, SourceDocument } from '../../core/types.ts';
 import { looksEnglish } from '../../ingest/language.ts';
+import { AiOptions } from '../explain/AiOptions.tsx';
+import type { AiControls } from '../explain/useAi.ts';
 import { FindingCard, SeverityBadge } from './FindingCard.tsx';
 import { CATEGORY_LABELS } from './labels.ts';
 
 interface Props {
   document: SourceDocument;
   report: Report;
+  ai: AiControls;
   onEdit: () => void;
   onRestart: () => void;
 }
 
-export function ReportView({ document, report, onEdit, onRestart }: Props) {
+export function ReportView({ document, report, ai, onEdit, onRestart }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const groups = useMemo(() => groupFindings(report.findings), [report]);
   const clauses = useMemo(
@@ -23,6 +26,9 @@ export function ReportView({ document, report, onEdit, onRestart }: Props) {
   const english = useMemo(() => looksEnglish(document.text), [document]);
   const found = new Set(report.findings.map(({ category }) => category));
   const notFound = RISK_CATEGORIES.filter((category) => !found.has(category));
+
+  const connection =
+    ai.state.mode === 'ollama' && ai.state.status === 'ready' ? ai.state : undefined;
 
   useEffect(() => {
     heading.current?.focus();
@@ -69,10 +75,22 @@ export function ReportView({ document, report, onEdit, onRestart }: Props) {
             Edit this text
           </button>
         </div>
+        {groups.length > 0 && (
+          <details>
+            <summary>AI explanations: {connection ? 'on' : 'off'}</summary>
+            <AiOptions ai={ai} />
+          </details>
+        )}
       </section>
 
       {groups.map((group) => (
-        <FindingCard key={group.ruleId} document={document} group={group} clauses={clauses} />
+        <FindingCard
+          key={group.ruleId}
+          document={document}
+          group={group}
+          clauses={clauses}
+          connection={connection}
+        />
       ))}
 
       <section className="card" aria-labelledby="limits-title">

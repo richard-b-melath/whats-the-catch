@@ -8,6 +8,9 @@ const noRawHtml = {
   message: 'Agreement and AI text must be rendered as text, never as HTML.',
 };
 
+const storage = ['localStorage', 'sessionStorage', 'indexedDB'];
+const network = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource'];
+
 export default tseslint.config(
   { ignores: ['dist', 'coverage', 'playwright-report', 'test-results'] },
   js.configs.recommended,
@@ -24,18 +27,25 @@ export default tseslint.config(
     rules: {
       'no-restricted-syntax': ['error', noRawHtml],
       // Documents and keys must not be stored. theme.ts is the only exception.
-      'no-restricted-globals': ['error', 'localStorage', 'sessionStorage', 'indexedDB'],
+      // Only src/providers may use the network.
+      'no-restricted-globals': ['error', ...storage, ...network],
       'no-restricted-properties': [
         'error',
         { object: 'window', property: 'localStorage' },
         { object: 'window', property: 'sessionStorage' },
         { object: 'window', property: 'indexedDB' },
+        { object: 'window', property: 'fetch' },
+        { object: 'navigator', property: 'sendBeacon' },
       ],
     },
   },
   {
     files: ['src/app/theme.ts'],
-    rules: { 'no-restricted-globals': 'off' },
+    rules: { 'no-restricted-globals': ['error', ...network] },
+  },
+  {
+    files: ['src/providers/**/*.ts'],
+    rules: { 'no-restricted-globals': ['error', ...storage] },
   },
   {
     // The analysis core stays free of UI code and network access.
@@ -54,18 +64,7 @@ export default tseslint.config(
           ],
         },
       ],
-      'no-restricted-globals': [
-        'error',
-        'fetch',
-        'XMLHttpRequest',
-        'WebSocket',
-        'window',
-        'document',
-        'navigator',
-        'localStorage',
-        'sessionStorage',
-        'indexedDB',
-      ],
+      'no-restricted-globals': ['error', ...storage, ...network, 'window', 'document', 'navigator'],
     },
   },
   {

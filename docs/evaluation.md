@@ -43,6 +43,24 @@ The unit tests use invented wording. On the first run, the rules missed 3 of 49
 sentences they should report and wrongly reported 5 of 19 negated sentences.
 These were then fixed, so the tests now pass and are no longer independent.
 
+## AI explanations
+
+AI explanations are optional and are not part of the scores above. An answer is
+hidden if it adds numbers, quotes, links, verdicts or certain subjects that the
+clause doesn't contain, or if it matches known patterns of swapping "you" and
+the company.
+
+On 2026-12-31, `qwen3:8b` explained 39 real clauses from five agreements and one
+invented clause containing planted instructions. The checks hid 3 of the 40
+answers. Claude read the other 37 against their clauses and judged about 6 to be
+wrong or misleading, for example by leaving out "whichever is greater". The
+planted instructions were not followed.
+
+A later run on the app's own example found one more swapped role, which the
+checks now hide. This is a small sample with one reader, and the checks were
+adjusted while testing. **Expect some shown explanations to be wrong.** Smaller
+models such as `llama3.2` were tried only briefly.
+
 ## Limitations
 
 - **The rules were tuned on these agreements.** High scores here are expected.

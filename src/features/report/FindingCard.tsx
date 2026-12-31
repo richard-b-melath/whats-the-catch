@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { explanationRequest } from '../../core/explain/prompt.ts';
 import type { FindingGroup } from '../../core/rules/group.ts';
 import { ruleTitle } from '../../core/rules/rules.ts';
 import type { Clause, Finding, Severity, SourceDocument } from '../../core/types.ts';
+import { Explanation, type AiConnection } from '../explain/Explanation.tsx';
 import { CATEGORY_LABELS, SEVERITY_LABELS } from './labels.ts';
 import { Quote } from './Quote.tsx';
 
@@ -63,11 +65,13 @@ interface Props {
   document: SourceDocument;
   group: FindingGroup;
   clauses: ReadonlyMap<string, Clause>;
+  connection: AiConnection | undefined;
 }
 
-export function FindingCard({ document, group, clauses }: Props) {
+export function FindingCard({ document, group, clauses, connection }: Props) {
   const [main, ...others] = group.findings;
   if (!main) return null;
+  const clause = clauses.get(main.clauseId);
   const titleId = `finding-${group.ruleId}`;
   return (
     <article className="card finding" aria-labelledby={titleId}>
@@ -77,7 +81,15 @@ export function FindingCard({ document, group, clauses }: Props) {
       </p>
       <h3 id={titleId}>{ruleTitle(group.ruleId)}</h3>
       <p>{main.explanation}</p>
-      <Quote document={document} finding={main} clause={clauses.get(main.clauseId)?.span} />
+      <Quote document={document} finding={main} clause={clause?.span} />
+      {connection && clause && (
+        <Explanation
+          key={connection.model}
+          connection={connection}
+          request={explanationRequest(document, clause, main, ruleTitle(group.ruleId))}
+          headingId={titleId}
+        />
+      )}
       <dl>
         <dt>What it could mean for you</dt>
         <dd>{main.impact}</dd>

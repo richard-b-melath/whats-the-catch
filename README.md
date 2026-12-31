@@ -5,7 +5,12 @@ Understand before you agree.
 Terms Analyzer is being rebuilt as an app that runs in the browser and helps
 people understand online agreements. Paste an agreement and it lists terms to look
 at, with quotes and severity ratings. The text is checked in the browser and isn't
-sent or saved. PDF files and AI explanations aren't supported yet.
+sent or saved. PDF files aren't supported yet.
+
+AI explanations are optional and off by default. They use
+[Ollama](https://ollama.com) on the same computer, and only the clause being
+explained is sent to it. AI can't add, remove or re-rate findings. Other providers
+aren't available yet.
 
 The original Flask prototype is at the `legacy-flask` git tag.
 
@@ -35,7 +40,9 @@ This also turns on a pre-commit hook that blocks commits containing secrets.
   checks. Lint rules
   keep UI code, storage and network access out.
 - `src/ingest/`: checks and limits for pasted text.
-- `src/features/`: the input form, the background analysis and the report.
+- `src/providers/`: AI providers. The only code allowed to use the network.
+- `src/features/`: the input form, the background analysis, the report and
+  AI explanations.
 - `src/app/`: page shell and theme.
 - `src/styles/`: colours and base styles.
 - `tests/e2e/`: browser tests against the production build.

@@ -62,7 +62,7 @@ export function AgreementForm({ text, busy, failed, onTextChange, onSubmit, onCa
       </h2>
       <p id="agreement-hint" className="hint">
         Terms of service, privacy policies and similar documents, in English. The text is checked in
-        this browser. It isn’t sent anywhere or saved.
+        this browser. It isn’t saved or sent over the internet.
       </p>
       {/* Spell checking is off because some browsers send the text to a server for it. */}
       <textarea
@@ -98,7 +98,13 @@ export function AgreementForm({ text, busy, failed, onTextChange, onSubmit, onCa
           {busy ? 'Checking…' : 'Check agreement'}
         </button>
         {busy ? (
-          <button type="button" onClick={onCancel}>
+          <button
+            type="button"
+            onClick={() => {
+              onCancel();
+              input.current?.focus();
+            }}
+          >
             Cancel
           </button>
         ) : (
