@@ -1,5 +1,5 @@
 // Compares the rules with the labels.
-// Usage: node evaluation/score.mjs [--errors] [--held-out | id ...]
+// Usage: node evaluation/score.mjs [--errors] [--held-out | --follow-up | id ...]
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,7 +12,7 @@ const { documents } = read('labels.json');
 const manifest = read('manifest.json');
 const args = process.argv.slice(2);
 const showErrors = args.includes('--errors');
-const set = args.includes('--held-out') ? 'held-out' : 'development';
+const set = ['held-out', 'follow-up'].find((name) => args.includes(`--${name}`)) ?? 'development';
 const wanted = args.filter((arg) => !arg.startsWith('--'));
 const totals = Object.fromEntries(
   RISK_CATEGORIES.map((category) => [category, { found: 0, missed: 0, wrong: 0, optional: 0 }]),

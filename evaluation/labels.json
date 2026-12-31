@@ -952,6 +952,175 @@
           "optional": [2812]
         }
       }
+    },
+    "doordash-terms": {
+      "sections": [
+        [0, 5000],
+        [68892, 73892],
+        [137784, 142784]
+      ],
+      "categories": {
+        "dispute-resolution": {
+          "required": [279],
+          "optional": []
+        },
+        "cancellation-refunds": {
+          "required": [69211, 70871],
+          "optional": [69645, 70231, 70477]
+        },
+        "auto-renewal": {
+          "required": [69211, 73662],
+          "optional": [69645, 70871]
+        },
+        "liability": {
+          "required": [],
+          "optional": [1522]
+        },
+        "financial": {
+          "required": [],
+          "optional": [69211]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [1522]
+        }
+      }
+    },
+    "trello-terms": {
+      "sections": [
+        [0, 5000],
+        [21001, 26001],
+        [42003, 47003]
+      ],
+      "categories": {
+        "liability": {
+          "required": [23598, 24026, 24939],
+          "optional": [24556, 25480, 25840]
+        },
+        "termination": {
+          "required": [],
+          "optional": [21283, 22016]
+        },
+        "unilateral-changes": {
+          "required": [],
+          "optional": [444, 46829]
+        }
+      }
+    },
+    "squarespace-terms": {
+      "sections": [
+        [0, 5000],
+        [31419, 36419],
+        [62839, 67839]
+      ],
+      "categories": {
+        "dispute-resolution": {
+          "required": [62934, 64064],
+          "optional": [1661, 64718, 65990]
+        },
+        "liability": {
+          "required": [4562, 66850],
+          "optional": [1661]
+        },
+        "auto-renewal": {
+          "required": [],
+          "optional": [1661]
+        },
+        "cancellation-refunds": {
+          "required": [31502, 33643],
+          "optional": [31863, 34267]
+        },
+        "financial": {
+          "required": [31863],
+          "optional": [32187, 65990]
+        },
+        "termination": {
+          "required": [32187],
+          "optional": [36386]
+        },
+        "unilateral-changes": {
+          "required": [65990],
+          "optional": [31863]
+        }
+      }
+    },
+    "substack-terms": {
+      "sections": [
+        [0, 5000],
+        [12897, 17897],
+        [25795, 30795]
+      ],
+      "categories": {
+        "content-licence": {
+          "required": [3961, 4671],
+          "optional": []
+        },
+        "liability": {
+          "required": [13085],
+          "optional": [13586, 14230, 14566]
+        },
+        "dispute-resolution": {
+          "required": [26348],
+          "optional": []
+        },
+        "unilateral-changes": {
+          "required": [28157],
+          "optional": []
+        },
+        "financial": {
+          "required": [15477],
+          "optional": []
+        },
+        "cancellation-refunds": {
+          "required": [],
+          "optional": [15983]
+        },
+        "termination": {
+          "required": [],
+          "optional": [2217]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [17553, 17831]
+        }
+      }
+    },
+    "proton-terms": {
+      "sections": [
+        [0, 5000],
+        [20571, 25571],
+        [41143, 46143]
+      ],
+      "categories": {
+        "cancellation-refunds": {
+          "required": [21115, 24737],
+          "optional": [21837]
+        },
+        "financial": {
+          "required": [21115, 24737],
+          "optional": [21837, 22160]
+        },
+        "auto-renewal": {
+          "required": [22160],
+          "optional": []
+        },
+        "termination": {
+          "required": [2413, 23039, 24105, 24737],
+          "optional": [2657, 21115, 23534]
+        },
+        "dispute-resolution": {
+          "required": [],
+          "optional": [42135, 42675, 42991, 43558]
+        },
+        "unilateral-changes": {
+          "required": [],
+          "optional": [22160, 43558]
+        },
+        "consumer-rights": {
+          "required": [24737],
+          "optional": [21115]
+        }
+      }
     }
   }
 }

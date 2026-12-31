@@ -41,6 +41,13 @@
     "characters": 60790,
     "sha256": "3e87fb0fdcc14b18bde1ca5cf7ce1caf025582dfa719991186a425bbb6035244"
   },
+  "doordash-terms": {
+    "set": "follow-up",
+    "url": "https://help.doordash.com/en-us/legal/article/cx-terms-and-conditions",
+    "retrieved": "2026-12-31",
+    "characters": 142784,
+    "sha256": "1711792d1ea03b609bd2abdbef6a09594a9c8aac0cce571fc592f00f069c01fc"
+  },
   "dropbox-terms": {
     "set": "development",
     "url": "https://www.dropbox.com/terms",
@@ -118,6 +125,13 @@
     "characters": 32268,
     "sha256": "14f90de3d37b6482df0cfd643accbe2fdf6874097ce2a04c65ca10429f33bd5e"
   },
+  "proton-terms": {
+    "set": "follow-up",
+    "url": "https://proton.me/legal/terms",
+    "retrieved": "2026-12-31",
+    "characters": 46143,
+    "sha256": "19e09f6187bcc87b43912ecebbbddcfbccc4da8732804c44d553d37e42071e4f"
+  },
   "reddit-terms": {
     "set": "development",
     "url": "https://redditinc.com/policies/user-agreement",
@@ -153,6 +167,13 @@
     "characters": 55286,
     "sha256": "4a60a085f451c1103785941376f3199403c4ea3d7b5f1ff34ac46aacffc14598"
   },
+  "squarespace-terms": {
+    "set": "follow-up",
+    "url": "https://www.squarespace.com/terms-of-service",
+    "retrieved": "2026-12-31",
+    "characters": 67839,
+    "sha256": "f4886396a5c829bea7afa97393910c5a6f30ec66e94ca3fc665077fd3cb8432f"
+  },
   "steam-terms": {
     "set": "development",
     "url": "https://store.steampowered.com/subscriber_agreement/",
@@ -166,6 +187,13 @@
     "retrieved": "2026-12-31",
     "characters": 27162,
     "sha256": "d0bdb3286d6a1dfc271a3796eb47b336bdc9ab3693a9445e58ab8ae855a6e382"
+  },
+  "substack-terms": {
+    "set": "follow-up",
+    "url": "https://substack.com/tos",
+    "retrieved": "2026-12-31",
+    "characters": 30795,
+    "sha256": "505d6dabe723d494f1e4ae80e8b75a3af8d5056fc52759a0574a6340ff6c5bec"
   },
   "tiktok-terms": {
     "set": "held-out",
@@ -194,6 +222,13 @@
     "retrieved": "2026-12-31",
     "characters": 11303,
     "sha256": "f1eeeff95829216b64ff9690843536fd38af33dbeb91502a22b9fadbae2aecaf"
+  },
+  "trello-terms": {
+    "set": "follow-up",
+    "url": "https://www.atlassian.com/legal/atlassian-customer-agreement",
+    "retrieved": "2026-12-31",
+    "characters": 47003,
+    "sha256": "d51f586765431929671afc700ede847eefd309aa522069cf4621d3a3259c70da"
   },
   "wikimedia-terms": {
     "set": "development",

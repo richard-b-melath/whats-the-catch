@@ -122,5 +122,27 @@
       "id": "evernote-terms",
       "url": "https://evernote.com/legal/terms-of-service"
     }
+  ],
+  "follow-up": [
+    {
+      "id": "doordash-terms",
+      "url": "https://help.doordash.com/legal/document?type=cx-terms-and-conditions&region=US&locale=en-US"
+    },
+    {
+      "id": "trello-terms",
+      "url": "https://www.atlassian.com/legal/atlassian-customer-agreement"
+    },
+    {
+      "id": "squarespace-terms",
+      "url": "https://www.squarespace.com/terms-of-service"
+    },
+    {
+      "id": "substack-terms",
+      "url": "https://substack.com/tos"
+    },
+    {
+      "id": "proton-terms",
+      "url": "https://proton.me/legal/terms"
+    }
   ]
 }
