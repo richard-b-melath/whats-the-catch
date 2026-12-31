@@ -1,11 +1,11 @@
 # Exposed Google API key
 
-| | |
-|---|---|
-| **Status** | **Open: the key has not been revoked** |
-| **Found** | 2026-12-31, during the project audit |
-| **Exposed since** | 2025-02-28 (commit `1ff2fc0`, first upload) |
-| **Last confirmed active** | 2026-12-31 |
+|                           |                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| **Status**                | **Closed: risk accepted by the owner on 2026-12-31. The key was still active.** |
+| **Found**                 | 2026-12-31, during the project audit                                            |
+| **Exposed since**         | 2025-02-28 (commit `1ff2fc0`, first upload)                                     |
+| **Last confirmed active** | 2026-12-31                                                                      |
 
 ## What happened
 
@@ -29,7 +29,13 @@ It stayed in every version of the file until it was removed on the
 - Did not move the key to an environment variable or any other configuration.
 - Added a pre-commit hook that scans staged content, and a matching CI job.
 
-## Owner actions
+## Decision
+
+The owner chose not to pursue revocation further because the key is on Google's
+free tier. The free-tier status was reported by the owner, not verified. Google
+still accepted the key when it was last checked.
+
+## Optional owner actions
 
 - [ ] Revoke the key in Google AI Studio or Google Cloud Console.
 - [ ] Check its usage and billing for activity you don't recognise.
@@ -39,7 +45,8 @@ It stayed in every version of the file until it was removed on the
 ## Remaining exposure
 
 - The key is still in git history and on the `main` branch. Revoking it is the
-  fix. Rewriting history would not reach existing clones.
-- The `legacy-flask` archive tag must not be created until the key is revoked.
+  only full fix. Rewriting history would not reach existing clones.
+- The `legacy-flask` tag marks the old app, whose source contains the key. Keep
+  the tag and the repository private while the key is active.
 - The pre-commit hook can be skipped with `--no-verify`. CI catches that only
   after a push.

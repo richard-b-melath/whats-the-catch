@@ -3,7 +3,15 @@
 // file does not trigger the scanner itself.
 import { spawnSync } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  symlinkSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
@@ -31,11 +39,31 @@ const pemKey = generateKeyPairSync('rsa', {
 }).privateKey;
 
 const cases = [
-  { name: 'ordinary file is allowed', blocked: false, run: () => write('notes.md', 'Fees are $5.\n') },
-  { name: 'Google key in source', blocked: true, run: () => write('app.py', `KEY="${googleKey}"\n`) },
-  { name: 'Google key in a path with spaces', blocked: true, run: () => write('my docs/a b.txt', `${googleKey}\n`) },
-  { name: 'Google key in a force-added .env', blocked: true, run: () => write('.env', `KEY=${googleKey}\n`) },
-  { name: 'generic hardcoded credential', blocked: true, run: () => write('c.ts', `const apiKey = "${genericSecret}";\n`) },
+  {
+    name: 'ordinary file is allowed',
+    blocked: false,
+    run: () => write('notes.md', 'Fees are $5.\n'),
+  },
+  {
+    name: 'Google key in source',
+    blocked: true,
+    run: () => write('app.py', `KEY="${googleKey}"\n`),
+  },
+  {
+    name: 'Google key in a path with spaces',
+    blocked: true,
+    run: () => write('my docs/a b.txt', `${googleKey}\n`),
+  },
+  {
+    name: 'Google key in a force-added .env',
+    blocked: true,
+    run: () => write('.env', `KEY=${googleKey}\n`),
+  },
+  {
+    name: 'generic hardcoded credential',
+    blocked: true,
+    run: () => write('c.ts', `const apiKey = "${genericSecret}";\n`),
+  },
   { name: 'private key', blocked: true, run: () => write('server.txt', pemKey) },
   {
     name: 'staged key hidden by a clean working copy',
