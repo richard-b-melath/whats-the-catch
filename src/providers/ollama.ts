@@ -1,5 +1,6 @@
 import { z } from '../core/zod.ts';
 import { EXPLANATION_FORMAT, explanationPrompt } from '../core/explain/prompt.ts';
+import type { Prompt } from '../core/summary/summary.ts';
 import { ProviderError, type ExplanationProvider } from './types.ts';
 
 /** The only addresses this provider can contact. Keep the page's CSP in step. */
@@ -69,8 +70,37 @@ export function createOllama(): ExplanationProvider {
     throw problem;
   }
 
+  async function ask(prompt: Prompt, model: string, signal: AbortSignal): Promise<string> {
+    if (isCloudName(model)) throw new ProviderError('failed');
+    const answer = chatSchema.safeParse(
+      await request(
+        `${address}/api/chat`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model,
+            stream: false,
+            think: false,
+            format: prompt.format,
+            options: { temperature: 0, num_ctx: 4096, num_predict: prompt.maxTokens },
+            messages: [
+              { role: 'system', content: prompt.system },
+              { role: 'user', content: prompt.user },
+            ],
+          }),
+        },
+        signal,
+        ANSWER_TIMEOUT,
+      ),
+    );
+    if (!answer.success) throw new ProviderError('failed');
+    return answer.data.message.content;
+  }
+
   return {
     destination: 'this-device',
+    ask,
 
     async listModels(signal) {
       const tags = tagsSchema.safeParse(await readTags(signal));
@@ -88,33 +118,9 @@ export function createOllama(): ExplanationProvider {
       return names;
     },
 
-    async explain(details, model, signal) {
-      if (isCloudName(model)) throw new ProviderError('failed');
-      const { system, user } = explanationPrompt(details);
-      const answer = chatSchema.safeParse(
-        await request(
-          `${address}/api/chat`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              model,
-              stream: false,
-              think: false,
-              format: EXPLANATION_FORMAT,
-              options: { temperature: 0, num_ctx: 4096, num_predict: 400 },
-              messages: [
-                { role: 'system', content: system },
-                { role: 'user', content: user },
-              ],
-            }),
-          },
-          signal,
-          ANSWER_TIMEOUT,
-        ),
-      );
-      if (!answer.success) throw new ProviderError('failed');
-      return answer.data.message.content;
+    explain(details, model, signal) {
+      const prompt = { ...explanationPrompt(details), format: EXPLANATION_FORMAT, maxTokens: 400 };
+      return ask(prompt, model, signal);
     },
   };
 }

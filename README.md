@@ -2,16 +2,18 @@
 
 Understand before you agree.
 
-Terms Analyzer is being rebuilt as an app that runs in the browser and helps
-people understand online agreements. Paste an agreement or choose a PDF, and it lists
-terms to look at, with quotes and severity ratings. The text is checked in the browser
-and isn't sent or saved. PDFs need selectable text, so scans don't work. The limits are
-20 MB and 200 pages.
+Terms Analyzer is a Chrome extension. Open a terms or privacy page, click the icon,
+and a side panel shows in short what to watch out for: a summary, the dangers with a
+severity rating, and the page's exact wording for each one.
 
-AI explanations are optional and off by default. They use
-[Ollama](https://ollama.com) on the same computer, and only the clause being
-explained is sent to it. AI can't add, remove or re-rate findings. Other providers
-aren't available yet.
+- Fixed rules find and rate the dangers. This works without AI.
+- AI writes the summary and points out other terms. It uses
+  [Ollama](https://ollama.com) on the same computer, so the page isn't sent to the
+  internet or saved. AI can be wrong, and it can't change what the rules found.
+- It can read a page only after you click the icon there. It can't read PDFs or
+  Chrome's own pages, and it works on English text.
+
+The repository also has a web version, where you paste an agreement or choose a PDF.
 
 The original Flask prototype is at the `legacy-flask` git tag.
 
@@ -27,15 +29,30 @@ npm install
 
 This also turns on a pre-commit hook that blocks commits containing secrets.
 
-| Command                | Purpose                                                                    |
-| ---------------------- | -------------------------------------------------------------------------- |
-| `npm run dev`          | Start the app locally                                                      |
-| `npm run check`        | Types, lint, formatting, unit tests and build                              |
-| `npm run test:e2e`     | Browser tests (first run `npx playwright install chromium firefox webkit`) |
-| `npm run scan:secrets` | Scan the current files for secrets                                         |
-| `npm run test:secrets` | Check that the hook blocks fake secrets                                    |
+| Command                   | Purpose                                                                    |
+| ------------------------- | -------------------------------------------------------------------------- |
+| `npm run dev`             | Start the web version locally                                              |
+| `npm run build:extension` | Build the extension into `dist-extension/`                                 |
+| `npm run check`           | Types, lint, formatting, unit tests and builds                             |
+| `npm run test:e2e`        | Browser tests (first run `npx playwright install chromium firefox webkit`) |
+| `npm run scan:secrets`    | Scan the current files for secrets                                         |
+| `npm run test:secrets`    | Check that the hook blocks fake secrets                                    |
+
+## Install the extension
+
+1. Install Ollama and download a model: `ollama pull qwen3:8b`
+2. Run `npm run build:extension`
+3. Open `chrome://extensions` and turn on Developer mode.
+4. Choose "Load unpacked" and select the `dist-extension` folder.
+
+After changing the code, build again and press the reload button on the extension's card.
+
+Ollama refuses requests from extensions. The extension removes the `Origin` header
+from its own requests to Ollama so they work. Requests from websites aren't changed.
 
 ## Structure
+
+- `src/extension/`: the side panel, the page reader and the manifest.
 
 - `src/core/`: data contracts, the clause splitter, detection rules and evidence
   checks. Lint rules

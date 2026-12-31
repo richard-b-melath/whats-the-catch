@@ -12,7 +12,7 @@ const storage = ['localStorage', 'sessionStorage', 'indexedDB'];
 const network = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource'];
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'playwright-report', 'test-results'] },
+  { ignores: ['dist', 'dist-extension', 'coverage', 'playwright-report', 'test-results'] },
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],

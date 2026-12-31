@@ -14,7 +14,8 @@ export default defineConfig({
     { name: 'iphone', use: { ...devices['iPhone 15'] } },
   ],
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+    command:
+      'npm run build && npm run build:extension && npm run preview -- --port 4173 --strictPort',
     url: 'http://localhost:4173',
   },
 });

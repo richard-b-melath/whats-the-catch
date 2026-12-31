@@ -1,4 +1,5 @@
 import type { ExplanationRequest } from '../core/explain/prompt.ts';
+import type { Prompt } from '../core/summary/summary.ts';
 
 export type ProviderProblem = 'unreachable' | 'no-models' | 'timeout' | 'failed';
 
@@ -18,4 +19,6 @@ export interface ExplanationProvider {
   destination: 'this-device' | 'external';
   listModels: (signal: AbortSignal) => Promise<string[]>;
   explain: (request: ExplanationRequest, model: string, signal: AbortSignal) => Promise<string>;
+  /** Answers any prompt with JSON. The caller must check the answer. */
+  ask: (prompt: Prompt, model: string, signal: AbortSignal) => Promise<string>;
 }
