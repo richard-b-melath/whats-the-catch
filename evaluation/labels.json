@@ -1,0 +1,275 @@
+{
+  "labelledBy": "Claude; owner review pending",
+  "note": "Numbers are character positions in the text whose hash is in manifest.json. \"required\" clauses should be reported. \"optional\" clauses mention the topic without being the operative term, so reporting them is neither rewarded nor penalised.",
+  "documents": {
+    "netflix-terms": {
+      "labelledUntil": 19624,
+      "categories": {
+        "auto-renewal": {
+          "required": [9951],
+          "optional": [13319]
+        },
+        "financial": {
+          "required": [14163],
+          "optional": [11270]
+        },
+        "termination": {
+          "required": [6909, 13319, 16534],
+          "optional": [1748, 9028, 11270]
+        },
+        "dispute-resolution": {
+          "required": [],
+          "optional": [17545]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [19057]
+        }
+      }
+    },
+    "dropbox-terms": {
+      "labelledUntil": 25397,
+      "categories": {
+        "content-licence": {
+          "required": [2244],
+          "optional": [1599, 8724]
+        },
+        "cancellation-refunds": {
+          "required": [10317, 13468],
+          "optional": []
+        },
+        "auto-renewal": {
+          "required": [9667],
+          "optional": []
+        },
+        "financial": {
+          "required": [10970],
+          "optional": [7758]
+        },
+        "termination": {
+          "required": [12290, 13039],
+          "optional": [9080, 10641, 11703, 12695, 13468]
+        },
+        "liability": {
+          "required": [15866, 16327, 16700],
+          "optional": [3067, 5659, 6123, 8274, 14333, 14971, 16169]
+        },
+        "dispute-resolution": {
+          "required": [17735, 18474, 21892],
+          "optional": [17012, 19250, 19624, 20172, 21021, 22229, 23121]
+        },
+        "unilateral-changes": {
+          "required": [24491],
+          "optional": [8047, 24656, 24994]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [2244]
+        }
+      }
+    },
+    "spotify-terms": {
+      "labelledUntil": 55286,
+      "categories": {
+        "dispute-resolution": {
+          "required": [1493, 27650, 30963, 31939, 32466, 32793, 35805],
+          "optional": [
+            32572, 34524, 36954, 37751, 38834, 39582, 40082, 40188, 41333, 42331, 42704, 43192,
+            43760, 44279, 44443, 44922, 45950, 46207, 47035, 47441, 48229, 49483, 49977, 50693,
+            51628
+          ]
+        },
+        "liability": {
+          "required": [5982, 22690, 25707, 26481, 30446],
+          "optional": [2983, 4284, 17630, 24308, 28557, 24085]
+        },
+        "cancellation-refunds": {
+          "required": [11250, 22690],
+          "optional": [5982]
+        },
+        "auto-renewal": {
+          "required": [10826],
+          "optional": []
+        },
+        "financial": {
+          "required": [9556],
+          "optional": [10201]
+        },
+        "termination": {
+          "required": [12005, 22690],
+          "optional": [6818, 6936, 18358]
+        },
+        "unilateral-changes": {
+          "required": [51628],
+          "optional": [4284, 9556]
+        },
+        "content-licence": {
+          "required": [18695],
+          "optional": [17025, 19823, 20141]
+        }
+      }
+    },
+    "duolingo-privacy": {
+      "labelledUntil": 31022,
+      "categories": {
+        "privacy": {
+          "required": [10266, 12418, 13850, 17549],
+          "optional": [112, 2615, 7178, 8103, 8440, 11189, 13331, 15218, 25933, 29204, 30716]
+        },
+        "unilateral-changes": {
+          "required": [25632],
+          "optional": []
+        },
+        "liability": {
+          "required": [],
+          "optional": [25035]
+        },
+        "termination": {
+          "required": [],
+          "optional": [3379]
+        }
+      }
+    },
+    "reddit-terms": {
+      "labelledUntil": 28483,
+      "categories": {
+        "content-licence": {
+          "required": [9204],
+          "optional": [1037, 1101, 8862, 10357]
+        },
+        "liability": {
+          "required": [6367, 19399, 21442],
+          "optional": [8394, 11161, 12043, 15191, 17477, 20693]
+        },
+        "dispute-resolution": {
+          "required": [22771],
+          "optional": [22560, 23338]
+        },
+        "termination": {
+          "required": [25968],
+          "optional": [1538, 6367, 10586, 15191, 16781, 25702]
+        },
+        "unilateral-changes": {
+          "required": [23964],
+          "optional": [6367]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [4909, 9204]
+        }
+      }
+    },
+    "github-terms": {
+      "labelledUntil": 45855,
+      "categories": {
+        "content-licence": {
+          "required": [14666, 26343],
+          "optional": [
+            788, 13192, 14318, 15632, 16019, 16418, 17019, 17400, 17655, 20946, 27035, 27383, 27648,
+            31242
+          ]
+        },
+        "liability": {
+          "required": [11130, 39946, 41193, 41444],
+          "optional": [
+            2457, 2695, 13576, 27948, 28387, 28563, 37139, 39113, 39691, 40186, 40710, 41005
+          ]
+        },
+        "cancellation-refunds": {
+          "required": [33028, 34006],
+          "optional": []
+        },
+        "financial": {
+          "required": [32104, 34006],
+          "optional": [31867, 32356, 32478, 32617, 33503, 35058, 42465]
+        },
+        "auto-renewal": {
+          "required": [],
+          "optional": [33028]
+        },
+        "termination": {
+          "required": [36857],
+          "optional": [8582, 13192, 22745, 24159]
+        },
+        "unilateral-changes": {
+          "required": [42465],
+          "optional": [2781, 29012, 42126, 43207, 45126]
+        },
+        "dispute-resolution": {
+          "required": [43390],
+          "optional": []
+        },
+        "privacy": {
+          "required": [36029],
+          "optional": [20946, 21809, 26343, 27035, 36464]
+        }
+      }
+    },
+    "discord-terms": {
+      "labelledUntil": 60790,
+      "categories": {
+        "dispute-resolution": {
+          "required": [30682, 31746, 32353, 32547, 33244, 35678, 51373],
+          "optional": [
+            901, 27363, 27633, 28031, 28705, 28929, 29638, 30041, 30112, 31324, 33081, 33572, 33802,
+            34250, 34916, 36038, 36724, 37348, 37808, 38513, 39175, 39887, 40329, 40526, 41466,
+            42842, 42857, 45647, 46375, 48009, 48816, 49854, 52191, 52803, 52909, 56877
+          ]
+        },
+        "liability": {
+          "required": [8466, 23216, 25786, 26744],
+          "optional": [11100, 14656, 15464, 16874, 23610, 25051, 25528, 27030, 27136, 56877, 58337]
+        },
+        "content-licence": {
+          "required": [12406],
+          "optional": [11100, 13973]
+        },
+        "termination": {
+          "required": [21837],
+          "optional": [2578, 10497, 13163, 22695]
+        },
+        "unilateral-changes": {
+          "required": [57597],
+          "optional": [8466, 52909]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [13163]
+        },
+        "financial": {
+          "required": [],
+          "optional": [24716, 38513, 39887]
+        }
+      }
+    },
+    "wikimedia-terms": {
+      "labelledUntil": 50894,
+      "categories": {
+        "termination": {
+          "required": [33326, 38620],
+          "optional": [29366, 29524, 34922, 35508, 36054, 36524, 36999]
+        },
+        "content-licence": {
+          "required": [21222, 24073],
+          "optional": [3623, 6980, 20627, 26323, 27313, 27752, 28090, 28327]
+        },
+        "liability": {
+          "required": [44252, 44710, 45451],
+          "optional": [8657, 10197, 31292, 43615, 42894]
+        },
+        "dispute-resolution": {
+          "required": [19125, 39931, 40877, 41872],
+          "optional": [35508, 42597, 42894, 43403]
+        },
+        "unilateral-changes": {
+          "required": [47161],
+          "optional": [46181, 36054, 38620]
+        },
+        "financial": {
+          "required": [],
+          "optional": [41872, 42894]
+        }
+      }
+    }
+  }
+}

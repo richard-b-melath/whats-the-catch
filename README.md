@@ -41,6 +41,8 @@ This also turns on a pre-commit hook that blocks commits containing secrets.
   copyrighted, so they stay out of git. `node evaluation/collect.mjs` downloads
   them, and `manifest.json` records what was used.
 
-How findings will be rated: [severity methodology](docs/severity-methodology.md) (draft)
+How findings will be rated: [severity methodology](docs/severity-methodology.md)
+
+How well the rules do so far: [evaluation](docs/evaluation.md)
 
 Security incident: [exposed Google API key](docs/security/2026-12-api-key-exposure.md)

@@ -1,0 +1,41 @@
+import type { Adjustment } from './types.ts';
+
+export const NEGATED = /\b(?:not|never|no longer|cannot|neither|nor)\b|n't\b/i;
+export const EXCEPTION = /\b(?:except|unless|other than|apart from)\b/i;
+
+/** "You may not ...", "You agree not to ...": a duty on the reader, not a company power. */
+export const READER_MUST_NOT =
+  /^\W*(?:\(?\w{1,4}[.)]\s*)?(?:you|users?)\s+(?:may|must|shall|will|can|agree)\s?(?:not\b|that you will not)/i;
+
+/** A company power, as opposed to something that merely happens. */
+export const POWER =
+  /\b(?:may|can|will|could|must|reserves?|right to|entitled|decide|necessary|won't)\b/i;
+
+export const ANY_TIME: Adjustment = {
+  pattern: /\bat any time\b(?!,? if\b)|\b(?:any|no|any or no) reason\b|\bwith or without cause\b/i,
+  reason: 'it can be used at any time or for any reason',
+};
+export const DISCRETION: Adjustment = {
+  pattern: /\b(?:sole|absolute|our|its) (?:and absolute )?discretion\b/i,
+  reason: "it is left to the company's discretion",
+};
+export const NO_NOTICE: Adjustment = {
+  pattern:
+    /\bwon't provide (?:any )?notice\b|\bwithout (?:\w+ ){0,2}(?:notice|notification|notifying|warning)\b|\b(?:with or without|no) (?:prior )?notice\b/i,
+  reason: 'it can happen without notice',
+};
+export const LASTING: Adjustment = {
+  pattern: /\bperpetual|\birrevocabl|\bnot\b.{0,30}\brevoke\b|\bindefinitely\b/i,
+  reason: 'it is permanent or has no end date',
+};
+/** Opting out of arbitration itself, not only of a later change or of mass claims. */
+export const ARBITRATION_OPT_OUT: Adjustment = {
+  pattern:
+    /^(?![^]*\b(?:mediation|mass arbitration|material change)\b)[^]*\b(?:opt[- ]?out|decline|reject)\b[^]{0,200}\bwithin (?:thirty|sixty|\d+)\b[^.]{0,10}days\b/i,
+  reason: 'you can opt out within a stated time',
+};
+export const SENSITIVE: Adjustment = {
+  pattern:
+    /\blocation\b|\bcontacts\b|\bcontact list\b|\bhealth\b|\bbiometric|\bchildren|\bprivate messages\b|\bvoice recordings\b/i,
+  reason: 'it covers sensitive information',
+};
