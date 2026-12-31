@@ -39,6 +39,8 @@ export const sourceSpanSchema = z
 export const sourceDocumentSchema = z.strictObject({
   source: z.enum(['paste', 'pdf']),
   text: z.string().refine((text) => text.trim() !== '', { error: 'Document has no text' }),
+  /** For PDFs: where the text of each page starts. */
+  pageStarts: z.array(z.number().int().nonnegative()).min(1).optional(),
 });
 
 export const clauseSchema = z.strictObject({

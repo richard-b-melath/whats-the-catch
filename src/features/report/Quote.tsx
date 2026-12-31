@@ -1,3 +1,4 @@
+import { pageAt } from '../../core/document/pages.ts';
 import { quoteAt } from '../../core/evidence/verify.ts';
 import type { Finding, SourceDocument, SourceSpan } from '../../core/types.ts';
 
@@ -26,6 +27,8 @@ interface Props {
 
 export function Quote({ document, finding, clause }: Props) {
   const inClause = clause ? pieces(document, clause, finding.evidence) : [];
+  const [first] = finding.evidence;
+  const page = first && pageAt(document, first.start);
   return (
     <>
       <blockquote>
@@ -33,6 +36,7 @@ export function Quote({ document, finding, clause }: Props) {
           <p key={span.start}>{quoteAt(document, span)}</p>
         ))}
       </blockquote>
+      {page !== undefined && <p className="hint page">Page {page}</p>}
       {inClause.length > 1 && (
         <details>
           <summary>Show the full clause</summary>

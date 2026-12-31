@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { Report, SourceDocument } from '../core/types.ts';
-import { AgreementForm } from '../features/analyze/AgreementForm.tsx';
+import { AgreementForm, type FileInfo } from '../features/analyze/AgreementForm.tsx';
 import { runAnalysis } from '../features/analyze/runAnalysis.ts';
 import { AiOptions } from '../features/explain/AiOptions.tsx';
 import { useAi } from '../features/explain/useAi.ts';
@@ -10,7 +10,7 @@ import { applyTheme, saveTheme, type Theme } from './theme.ts';
 
 type State =
   | { step: 'form' | 'checking' | 'failed' }
-  | { step: 'report'; document: SourceDocument; report: Report };
+  | { step: 'report'; document: SourceDocument; report: Report; file: FileInfo | undefined };
 
 export function App({ initialTheme }: { initialTheme: Theme }) {
   const [theme, setTheme] = useState(initialTheme);
@@ -25,11 +25,13 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
     setState({ step: 'form' });
   }
 
-  function check(document: SourceDocument) {
+  function check(document: SourceDocument, file?: FileInfo) {
+    // Keeps a PDF's text available for editing or trying again.
+    setText(document.text);
     setState({ step: 'checking' });
     cancel.current = runAnalysis(document, {
       onReport: (report) => {
-        setState({ step: 'report', document, report });
+        setState({ step: 'report', document, report, file });
       },
       onError: () => {
         setState({ step: 'failed' });
@@ -74,6 +76,7 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
           <ReportView
             document={state.document}
             report={state.report}
+            file={state.file}
             ai={ai}
             onEdit={() => {
               returnToForm();

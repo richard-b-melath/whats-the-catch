@@ -43,6 +43,18 @@ The unit tests use invented wording. On the first run, the rules missed 3 of 49
 sentences they should report and wrongly reported 5 of 19 negated sentences.
 These were then fixed, so the tests now pass and are no longer independent.
 
+## PDF files
+
+`node evaluation/pdf-check.mjs` prints the eight development agreements to PDF in
+a one-column and a two-column layout, reads them back and compares the number of
+findings per rule with those from the plain text.
+
+On 2026-12-31, the findings matched in 8 of 8 two-column files and 7 of 8 one-column
+files. The other had one extra finding. These PDFs were
+all made by Chromium and the reader was adjusted using them. PDFs published by
+companies have not been tested, and tables, footnotes and unusual layouts may be
+read in the wrong order.
+
 ## AI explanations
 
 AI explanations are optional and are not part of the scores above. An answer is

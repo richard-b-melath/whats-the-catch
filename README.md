@@ -3,9 +3,10 @@
 Understand before you agree.
 
 Terms Analyzer is being rebuilt as an app that runs in the browser and helps
-people understand online agreements. Paste an agreement and it lists terms to look
-at, with quotes and severity ratings. The text is checked in the browser and isn't
-sent or saved. PDF files aren't supported yet.
+people understand online agreements. Paste an agreement or choose a PDF, and it lists
+terms to look at, with quotes and severity ratings. The text is checked in the browser
+and isn't sent or saved. PDFs need selectable text, so scans don't work. The limits are
+20 MB and 200 pages.
 
 AI explanations are optional and off by default. They use
 [Ollama](https://ollama.com) on the same computer, and only the clause being

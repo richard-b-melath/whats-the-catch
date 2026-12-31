@@ -218,6 +218,20 @@ code {
   font-weight: 600;
 }
 
+.progress:not(:empty) {
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.file {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.page {
+  margin-top: -8px;
+}
+
 .warning {
   margin-bottom: 16px;
   padding: 12px 16px;

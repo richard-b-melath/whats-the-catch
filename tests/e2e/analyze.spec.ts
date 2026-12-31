@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const WORKER = '**/analysis.worker*.js';
-const field = (page: Page) => page.getByRole('textbox', { name: 'Paste an agreement' });
+const field = (page: Page) => page.getByRole('textbox', { name: /^Paste an agreement/ });
 const check = (page: Page) => page.getByRole('button', { name: 'Check agreement' });
 
 /** Sets the text in one step, like a paste. Playwright's fill() is very slow on long text. */
@@ -78,16 +78,6 @@ test('explains input it cannot check and returns to the field', async ({ page })
   await insert(page, 'a'.repeat(500_001));
   await check(page).click();
   await expect(page.getByRole('alert')).toContainText('500,000 characters');
-});
-
-test('explains that a dropped file cannot be read', async ({ page }) => {
-  const data = await page.evaluateHandle(() => {
-    const transfer = new DataTransfer();
-    transfer.items.add(new File(['x'], 'terms.pdf', { type: 'application/pdf' }));
-    return transfer;
-  });
-  await field(page).dispatchEvent('drop', { dataTransfer: data });
-  await expect(page.getByRole('alert')).toContainText('Files can’t be read yet');
 });
 
 test('shows document text as text, not as HTML', async ({ page }) => {

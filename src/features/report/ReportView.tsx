@@ -3,6 +3,7 @@ import { groupFindings } from '../../core/rules/group.ts';
 import { RISK_CATEGORIES, SEVERITIES } from '../../core/schemas.ts';
 import type { Report, SourceDocument } from '../../core/types.ts';
 import { looksEnglish } from '../../ingest/language.ts';
+import type { FileInfo } from '../analyze/AgreementForm.tsx';
 import { AiOptions } from '../explain/AiOptions.tsx';
 import type { AiControls } from '../explain/useAi.ts';
 import { FindingCard, SeverityBadge } from './FindingCard.tsx';
@@ -11,12 +12,13 @@ import { CATEGORY_LABELS } from './labels.ts';
 interface Props {
   document: SourceDocument;
   report: Report;
+  file: FileInfo | undefined;
   ai: AiControls;
   onEdit: () => void;
   onRestart: () => void;
 }
 
-export function ReportView({ document, report, ai, onEdit, onRestart }: Props) {
+export function ReportView({ document, report, file, ai, onEdit, onRestart }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const groups = useMemo(() => groupFindings(report.findings), [report]);
   const clauses = useMemo(
@@ -40,6 +42,23 @@ export function ReportView({ document, report, ai, onEdit, onRestart }: Props) {
         <h2 id="report-title" ref={heading} tabIndex={-1}>
           {groups.length === 0 ? 'No listed terms found' : 'Terms to look at'}
         </h2>
+        {file && (
+          <p className="hint file">
+            Read from {file.name},{' '}
+            {file.pageCount === 1 ? '1 page' : `${file.pageCount.toString()} pages`}. Quotes come
+            from the text in the PDF, so spacing can differ.
+          </p>
+        )}
+        {file && file.emptyPages.length > 0 && (
+          <p className="warning">
+            <strong>
+              {file.emptyPages.length === 1
+                ? `Page ${file.emptyPages.join('')} had almost no text.`
+                : `Pages ${new Intl.ListFormat('en').format(file.emptyPages.map(String))} had almost no text.`}
+            </strong>{' '}
+            Scans and pictures can’t be read, so any terms in them weren’t checked.
+          </p>
+        )}
         {!english && (
           <p className="warning">
             <strong>This text doesn’t look like English.</strong> The check only reads English, so

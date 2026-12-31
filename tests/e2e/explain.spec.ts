@@ -39,7 +39,7 @@ const turnOn = (page: Page) => page.getByRole('radio', { name: /^Ollama/ }).clic
 const explain = (page: Page) => page.getByRole('button', { name: 'Explain with AI' });
 
 async function analyze(page: Page, text = `A private first line.\n\n${CLAUSE}`) {
-  await page.getByRole('textbox', { name: 'Paste an agreement' }).fill(text);
+  await page.getByRole('textbox', { name: /^Paste an agreement/ }).fill(text);
   await page.getByRole('button', { name: 'Check agreement' }).click();
   await expect(page.getByRole('article')).toHaveCount(1);
 }
