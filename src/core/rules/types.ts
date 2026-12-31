@@ -28,6 +28,8 @@ export interface Rule {
   raise: Adjustment[];
   /** Checked in the whole clause. Must meet all four conditions in step 3. */
   lower: Adjustment[];
+  /** Checked in every other clause. The pattern must name what it limits. */
+  lowerElsewhere?: Adjustment[];
   explanation: string;
   impact: string;
   nextStep: string;

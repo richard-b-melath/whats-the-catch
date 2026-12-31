@@ -3,6 +3,7 @@ import {
   ARBITRATION_OPT_OUT,
   DISCRETION,
   LASTING,
+  LINKED_ARBITRATION_OPT_OUT,
   NO_NOTICE,
   POWER,
   READER_MUST_NOT,
@@ -365,6 +366,7 @@ export const RULES: readonly Rule[] = [
     startReason: 'you give up the right to have a court or jury decide',
     raise: [],
     lower: [ARBITRATION_OPT_OUT],
+    lowerElsewhere: [LINKED_ARBITRATION_OPT_OUT],
     explanation: 'Disputes go to a private arbitrator, or are decided without a jury.',
     impact: 'You usually cannot take the company to court, and appeals are limited.',
     nextStep:

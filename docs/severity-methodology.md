@@ -1,6 +1,6 @@
 # Severity methodology
 
-**Version 0.1.0. Approved 2026-12-31 and used by the rules in `src/core/rules`.**
+**Version 0.2.0. Approved 2026-12-31 and used by the rules in `src/core/rules`.**
 
 Severity answers one question: **if the company relies on this clause, how much
 could it cost the person who agreed?** It is not a judgement on whether the
@@ -37,8 +37,9 @@ A limit counts only if **all four** are true:
 1. **It changes the outcome.** The person can avoid or undo the consequence.
 2. **It is specific.** It names an action, a deadline or an amount.
 3. **It is usable.** It has no fee and isn't left to the company's discretion.
-4. **It is connected.** It is in the same clause, or in a section the clause
-   refers to.
+4. **It is connected.** It is in the same clause, in a section the clause refers
+   to, or in a separate clause that names what it limits. The last case is used
+   only for opting out of arbitration.
 
 These never lower severity by themselves:
 
@@ -71,25 +72,25 @@ These never lower severity by themselves:
 This table lists every rule. A test fails if it differs from
 `src/core/rules/rules.ts`.
 
-| Category             | Finding                                      | Start  | Raised because                                                                                                     | Lowered because                                                                |
-| -------------------- | -------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| privacy              | Sells personal data                          | high   | nothing                                                                                                            | the clause gives you a way to opt out of the sale                              |
-| privacy              | Shares personal data with others             | medium | it covers sensitive information                                                                                    | the clause gives you a way to opt out of this sharing                          |
-| privacy              | Keeps data after you leave                   | low    | it is permanent or has no end date; it covers sensitive information                                                | nothing                                                                        |
-| financial            | Can change the price                         | medium | it can happen without notice                                                                                       | your old price applies until you agree to the new one                          |
-| financial            | Can charge extra fees or penalties           | medium | the amount is not stated                                                                                           | the amount is capped                                                           |
-| auto-renewal         | Renews and charges automatically             | medium | the renewal price can be different; you must cancel more than a week ahead                                         | you can get a refund after a renewal you did not want                          |
-| cancellation-refunds | Payments are not refunded                    | medium | it applies even if the company ends the service                                                                    | there is a stated refund window                                                |
-| content-licence      | Wide licence to use your content             | medium | it is permanent or has no end date                                                                                 | the licence ends when you delete the content; you can opt out in your settings |
-| content-licence      | Licence to run the service with your content | low    | it is permanent or has no end date                                                                                 | nothing                                                                        |
-| liability            | Limits what the company owes you             | medium | the most you could recover is very small; it covers almost every kind of loss or claim                             | nothing                                                                        |
-| liability            | You cover the company's losses               | high   | nothing                                                                                                            | it is limited to your own breach                                               |
-| dispute-resolution   | Gives up court or a jury                     | high   | nothing                                                                                                            | you can opt out within a stated time                                           |
-| dispute-resolution   | Bans joining group claims                    | high   | nothing                                                                                                            | you can opt out within a stated time                                           |
-| dispute-resolution   | Limits where or when you can sue             | medium | nothing                                                                                                            | you can use a court where you live                                             |
-| termination          | Can suspend or close your account            | medium | it can be used at any time or for any reason; it can happen without notice; it is left to the company's discretion | you can appeal within a stated time                                            |
-| unilateral-changes   | Can change the agreement                     | medium | it can be used at any time or for any reason; it can happen without notice; it is left to the company's discretion | the old terms apply until you agree to new ones                                |
-| consumer-rights      | Asks you to give up legal rights             | high   | nothing                                                                                                            | nothing                                                                        |
+| Category             | Finding                                      | Start  | Raised because                                                                                                     | Lowered because                                                                                              |
+| -------------------- | -------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| privacy              | Sells personal data                          | high   | nothing                                                                                                            | the clause gives you a way to opt out of the sale                                                            |
+| privacy              | Shares personal data with others             | medium | it covers sensitive information                                                                                    | the clause gives you a way to opt out of this sharing                                                        |
+| privacy              | Keeps data after you leave                   | low    | it is permanent or has no end date; it covers sensitive information                                                | nothing                                                                                                      |
+| financial            | Can change the price                         | medium | it can happen without notice                                                                                       | your old price applies until you agree to the new one                                                        |
+| financial            | Can charge extra fees or penalties           | medium | the amount is not stated                                                                                           | the amount is capped                                                                                         |
+| auto-renewal         | Renews and charges automatically             | medium | the renewal price can be different; you must cancel more than a week ahead                                         | you can get a refund after a renewal you did not want                                                        |
+| cancellation-refunds | Payments are not refunded                    | medium | it applies even if the company ends the service                                                                    | there is a stated refund window                                                                              |
+| content-licence      | Wide licence to use your content             | medium | it is permanent or has no end date                                                                                 | the licence ends when you delete the content; you can opt out in your settings                               |
+| content-licence      | Licence to run the service with your content | low    | it is permanent or has no end date                                                                                 | nothing                                                                                                      |
+| liability            | Limits what the company owes you             | medium | the most you could recover is very small; it covers almost every kind of loss or claim                             | nothing                                                                                                      |
+| liability            | You cover the company's losses               | high   | nothing                                                                                                            | it is limited to your own breach                                                                             |
+| dispute-resolution   | Gives up court or a jury                     | high   | nothing                                                                                                            | you can opt out within a stated time; a separate clause lets you opt out of arbitration within a stated time |
+| dispute-resolution   | Bans joining group claims                    | high   | nothing                                                                                                            | you can opt out within a stated time                                                                         |
+| dispute-resolution   | Limits where or when you can sue             | medium | nothing                                                                                                            | you can use a court where you live                                                                           |
+| termination          | Can suspend or close your account            | medium | it can be used at any time or for any reason; it can happen without notice; it is left to the company's discretion | you can appeal within a stated time                                                                          |
+| unilateral-changes   | Can change the agreement                     | medium | it can be used at any time or for any reason; it can happen without notice; it is left to the company's discretion | the old terms apply until you agree to new ones                                                              |
+| consumer-rights      | Asks you to give up legal rights             | high   | nothing                                                                                                            | nothing                                                                                                      |
 
 ## Worked examples
 
@@ -123,6 +124,7 @@ Every report records the methodology version.
 From 1.0.0, any change that alters a rating needs a changelog entry here and a
 fresh evaluation run.
 
-| Version | Date       | Change                 |
-| ------- | ---------- | ---------------------- |
-| 0.1.0   | 2026-12-31 | First approved version |
+| Version | Date       | Change                                                                                                                |
+| ------- | ---------- | --------------------------------------------------------------------------------------------------------------------- |
+| 0.1.0   | 2026-12-31 | First approved version                                                                                                |
+| 0.2.0   | 2026-12-31 | An arbitration opt-out in a separate clause can lower the arbitration rating. It does not lower a class action waiver |

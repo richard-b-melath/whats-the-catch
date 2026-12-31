@@ -34,6 +34,12 @@ export const ARBITRATION_OPT_OUT: Adjustment = {
     /^(?![^]*\b(?:mediation|mass arbitration|material change)\b)[^]*\b(?:opt[- ]?out|decline|reject)\b[^]{0,200}\bwithin (?:thirty|sixty|\d+)\b[^.]{0,10}days\b/i,
   reason: 'you can opt out within a stated time',
 };
+/** The same right in a separate clause, which must name arbitration and be the reader's. */
+export const LINKED_ARBITRATION_OPT_OUT: Adjustment = {
+  pattern:
+    /^(?![^]*\b(?:mediation|mass arbitration|material change)\b)(?=[^]*\barbitrat)[^]*\byou (?:can|may|have the right to)\b[^.]{0,40}\b(?:opt[- ]?out|decline|reject)\b[^]{0,250}\bwithin (?:thirty|sixty|\d+)\b[^.]{0,10}days\b/i,
+  reason: 'a separate clause lets you opt out of arbitration within a stated time',
+};
 export const SENSITIVE: Adjustment = {
   pattern:
     /\blocation\b|\bcontacts\b|\bcontact list\b|\bhealth\b|\bbiometric|\bchildren|\bprivate messages\b|\bvoice recordings\b/i,

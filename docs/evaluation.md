@@ -18,7 +18,7 @@ downloads them, and scoring stops if a page has changed since it was labelled.
 - Matching is by clause and category. The score does not check severity, the
   explanation or whether each quote is the best one.
 
-## Development results, methodology 0.1.0
+## Development results, methodology 0.2.0
 
 | Category             | Labelled | Found | Missed | False positives | Optional reported | Precision | Recall |
 | -------------------- | -------- | ----- | ------ | --------------- | ----------------- | --------- | ------ |

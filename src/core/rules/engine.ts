@@ -95,6 +95,13 @@ function matchSentence(rule: Rule, sentence: Sentence): SourceSpan[] | undefined
 /** Applies every rule to every clause. The same text always gives the same findings. */
 export function detect(text: string, clauses: readonly Clause[]): Finding[] {
   const findings: Finding[] = [];
+  const clauseTexts = clauses.map(({ span }) => normalise(text.slice(span.start, span.end)));
+  const linked = new Map(
+    RULES.map((rule) => [
+      rule.id,
+      rule.lowerElsewhere?.find(({ pattern }) => clauseTexts.some((other) => pattern.test(other))),
+    ]),
+  );
   for (const clause of clauses) {
     const sentences = readSentences(text, clause);
     const clauseText = normalise(text.slice(clause.span.start, clause.span.end));
@@ -111,7 +118,8 @@ export function detect(text: string, clauses: readonly Clause[]): Finding[] {
       if (evidence.size === 0) continue;
 
       const raised = rule.raise.find(({ pattern }) => matched.some((text) => pattern.test(text)));
-      const lowered = rule.lower.find(({ pattern }) => pattern.test(clauseText));
+      const lowered =
+        rule.lower.find(({ pattern }) => pattern.test(clauseText)) ?? linked.get(rule.id);
       const severity = rate(rule.start, raised !== undefined, lowered !== undefined);
       const reasons = [`Starts at ${rule.start} because ${rule.startReason}.`];
       if (raised) reasons.push(`Raised because ${raised.reason}.`);

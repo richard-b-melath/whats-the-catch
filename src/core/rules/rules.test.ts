@@ -226,6 +226,32 @@ describe('severity', () => {
     expect(findings[0]?.severity).toBe('high');
   });
 
+  describe('an opt-out in a separate clause', () => {
+    const rating = (ruleId: string, optOut: string) =>
+      run(
+        `Disputes go to binding arbitration.\n\nYou may not join a class action.\n\n${optOut}`,
+      ).find((finding) => finding.ruleId === ruleId)?.severity;
+    const linked = 'You can decline this agreement to arbitrate by emailing us within 30 days.';
+
+    it('lowers arbitration when it names arbitration', () => {
+      expect(rating('disputes.arbitration', linked)).toBe('medium');
+    });
+
+    it('does not lower the class action waiver', () => {
+      expect(rating('disputes.class-waiver', linked)).toBe('high');
+    });
+
+    it.each([
+      'You may opt out of marketing emails within 30 days.',
+      'You may opt out of arbitration.',
+      'We may opt out of arbitration within 30 days.',
+      'After mediation, you may opt out of arbitration within 30 days.',
+      'You may reject a material change to the arbitration agreement within 30 days.',
+    ])('does not count: %s', (optOut) => {
+      expect(rating('disputes.arbitration', optOut)).toBe('high');
+    });
+  });
+
   it('marks clauses for some regions as possible', () => {
     const [finding] = run('If you live in the United States, you agree to binding arbitration.');
     expect(finding?.confidence).toBe('possible');
@@ -235,11 +261,11 @@ describe('severity', () => {
     const squash = (text: string) => text.replace(/-{3,}/g, '---').replace(/[ \t]+/g, ' ');
     const doc = squash(readFileSync('docs/severity-methodology.md', 'utf8'));
     expect(doc).toContain(`Version ${METHODOLOGY_VERSION}`);
-    for (const { category, title, start, raise, lower } of RULES) {
+    for (const { category, title, start, raise, lower, lowerElsewhere = [] } of RULES) {
       const list = (items: { reason: string }[]) =>
         items.map(({ reason }) => reason).join('; ') || 'nothing';
       expect(doc).toContain(
-        `| ${category} | ${title} | ${start} | ${list(raise)} | ${list(lower)} |`,
+        `| ${category} | ${title} | ${start} | ${list(raise)} | ${list([...lower, ...lowerElsewhere])} |`,
       );
     }
   });
