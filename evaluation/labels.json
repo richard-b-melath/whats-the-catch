@@ -629,6 +629,329 @@
           "optional": [416]
         }
       }
+    },
+    "pinterest-terms": {
+      "sections": [
+        [0, 8000],
+        [12134, 20134],
+        [24268, 32268]
+      ],
+      "categories": {
+        "termination": {
+          "required": [7315, 15926],
+          "optional": [596, 3603, 6263, 13953, 16519, 18301]
+        },
+        "unilateral-changes": {
+          "required": [29187],
+          "optional": [2815, 18301, 18602, 29896]
+        },
+        "liability": {
+          "required": [16644, 18301, 18938, 19583],
+          "optional": [7315, 14938, 15647, 17184, 17319, 17510, 17729, 18054, 18483, 19814]
+        },
+        "dispute-resolution": {
+          "required": [28345],
+          "optional": [24583, 24880, 26341, 26998, 27428, 27679, 27959, 28887]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [1607, 1964, 2600]
+        }
+      }
+    },
+    "trainline-terms": {
+      "sections": [[0, 11303]],
+      "categories": {
+        "dispute-resolution": {
+          "required": [596],
+          "optional": [9568, 9883]
+        },
+        "liability": {
+          "required": [6213, 6673, 7651],
+          "optional": [6042, 8394, 8655, 9568, 9827]
+        },
+        "financial": {
+          "required": [],
+          "optional": [6502]
+        },
+        "unilateral-changes": {
+          "required": [5440],
+          "optional": []
+        },
+        "cancellation-refunds": {
+          "required": [],
+          "optional": [134]
+        }
+      }
+    },
+    "snap-privacy": {
+      "sections": [
+        [0, 8000],
+        [13905, 21905],
+        [27811, 35811]
+      ],
+      "categories": {
+        "privacy": {
+          "required": [31802],
+          "optional": [
+            985, 6846, 16460, 17370, 17475, 18189, 28421, 28937, 29201, 29835, 30026, 30760, 31320,
+            31649
+          ]
+        },
+        "unilateral-changes": {
+          "required": [34196, 34364],
+          "optional": []
+        },
+        "termination": {
+          "required": [],
+          "optional": [33367]
+        }
+      }
+    },
+    "bumble-terms": {
+      "sections": [
+        [0, 8000],
+        [43511, 51511],
+        [87022, 95022]
+      ],
+      "categories": {
+        "auto-renewal": {
+          "required": [624],
+          "optional": []
+        },
+        "financial": {
+          "required": [],
+          "optional": [624, 47284, 49653]
+        },
+        "dispute-resolution": {
+          "required": [1096, 93585],
+          "optional": [6643]
+        },
+        "cancellation-refunds": {
+          "required": [4309, 46820, 50229],
+          "optional": [1802, 43701, 44113, 44310, 44679, 44846, 45326, 45653]
+        },
+        "termination": {
+          "required": [2608, 4309],
+          "optional": [3458, 6643, 46820, 48826, 49653]
+        },
+        "liability": {
+          "required": [49653, 87823, 88387],
+          "optional": [4309, 87473, 92514, 92811]
+        },
+        "unilateral-changes": {
+          "required": [89894],
+          "optional": [49653, 87473, 90548]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [2774, 3458, 91857]
+        }
+      }
+    },
+    "deliveroo-terms": {
+      "sections": [
+        [0, 8000],
+        [77888, 85888],
+        [155776, 163776]
+      ],
+      "categories": {
+        "termination": {
+          "required": [4349, 5519, 84126, 84863],
+          "optional": [84447]
+        },
+        "liability": {
+          "required": [3562, 158891, 159411, 159987],
+          "optional": [7714, 158452]
+        },
+        "cancellation-refunds": {
+          "required": [84447],
+          "optional": [4349, 78267, 78793]
+        },
+        "unilateral-changes": {
+          "required": [80715, 162248],
+          "optional": [81194, 82649, 83582]
+        },
+        "financial": {
+          "required": [],
+          "optional": [3562, 6886, 82649, 85702, 156001]
+        },
+        "dispute-resolution": {
+          "required": [],
+          "optional": [161584, 162248]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [156001, 160633]
+        }
+      }
+    },
+    "nytimes-terms": {
+      "sections": [
+        [0, 8000],
+        [25137, 33137],
+        [50275, 58275]
+      ],
+      "categories": {
+        "dispute-resolution": {
+          "required": [1066, 28833, 29039, 30471],
+          "optional": [556, 28461, 31363, 31955, 33133]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [1810]
+        },
+        "unilateral-changes": {
+          "required": [2716],
+          "optional": [3066, 3494]
+        },
+        "termination": {
+          "required": [3494, 28049],
+          "optional": [498, 3066, 27445, 28326, 53214]
+        },
+        "liability": {
+          "required": [25748, 26011],
+          "optional": [291, 3494, 6460, 52757, 53214, 54567]
+        },
+        "content-licence": {
+          "required": [],
+          "optional": [53214]
+        },
+        "cancellation-refunds": {
+          "required": [],
+          "optional": [27445, 54567, 57627]
+        }
+      }
+    },
+    "patreon-terms": {
+      "sections": [
+        [0, 8000],
+        [19919, 27919],
+        [39839, 47839]
+      ],
+      "categories": {
+        "termination": {
+          "required": [4697],
+          "optional": [4509, 24449, 24845, 26376]
+        },
+        "auto-renewal": {
+          "required": [22632],
+          "optional": [6530, 20425, 20993, 21930, 25349]
+        },
+        "financial": {
+          "required": [22632],
+          "optional": [6530]
+        },
+        "liability": {
+          "required": [41251, 42401],
+          "optional": [3702, 41135, 41713, 41823, 42216, 46747]
+        },
+        "content-licence": {
+          "required": [],
+          "optional": [40697]
+        },
+        "dispute-resolution": {
+          "required": [43205],
+          "optional": [43050, 43828, 44105]
+        },
+        "unilateral-changes": {
+          "required": [44395],
+          "optional": [24845, 44610, 44913, 45438]
+        },
+        "cancellation-refunds": {
+          "required": [],
+          "optional": [26376]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [987]
+        }
+      }
+    },
+    "wyze-privacy": {
+      "sections": [
+        [0, 8000],
+        [17915, 25915],
+        [35830, 43830]
+      ],
+      "categories": {
+        "unilateral-changes": {
+          "required": [769],
+          "optional": []
+        },
+        "privacy": {
+          "required": [18757, 19073, 22371],
+          "optional": [
+            2942, 5894, 6934, 17946, 18326, 19504, 19700, 21067, 23405, 36031, 40314, 42398
+          ]
+        }
+      }
+    },
+    "tiktok-terms": {
+      "sections": [
+        [0, 8000],
+        [16790, 24790],
+        [33580, 41580]
+      ],
+      "categories": {
+        "content-licence": {
+          "required": [16930, 20183],
+          "optional": [17671, 18141, 21968]
+        },
+        "termination": {
+          "required": [],
+          "optional": [7194, 7570, 18141, 19354, 33696, 34308]
+        },
+        "liability": {
+          "required": [35525],
+          "optional": [22933, 36439, 36640]
+        },
+        "dispute-resolution": {
+          "required": [38423, 39174],
+          "optional": [36786, 37422, 39687]
+        },
+        "unilateral-changes": {
+          "required": [34383],
+          "optional": [1772, 34465, 34846, 35408]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [3890, 4498, 20183]
+        }
+      }
+    },
+    "evernote-terms": {
+      "sections": [
+        [0, 8000],
+        [50873, 58873],
+        [101747, 109747]
+      ],
+      "categories": {
+        "dispute-resolution": {
+          "required": [1750, 55785, 57306, 103905],
+          "optional": [50940, 51457, 52091, 53123, 53877, 54610, 56617, 57281, 57693, 103260]
+        },
+        "liability": {
+          "required": [5780, 7295],
+          "optional": [6904, 58477, 104445]
+        },
+        "unilateral-changes": {
+          "required": [4841],
+          "optional": [1242, 5091]
+        },
+        "termination": {
+          "required": [101914],
+          "optional": [5091]
+        },
+        "cancellation-refunds": {
+          "required": [],
+          "optional": [58477, 104445, 108754]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [2812]
+        }
+      }
     }
   }
 }
