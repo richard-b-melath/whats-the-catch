@@ -4,7 +4,7 @@ Understand before you agree.
 
 Terms Analyzer is being rebuilt as an app that runs in the browser and helps
 people understand online agreements. **It can't analyze agreements yet.** This
-version has the page shell, theme and data contracts only.
+version has the page shell and parts of the engine, which aren't connected yet.
 
 The original Flask prototype is at the `legacy-flask` git tag.
 
@@ -30,10 +30,17 @@ This also turns on a pre-commit hook that blocks commits containing secrets.
 
 ## Structure
 
-- `src/core/`: data contracts and, later, the analysis engine. Lint rules keep
-  UI code, storage and network access out.
+- `src/core/`: data contracts, the clause splitter and evidence checks. Lint rules
+  keep UI code, storage and network access out.
+- `src/ingest/`: checks and limits for pasted text.
 - `src/app/`: page shell and theme.
 - `src/styles/`: colours and base styles.
 - `tests/e2e/`: browser tests against the production build.
+
+- `evaluation/`: agreements used to develop and test the rules. Full texts are
+  copyrighted, so they stay out of git. `node evaluation/collect.mjs` downloads
+  them, and `manifest.json` records what was used.
+
+How findings will be rated: [severity methodology](docs/severity-methodology.md) (draft)
 
 Security incident: [exposed Google API key](docs/security/2026-12-api-key-exposure.md)

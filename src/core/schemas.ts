@@ -45,6 +45,8 @@ export const clauseSchema = z.strictObject({
   id: requiredText,
   span: sourceSpanSchema,
   heading: requiredText.optional(),
+  /** Set when a long list was split: the introduction the items depend on, such as "We will never:". */
+  leadIn: sourceSpanSchema.optional(),
 });
 
 /** Evidence is stored as spans only. Quotes are always cut from the source text. */

@@ -1,0 +1,15 @@
+{
+  "development": [
+    { "id": "spotify-terms", "url": "https://www.spotify.com/us/legal/end-user-agreement/" },
+    { "id": "netflix-terms", "url": "https://help.netflix.com/legal/termsofuse" },
+    { "id": "dropbox-terms", "url": "https://www.dropbox.com/terms" },
+    { "id": "reddit-terms", "url": "https://redditinc.com/policies/user-agreement" },
+    {
+      "id": "github-terms",
+      "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+    },
+    { "id": "discord-terms", "url": "https://discord.com/terms" },
+    { "id": "duolingo-privacy", "url": "https://www.duolingo.com/privacy" },
+    { "id": "wikimedia-terms", "url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use" }
+  ]
+}
