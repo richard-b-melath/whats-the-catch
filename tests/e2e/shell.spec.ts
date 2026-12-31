@@ -17,8 +17,9 @@ for (const theme of ['light', 'dark'] as const) {
 test('theme switch works by keyboard and survives a reload', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  await page.keyboard.press('Tab');
   const toggle = page.getByRole('switch', { name: 'Dark mode' });
+  await expect(toggle).toBeVisible();
+  await page.keyboard.press('Tab');
   await expect(toggle).toBeFocused();
   await page.keyboard.press('Space');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(26, 26, 46)');

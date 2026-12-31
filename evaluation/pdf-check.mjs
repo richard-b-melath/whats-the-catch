@@ -8,7 +8,8 @@ import { analyze } from '../src/core/analyze.ts';
 import { buildPdfText } from '../src/ingest/pdf-text.ts';
 
 const here = import.meta.dirname;
-const ids = Object.keys(JSON.parse(readFileSync(join(here, 'manifest.json'), 'utf8')));
+const manifest = JSON.parse(readFileSync(join(here, 'manifest.json'), 'utf8'));
+const ids = Object.keys(manifest).filter((id) => manifest[id].set === 'development');
 const LAYOUTS = {
   'one column': 'font: 11pt Georgia',
   'two columns': 'font: 9pt Arial; columns: 2; text-align: justify; hyphens: auto',

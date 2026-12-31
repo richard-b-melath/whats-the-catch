@@ -27,13 +27,13 @@ npm install
 
 This also turns on a pre-commit hook that blocks commits containing secrets.
 
-| Command                | Purpose                                                     |
-| ---------------------- | ----------------------------------------------------------- |
-| `npm run dev`          | Start the app locally                                       |
-| `npm run check`        | Types, lint, formatting, unit tests and build               |
-| `npm run test:e2e`     | Browser tests (first run `npx playwright install chromium`) |
-| `npm run scan:secrets` | Scan the current files for secrets                          |
-| `npm run test:secrets` | Check that the hook blocks fake secrets                     |
+| Command                | Purpose                                                                    |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `npm run dev`          | Start the app locally                                                      |
+| `npm run check`        | Types, lint, formatting, unit tests and build                              |
+| `npm run test:e2e`     | Browser tests (first run `npx playwright install chromium firefox webkit`) |
+| `npm run scan:secrets` | Scan the current files for secrets                                         |
+| `npm run test:secrets` | Check that the hook blocks fake secrets                                    |
 
 ## Structure
 

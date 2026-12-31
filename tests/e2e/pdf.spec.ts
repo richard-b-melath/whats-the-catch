@@ -98,7 +98,8 @@ for (const [name, file, message] of [
   test(`explains ${name} and keeps pasted text`, async ({ page }) => {
     await page.getByRole('textbox').fill('My pasted text');
     await choose(page, file());
-    await expect(problem(page)).toContainText(message);
+    // Reading a long PDF takes several seconds in WebKit when many tests run at once.
+    await expect(problem(page)).toContainText(message, { timeout: 20_000 });
     await expect(page.getByRole('textbox')).toHaveValue('My pasted text');
     await expect(page.getByRole('button', { name: 'Check agreement' })).toBeVisible();
   });

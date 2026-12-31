@@ -1,41 +1,93 @@
 # Evaluation
 
-**Development results only. They do not show how the rules perform on
-agreements they have not seen.**
+**On ten agreements the rules had never seen, 87% of what they reported was
+right and they found 85% of the labelled terms.** The target was 85% and 75%.
+The sample is small and the labels have not been checked by a second person, so
+read this as an early estimate. It is not a measure of legal accuracy.
 
-Run `node evaluation/score.mjs`, or add `--errors` to list mistakes. The
-agreement texts are not in the repository. `node evaluation/collect.mjs`
-downloads them, and scoring stops if a page has changed since it was labelled.
+Run `node evaluation/score.mjs` for the development agreements, or add
+`--held-out`. Add `--errors` to list mistakes. The agreement texts are not in the
+repository, and scoring stops if a text differs from the one that was labelled.
+`node evaluation/collect.mjs <id>` downloads one again. Without an id it replaces
+all of them, and pages that have changed since can no longer be scored.
 
 ## Method
 
-- Eight English agreements were labelled clause by clause before the rules were
-  written. For Reddit, only the agreement for users outside Europe was labelled.
-- A **required** label is a clause that should be reported. An **optional** label
-  is a clause that mentions the topic without being the main term, such as a
-  summary or arbitration procedure. Optional clauses count neither for nor
-  against the rules.
-- Matching is by clause and category. The score does not check severity, the
+- **30 English agreements:** 20 to develop the rules and 10 held out. The held-out
+  ten were the first in a list, fixed in advance, that loaded in English. Pages
+  that refused automated reading were left out.
+- **Order of work:** the rules were frozen in commit `2509106` before Claude read
+  the held-out agreements. Their labels were committed in `519e965`, and they were
+  then scored once. The rules have not been changed since.
+- **Sampling:** eight development agreements were labelled in full, except Reddit,
+  where only the agreement for users outside Europe was. The other 22 were
+  labelled only at the start, middle and end if they were long: 5,000 characters
+  each for development and 8,000 for held-out.
+- **Labels:** a **required** label is a clause that should be reported. An
+  **optional** label is a clause that mentions the topic without being the main
+  term, such as a summary. Optional clauses count neither for nor against the rules.
+- **Matching** is by clause and category. The score does not check severity, the
   explanation or whether each quote is the best one.
 
-## Development results, methodology 0.2.0
+## Held-out results, methodology 0.2.0
+
+Scored on 2026-12-31: Pinterest, Trainline, Snap (privacy), Bumble, Deliveroo, New
+York Times, Patreon, Wyze (privacy), TikTok and Evernote.
 
 | Category             | Labelled | Found | Missed | False positives | Optional reported | Precision | Recall |
 | -------------------- | -------- | ----- | ------ | --------------- | ----------------- | --------- | ------ |
-| privacy              | 5        | 5     | 0      | 0               | 1                 | 100%      | 100%   |
-| financial            | 5        | 5     | 0      | 0               | 0                 | 100%      | 100%   |
-| auto-renewal         | 3        | 3     | 0      | 0               | 0                 | 100%      | 100%   |
-| cancellation-refunds | 6        | 6     | 0      | 0               | 0                 | 100%      | 100%   |
-| content-licence      | 8        | 8     | 0      | 0               | 7                 | 100%      | 100%   |
-| liability            | 22       | 22    | 0      | 0               | 6                 | 100%      | 100%   |
-| dispute-resolution   | 23       | 23    | 0      | 0               | 36                | 100%      | 100%   |
-| termination          | 12       | 12    | 0      | 0               | 12                | 100%      | 100%   |
-| unilateral-changes   | 7        | 7     | 0      | 0               | 6                 | 100%      | 100%   |
+| privacy              | 4        | 4     | 0      | 0               | 5                 | 100%      | 100%   |
+| financial            | 1        | 0     | 1      | 0               | 2                 | n/a       | 0%     |
+| auto-renewal         | 2        | 2     | 0      | 1               | 4                 | 67%       | 100%   |
+| cancellation-refunds | 4        | 3     | 1      | 0               | 2                 | 100%      | 75%    |
+| content-licence      | 2        | 2     | 0      | 0               | 1                 | 100%      | 100%   |
+| liability            | 21       | 17    | 4      | 0               | 10                | 100%      | 81%    |
+| dispute-resolution   | 15       | 14    | 1      | 1               | 7                 | 93%       | 93%    |
+| termination          | 12       | 9     | 3      | 5               | 8                 | 64%       | 75%    |
+| unilateral-changes   | 12       | 11    | 1      | 2               | 6                 | 85%       | 92%    |
 | consumer-rights      | 0        | 0     | 0      | 0               | 0                 | n/a       | n/a    |
-| ALL                  | 91       | 91    | 0      | 0               | 68                | 100%      | 100%   |
+| ALL                  | 73       | 62    | 11     | 9               | 45                | 87%       | 85%    |
 
-Before any fixes, the first version of the rules scored 88% precision and 97%
-recall on the same agreements.
+- **How sure this is:** the 95% ranges are about 78–93% for precision and 75–91%
+  for recall. The true ranges are wider, because clauses from one agreement
+  resemble each other. Only liability, dispute resolution, termination and
+  unilateral changes have ten or more labels, so the other rows show very little.
+- **Main weakness:** five of the nine false positives report the reader's own right
+  to cancel or close an account as the company's power to close it.
+- **Missed terms:** five of the eleven are in Deliveroo's terms, which use less
+  common wording. Others are limits on responsibility for shared accounts and
+  third-party tools, and TikTok's rule on which courts hear disputes.
+- **Optional clauses:** 45 further findings were on optional clauses. Counting them
+  all as mistakes would lower precision to 53%.
+- Trainline's saved page is mostly a table of contents, so it tests little.
+
+These agreements have now been used. Rules changed because of these mistakes need
+new agreements for the next independent score.
+
+## Development results, methodology 0.2.0
+
+**The rules were tuned on these agreements, so high scores are expected.**
+
+| Category             | Labelled | Found | Missed | False positives | Optional reported | Precision | Recall |
+| -------------------- | -------- | ----- | ------ | --------------- | ----------------- | --------- | ------ |
+| privacy              | 7        | 6     | 1      | 0               | 6                 | 100%      | 86%    |
+| financial            | 8        | 8     | 0      | 0               | 3                 | 100%      | 100%   |
+| auto-renewal         | 4        | 4     | 0      | 0               | 0                 | 100%      | 100%   |
+| cancellation-refunds | 9        | 9     | 0      | 0               | 1                 | 100%      | 100%   |
+| content-licence      | 9        | 9     | 0      | 0               | 7                 | 100%      | 100%   |
+| liability            | 34       | 34    | 0      | 0               | 11                | 100%      | 100%   |
+| dispute-resolution   | 35       | 35    | 0      | 0               | 41                | 100%      | 100%   |
+| termination          | 21       | 21    | 0      | 0               | 20                | 100%      | 100%   |
+| unilateral-changes   | 17       | 17    | 0      | 0               | 10                | 100%      | 100%   |
+| consumer-rights      | 2        | 2     | 0      | 0               | 0                 | 100%      | 100%   |
+| ALL                  | 146      | 145   | 1      | 0               | 99                | 100%      | 99%    |
+
+The missed clause makes profiles public by default. The rules have no finding for
+that yet.
+
+Before tuning, the first version of the rules scored 88% precision and 97% recall
+on the first eight agreements. The later version scored 84% and 69% on the next
+twelve, before it was tuned on them.
 
 ## Invented sentences
 
@@ -45,15 +97,16 @@ These were then fixed, so the tests now pass and are no longer independent.
 
 ## PDF files
 
-`node evaluation/pdf-check.mjs` prints the eight development agreements to PDF in
+`node evaluation/pdf-check.mjs` prints the 20 development agreements to PDF in
 a one-column and a two-column layout, reads them back and compares the number of
 findings per rule with those from the plain text.
 
-On 2026-12-31, the findings matched in 8 of 8 two-column files and 7 of 8 one-column
-files. The other had one extra finding. These PDFs were
-all made by Chromium and the reader was adjusted using them. PDFs published by
-companies have not been tested, and tables, footnotes and unusual layouts may be
-read in the wrong order.
+On 2026-12-31, the numbers matched in 17 of 20 two-column files and 16 of 20
+one-column files. In the others, one or two findings per rule were added or lost.
+In one two-column file, the only finding about which courts hear disputes was
+lost. These PDFs were all made by Chromium, and the reader was adjusted using
+eight of the agreements. PDFs published by companies have not been tested, and
+tables, footnotes and unusual layouts may be read in the wrong order.
 
 ## AI explanations
 
@@ -75,18 +128,15 @@ models such as `llama3.2` were tried only briefly.
 
 ## Limitations
 
-- **The rules were tuned on these agreements.** High scores here are expected.
-- **One labeller.** Claude wrote both the labels and the rules. The project owner
-  has not reviewed the labels yet.
-- **Small samples.** Several categories have fewer than ten labels. Consumer
-  rights has none, so it is tested only with invented sentences.
+- **One labeller.** Claude wrote both the labels and the rules, and knows
+  agreements like these in general. The project owner has not confirmed a review
+  of the labels.
+- **Small samples.** Six categories have fewer than ten held-out labels. Consumer
+  rights has none.
+- **Partial reading.** Mistakes outside the labelled parts of long agreements are
+  not counted.
 - **Narrow range.** The agreements are English, mostly from US companies and
   mostly for online services.
 - **Many optional labels.** Reports include these clauses, so readers see more
   entries than the false positive count suggests.
 - This is not a measure of legal accuracy.
-
-## Next
-
-The target is at least 85% precision and 75% recall on ten held-out agreements,
-scored once after the rules are frozen.

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Tests the production build. Firefox and WebKit are added in Phase 6.
+// Tests the production build. Playwright's WebKit is close to Safari, but not the same.
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
@@ -9,6 +9,9 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    { name: 'iphone', use: { ...devices['iPhone 15'] } },
   ],
   webServer: {
     command: 'npm run build && npm run preview -- --port 4173 --strictPort',
