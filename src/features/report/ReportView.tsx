@@ -125,7 +125,8 @@ export function ReportView({ document, report, file, ai, onEdit, onRestart }: Pr
         )}
         <p>
           It looks for known wording using fixed rules, so it can miss terms or flag harmless ones.
-          It doesn’t read linked documents or know the law where you live. For an important
+          In two small tests on new agreements, it missed up to 3 in every 10 terms it should have
+          found. It doesn’t read linked documents or know the law where you live. For an important
           decision, ask a qualified adviser.
         </p>
         <p className="hint">Rating method version {report.methodologyVersion}</p>

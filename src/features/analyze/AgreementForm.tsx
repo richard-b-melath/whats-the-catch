@@ -19,6 +19,8 @@ const PROBLEMS = {
   'no-text':
     'No text was found in this PDF. It’s probably a scan or a picture, which can’t be read here.',
   'too-slow': 'This PDF took too long to read. Open it yourself, copy the text and paste it.',
+  'reader-missing':
+    'The PDF reader couldn’t load. Check your connection, copy any text you want to keep, then reload the page.',
   damaged: 'This PDF couldn’t be read. It may be damaged. Try downloading it again.',
 } as const satisfies Record<PdfProblem, string> & Record<string, string>;
 

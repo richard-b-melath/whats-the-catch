@@ -47,7 +47,7 @@ This also turns on a pre-commit hook that blocks commits containing secrets.
 - `src/app/`: page shell and theme.
 - `src/styles/`: colours and base styles.
 - `tests/e2e/`: browser tests against the production build.
-
+- `public/`: security headers and the 404 page.
 - `evaluation/`: agreements used to develop and test the rules. Full texts are
   copyrighted, so they stay out of git. `node evaluation/collect.mjs` downloads
   them, and `manifest.json` records what was used.
@@ -55,5 +55,7 @@ This also turns on a pre-commit hook that blocks commits containing secrets.
 How findings are rated: [severity methodology](docs/severity-methodology.md)
 
 How well the rules do so far: [evaluation](docs/evaluation.md)
+
+How to publish it: [deployment](docs/deployment.md)
 
 Security incident: [exposed Google API key](docs/security/2026-12-api-key-exposure.md)

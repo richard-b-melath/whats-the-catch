@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '../core/zod.ts';
 import { EXPLANATION_FORMAT, explanationPrompt } from '../core/explain/prompt.ts';
 import { ProviderError, type ExplanationProvider } from './types.ts';
 

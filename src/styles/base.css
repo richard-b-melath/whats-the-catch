@@ -372,6 +372,20 @@ footer {
   text-align: center;
 }
 
+.notice {
+  margin-top: 16px;
+}
+
+.notice[open] {
+  text-align: left;
+}
+
+.notice h2 {
+  margin: 16px 0 4px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
 .theme-switch {
   display: flex;
   align-items: center;

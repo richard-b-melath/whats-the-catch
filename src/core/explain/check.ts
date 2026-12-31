@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '../zod.ts';
 
 const MAX_LENGTH = 900;
 const answerSchema = z.strictObject({ explanation: z.string().trim().min(20).max(MAX_LENGTH) });

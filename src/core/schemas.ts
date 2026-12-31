@@ -1,8 +1,4 @@
-import { z } from 'zod';
-
-// Zod otherwise compiles validators with `new Function`, which the content
-// security policy will forbid.
-z.config({ jitless: true });
+import { z } from './zod.ts';
 
 export const RISK_CATEGORIES = [
   'privacy',

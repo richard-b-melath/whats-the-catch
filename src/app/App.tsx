@@ -6,6 +6,7 @@ import { runAnalysis } from '../features/analyze/runAnalysis.ts';
 import { AiOptions } from '../features/explain/AiOptions.tsx';
 import { useAi } from '../features/explain/useAi.ts';
 import { ReportView } from '../features/report/ReportView.tsx';
+import { PrivacyNotice } from './PrivacyNotice.tsx';
 import { applyTheme, saveTheme, type Theme } from './theme.ts';
 
 type State =
@@ -106,7 +107,10 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
         )}
       </main>
 
-      <footer>Terms Analyzer provides information, not legal advice.</footer>
+      <footer>
+        <p>Terms Analyzer provides information, not legal advice.</p>
+        <PrivacyNotice />
+      </footer>
     </div>
   );
 }

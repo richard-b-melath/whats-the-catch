@@ -14,6 +14,7 @@ export type PdfProblem =
   | 'password'
   | 'no-text'
   | 'too-slow'
+  | 'reader-missing'
   | 'damaged';
 
 export type PdfResult =
@@ -48,8 +49,9 @@ export async function readPdf(file: File, { signal, onProgress }: Options): Prom
   const start = new TextDecoder('latin1').decode(data.subarray(0, 1024));
   if (!start.includes('%PDF-')) return fail('not-pdf');
 
-  const pdfjs = await loadPdfJs();
+  const pdfjs = await loadPdfJs().catch(() => undefined);
   signal.throwIfAborted();
+  if (!pdfjs) return fail('reader-missing');
   const task = pdfjs.getDocument({
     data,
     // Only text is needed, so nothing is fetched, drawn or compiled.

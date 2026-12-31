@@ -1,4 +1,4 @@
-import type { z } from 'zod';
+import type { z } from './zod.ts';
 import type * as schemas from './schemas.ts';
 
 export type RiskCategory = z.infer<typeof schemas.riskCategorySchema>;
