@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+
+# Credentials: never commit these
+.env
+.env.*
+*.pem
+*.key
+
+# Agreement texts are copyrighted; only their URLs, hashes and labels are committed
+evaluation/texts/
