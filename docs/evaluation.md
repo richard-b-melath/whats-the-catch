@@ -1,28 +1,40 @@
 # Evaluation
 
-**On ten agreements the rules had never seen, 87% of what they reported was
-right and they found 85% of the labelled terms.** The target was 85% and 75%.
-The sample is small and the labels have not been checked by a second person, so
-read this as an early estimate. It is not a measure of legal accuracy.
+The rules were scored twice on agreements they had never seen, and changed after
+each score:
+
+| Unseen agreements | Rules     | Labelled terms | Precision | Recall |
+| ----------------- | --------- | -------------- | --------- | ------ |
+| Held-out, 10      | `2509106` | 73             | 87%       | 85%    |
+| Follow-up, 5      | `31b35e8` | 33             | 96%       | 70%    |
+
+Precision is how much of what the rules reported was right. Recall is how many of
+the labelled terms they found. The targets were 85% and 75%, so **the follow-up
+missed the recall target**. The current rules include later fixes and have not
+been scored on unseen agreements.
+
+The samples are small and the labels have not been checked by a second person, so
+read these as early estimates. They are not a measure of legal accuracy.
 
 Run `node evaluation/score.mjs` for the development agreements, or add
-`--held-out`. Add `--errors` to list mistakes. The agreement texts are not in the
+`--held-out` or `--follow-up`. Add `--errors` to list mistakes. The agreement texts are not in the
 repository, and scoring stops if a text differs from the one that was labelled.
 `node evaluation/collect.mjs <id>` downloads one again. Without an id it replaces
 all of them, and pages that have changed since can no longer be scored.
 
 ## Method
 
-- **30 English agreements:** 20 to develop the rules and 10 held out. The held-out
-  ten were the first in a list, fixed in advance, that loaded in English. Pages
-  that refused automated reading were left out.
+- **35 English agreements:** 20 to develop the rules, 10 held out and 5 for a
+  follow-up. The last two sets were the first in lists, fixed in advance, that
+  loaded in English. Pages that refused automated reading were left out.
 - **Order of work:** the rules were frozen in commit `2509106` before Claude read
   the held-out agreements. Their labels were committed in `519e965`, and they were
-  then scored once. The rules have not been changed since.
+  then scored once. The follow-up worked the same way: rules in `31b35e8`, then
+  labels in `367efea`, then one score.
 - **Sampling:** eight development agreements were labelled in full, except Reddit,
-  where only the agreement for users outside Europe was. The other 22 were
-  labelled only at the start, middle and end if they were long: 5,000 characters
-  each for development and 8,000 for held-out.
+  where only the agreement for users outside Europe was. The other 27 were
+  labelled only at the start, middle and end if they were long: 8,000 characters
+  each for held-out and 5,000 for the others.
 - **Labels:** a **required** label is a clause that should be reported. An
   **optional** label is a clause that mentions the topic without being the main
   term, such as a summary. Optional clauses count neither for nor against the rules.
@@ -61,8 +73,37 @@ York Times, Patreon, Wyze (privacy), TikTok and Evernote.
   all as mistakes would lower precision to 53%.
 - Trainline's saved page is mostly a table of contents, so it tests little.
 
-These agreements have now been used. Rules changed because of these mistakes need
-new agreements for the next independent score.
+All nine false positives and ten of the eleven missed terms have since been fixed.
+
+## Follow-up results
+
+Scored on 2026-12-31, after fixing the held-out mistakes: DoorDash, Atlassian
+(Trello), Squarespace, Substack and Proton.
+
+| Category             | Labelled | Found | Missed | False positives | Optional reported | Precision | Recall |
+| -------------------- | -------- | ----- | ------ | --------------- | ----------------- | --------- | ------ |
+| privacy              | 0        | 0     | 0      | 0               | 0                 | n/a       | n/a    |
+| financial            | 4        | 3     | 1      | 1               | 0                 | 75%       | 75%    |
+| auto-renewal         | 3        | 2     | 1      | 0               | 0                 | 100%      | 67%    |
+| cancellation-refunds | 6        | 5     | 1      | 0               | 0                 | 100%      | 83%    |
+| content-licence      | 2        | 2     | 0      | 0               | 0                 | 100%      | 100%   |
+| liability            | 6        | 3     | 3      | 0               | 1                 | 100%      | 50%    |
+| dispute-resolution   | 4        | 3     | 1      | 0               | 5                 | 100%      | 75%    |
+| termination          | 5        | 3     | 2      | 0               | 2                 | 100%      | 60%    |
+| unilateral-changes   | 2        | 2     | 0      | 0               | 0                 | 100%      | 100%   |
+| consumer-rights      | 1        | 0     | 1      | 0               | 0                 | n/a       | 0%     |
+| ALL                  | 33       | 23    | 10     | 1               | 8                 | 96%       | 70%    |
+
+- **How sure this is:** the 95% ranges are about 80–99% for precision and 53–83%
+  for recall. No single category has enough labels to judge.
+- **The main fix held:** no finding mistook the reader's own right to leave for a
+  company power.
+- **Missed terms:** three of the ten are one Proton clause that belongs to three
+  categories. Three are common ways to limit liability, such as "under no
+  circumstances", which the rules did not know.
+
+The false positive and seven of the ten missed terms have since been fixed. All 35
+agreements have now been used, so the next independent score needs new ones.
 
 ## Development results, methodology 0.2.0
 

@@ -68,11 +68,16 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
       'An early termination fee of $50 will be charged.',
       'We may charge interest on overdue amounts.',
     ],
-    no: ['The monthly fee is $5.'],
+    no: [
+      'Customer must not rent out the product or let others use it, or charge its own customers a specific fee.',
+      'The monthly fee is $5.',
+    ],
     negated: ['There is no cancellation fee.'],
   },
   'renewal.automatic': {
     yes: [
+      'When your gift ends, it will automatically convert into a paid monthly plan.',
+
       'Your plan is paid by recurring payments.',
       'Your subscription renews automatically each month.',
       'Your plan will auto-renew unless cancelled.',
@@ -81,6 +86,7 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
     ],
     no: [
       'You have the right to cancel your plan within 14 days of your subscription automatically renewing.',
+      'We may automatically convert your paid membership into a free one.',
       'You can renew your library card in person.',
     ],
     negated: ['Your subscription will not renew automatically.'],
@@ -111,6 +117,10 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'liability.limit': {
     yes: [
+      'Under no circumstances shall Acme or its suppliers be liable to you.',
+      'Neither party will have any liability for lost data.',
+      'Our total liability will be the lesser of the fees you paid and $5,000.',
+
       'We are not responsible for mistakes made by a shopping assistant you use, including when it misreads your request, or for loss caused by those mistakes.',
       'We will not have any liability to you if you share your password.',
 
@@ -164,6 +174,8 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'disputes.forum': {
     yes: [
+      'Any case may only be brought in a court located in Norway.',
+
       'Any dispute will be resolved exclusively in the U.S. District Court for the District of Oregon.',
 
       'Only Scottish courts can decide a dispute.',
@@ -179,6 +191,8 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'termination.account': {
     yes: [
+      'We may delete accounts that have been restricted for a year.',
+
       'If you refuse to verify your age, we might close your Acme account.',
       'If we suspect misuse, Acme may immediately terminate your Acme Gold subscription.',
       'We may set limits on features or restrict your access to the service without notice.',
@@ -191,6 +205,8 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
       'The company can terminate your membership for any reason.',
     ],
     no: [
+      'You may delete your account in the settings.',
+
       'You are entitled to end this contract at once by deactivating your account.',
       'Residents of Spain have the right to cancel, and you also have the right to cancel your subscription within 14 days.',
       'If you want to deactivate your account, write to us, but we may keep some records.',
@@ -198,6 +214,7 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
 
       'You must still pay if you suspend your service.',
       'Cancelling your membership will take effect before your next charge.',
+      'Cancelling or lowering the level of your membership will change your next charge.',
       'You will have the opportunity to cancel your subscription.',
       'You may cancel your account at any time.',
       'You must not block access to other accounts.',
@@ -225,6 +242,8 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'rights.waiver': {
     yes: [
+      'If you dispute a charge with your bank, you waive your right to the refund described above.',
+
       'You waive your right of cancellation when the download starts.',
       'You agree that consumer laws do not apply.',
       'You waive any statutory rights you may have.',
