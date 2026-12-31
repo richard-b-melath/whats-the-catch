@@ -1,8 +1,45 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import type { Report, SourceDocument } from '../core/types.ts';
+import { AgreementForm } from '../features/analyze/AgreementForm.tsx';
+import { runAnalysis } from '../features/analyze/runAnalysis.ts';
+import { ReportView } from '../features/report/ReportView.tsx';
 import { applyTheme, saveTheme, type Theme } from './theme.ts';
+
+type State =
+  | { step: 'form' | 'checking' | 'failed' }
+  | { step: 'report'; document: SourceDocument; report: Report };
 
 export function App({ initialTheme }: { initialTheme: Theme }) {
   const [theme, setTheme] = useState(initialTheme);
+  // The agreement lives only in memory and is gone when the page closes.
+  const [text, setText] = useState('');
+  const [state, setState] = useState<State>({ step: 'form' });
+  const cancel = useRef<() => void>(undefined);
+
+  function changeText(next: string) {
+    setText(next);
+    setState({ step: 'form' });
+  }
+
+  function check(document: SourceDocument) {
+    setState({ step: 'checking' });
+    cancel.current = runAnalysis(document, {
+      onReport: (report) => {
+        setState({ step: 'report', document, report });
+      },
+      onError: () => {
+        setState({ step: 'failed' });
+      },
+    });
+  }
+
+  function returnToForm() {
+    flushSync(() => {
+      setState({ step: 'form' });
+    });
+    document.getElementById('agreement')?.focus();
+  }
 
   function changeTheme(dark: boolean) {
     const next = dark ? 'dark' : 'light';
@@ -29,12 +66,32 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
         <p className="subtitle">Understand before you agree.</p>
       </header>
 
-      <main className="card">
-        <h2>Analysis isn’t available yet</h2>
-        <p>
-          We’re rebuilding Terms Analyzer to check agreements inside your browser. You can’t paste
-          or upload an agreement in this version.
-        </p>
+      <main>
+        {state.step === 'report' ? (
+          <ReportView
+            document={state.document}
+            report={state.report}
+            onEdit={() => {
+              returnToForm();
+            }}
+            onRestart={() => {
+              setText('');
+              returnToForm();
+            }}
+          />
+        ) : (
+          <AgreementForm
+            text={text}
+            busy={state.step === 'checking'}
+            failed={state.step === 'failed'}
+            onTextChange={changeText}
+            onSubmit={check}
+            onCancel={() => {
+              cancel.current?.();
+              setState({ step: 'form' });
+            }}
+          />
+        )}
       </main>
 
       <footer>Terms Analyzer provides information, not legal advice.</footer>

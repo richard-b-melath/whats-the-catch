@@ -34,6 +34,10 @@ const pairs: [string, string, number][] = [
   ['control', 'background', 3],
   ['card-bg', 'control', 3],
   ['card-bg', 'primary', 3],
+  ['high', 'card-bg', 4.5],
+  ['medium', 'card-bg', 4.5],
+  ['low', 'card-bg', 4.5],
+  ['text', 'quote-bg', 4.5],
 ];
 
 describe.each(['light', 'dark'] as const)('%s theme contrast', (theme) => {

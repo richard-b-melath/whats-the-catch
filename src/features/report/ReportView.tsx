@@ -1,0 +1,98 @@
+import { useEffect, useMemo, useRef } from 'react';
+import { groupFindings } from '../../core/rules/group.ts';
+import { RISK_CATEGORIES, SEVERITIES } from '../../core/schemas.ts';
+import type { Report, SourceDocument } from '../../core/types.ts';
+import { looksEnglish } from '../../ingest/language.ts';
+import { FindingCard, SeverityBadge } from './FindingCard.tsx';
+import { CATEGORY_LABELS } from './labels.ts';
+
+interface Props {
+  document: SourceDocument;
+  report: Report;
+  onEdit: () => void;
+  onRestart: () => void;
+}
+
+export function ReportView({ document, report, onEdit, onRestart }: Props) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const groups = useMemo(() => groupFindings(report.findings), [report]);
+  const clauses = useMemo(
+    () => new Map(report.clauses.map((clause) => [clause.id, clause])),
+    [report],
+  );
+  const english = useMemo(() => looksEnglish(document.text), [document]);
+  const found = new Set(report.findings.map(({ category }) => category));
+  const notFound = RISK_CATEGORIES.filter((category) => !found.has(category));
+
+  useEffect(() => {
+    heading.current?.focus();
+  }, []);
+
+  return (
+    <>
+      <section className="card" aria-labelledby="report-title">
+        <h2 id="report-title" ref={heading} tabIndex={-1}>
+          {groups.length === 0 ? 'No listed terms found' : 'Terms to look at'}
+        </h2>
+        {!english && (
+          <p className="warning">
+            <strong>This text doesn’t look like English.</strong> The check only reads English, so
+            it may have missed important terms.
+          </p>
+        )}
+        {groups.length === 0 ? (
+          <p>
+            The check found no wording it recognises. That doesn’t mean the agreement is safe. It
+            can miss unusual wording, and the text you pasted may be incomplete.
+          </p>
+        ) : (
+          <>
+            <ul className="counts">
+              {SEVERITIES.map((severity) => (
+                <li key={severity}>
+                  <strong>{groups.filter((group) => group.severity === severity).length}</strong>
+                  <SeverityBadge severity={severity} />
+                </li>
+              ))}
+            </ul>
+            <p className="hint">
+              Similar clauses are counted once. Ratings describe how much a term could cost you, not
+              how likely it is or whether it’s legal.
+            </p>
+          </>
+        )}
+        <div className="actions">
+          <button type="button" className="primary" onClick={onRestart}>
+            Check another agreement
+          </button>
+          <button type="button" onClick={onEdit}>
+            Edit this text
+          </button>
+        </div>
+      </section>
+
+      {groups.map((group) => (
+        <FindingCard key={group.ruleId} document={document} group={group} clauses={clauses} />
+      ))}
+
+      <section className="card" aria-labelledby="limits-title">
+        <h2 id="limits-title">What this check can’t tell you</h2>
+        {groups.length > 0 && notFound.length > 0 && (
+          <p>
+            It found nothing it recognises about{' '}
+            {new Intl.ListFormat('en', { type: 'disjunction' }).format(
+              notFound.map((category) => CATEGORY_LABELS[category].toLowerCase()),
+            )}
+            . That isn’t proof those areas are safe.
+          </p>
+        )}
+        <p>
+          It looks for known wording using fixed rules, so it can miss terms or flag harmless ones.
+          It doesn’t read linked documents or know the law where you live. For an important
+          decision, ask a qualified adviser.
+        </p>
+        <p className="hint">Rating method version {report.methodologyVersion}</p>
+      </section>
+    </>
+  );
+}

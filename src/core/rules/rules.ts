@@ -304,7 +304,7 @@ export const RULES: readonly Rule[] = [
     startReason: 'you could be left to cover a loss the company caused',
     raise: [
       {
-        pattern: /[$€£]\s?(?:\d{1,2}|100)(?:\.00)?(?![\d,.])/,
+        pattern: /[$€£]\s?(?:\d{1,2}|100)(?:\.00)?(?!\d|[.,]\d)/,
         reason: 'the most you could recover is very small',
       },
       {
@@ -510,3 +510,7 @@ export const NEGATABLE: Readonly<Partial<Record<string, RegExp>>> = {
   'privacy.sale': NOT_SELLING,
   'privacy.sharing': NOT_SELLING,
 };
+
+const TITLES = new Map(RULES.map(({ id, title }) => [id, title]));
+
+export const ruleTitle = (id: string): string => TITLES.get(id) ?? id;

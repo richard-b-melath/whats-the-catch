@@ -3,12 +3,13 @@
 Understand before you agree.
 
 Terms Analyzer is being rebuilt as an app that runs in the browser and helps
-people understand online agreements. **It can't analyze agreements yet.** This
-version has the page shell and parts of the engine, which aren't connected yet.
+people understand online agreements. Paste an agreement and it lists terms to look
+at, with quotes and severity ratings. The text is checked in the browser and isn't
+sent or saved. PDF files and AI explanations aren't supported yet.
 
 The original Flask prototype is at the `legacy-flask` git tag.
 
-It will provide information, not legal advice.
+It provides information, not legal advice.
 
 ## Setup
 
@@ -30,9 +31,11 @@ This also turns on a pre-commit hook that blocks commits containing secrets.
 
 ## Structure
 
-- `src/core/`: data contracts, the clause splitter and evidence checks. Lint rules
+- `src/core/`: data contracts, the clause splitter, detection rules and evidence
+  checks. Lint rules
   keep UI code, storage and network access out.
 - `src/ingest/`: checks and limits for pasted text.
+- `src/features/`: the input form, the background analysis and the report.
 - `src/app/`: page shell and theme.
 - `src/styles/`: colours and base styles.
 - `tests/e2e/`: browser tests against the production build.
@@ -41,7 +44,7 @@ This also turns on a pre-commit hook that blocks commits containing secrets.
   copyrighted, so they stay out of git. `node evaluation/collect.mjs` downloads
   them, and `manifest.json` records what was used.
 
-How findings will be rated: [severity methodology](docs/severity-methodology.md)
+How findings are rated: [severity methodology](docs/severity-methodology.md)
 
 How well the rules do so far: [evaluation](docs/evaluation.md)
 

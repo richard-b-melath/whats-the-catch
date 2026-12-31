@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App.tsx';
+import { ErrorBoundary } from './app/ErrorBoundary.tsx';
 import { applyTheme, initialTheme } from './app/theme.ts';
 import './styles/base.css';
 
@@ -12,6 +13,8 @@ applyTheme(theme);
 
 createRoot(root).render(
   <StrictMode>
-    <App initialTheme={theme} />
+    <ErrorBoundary>
+      <App initialTheme={theme} />
+    </ErrorBoundary>
   </StrictMode>,
 );

@@ -219,6 +219,15 @@ describe('severity', () => {
     expect(finding?.severity).toBe('medium');
   });
 
+  it.each([
+    ['Our total liability will not exceed $50.', 'high'],
+    ['Our total liability will not exceed $30.00.', 'high'],
+    ['Our total liability will not exceed $1,000.', 'medium'],
+    ['Our total liability will not exceed $100,000.', 'medium'],
+  ])('rates the size of a cap: %s', (text, severity) => {
+    expect(run(text)[0]?.severity).toBe(severity);
+  });
+
   it('does not treat an opt-out from a later change as an opt-out from arbitration', () => {
     const findings = run(
       'Disputes go to binding arbitration. You may opt out of a material change within 30 days.',

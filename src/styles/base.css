@@ -18,7 +18,12 @@ body {
 
 h1,
 h2,
-p {
+h3,
+p,
+ul,
+dl,
+dd,
+blockquote {
   margin: 0;
 }
 
@@ -62,6 +67,208 @@ header {
 .card h2 {
   margin-bottom: 10px;
   font-size: 1.25rem;
+}
+
+main {
+  display: grid;
+  gap: 20px;
+}
+
+main > * {
+  min-width: 0;
+}
+
+.hint {
+  color: var(--light-text);
+  font-size: 0.9375rem;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+textarea[aria-invalid='true'] {
+  border-color: var(--high);
+}
+
+.problem {
+  color: var(--high);
+}
+
+.problem:not(:empty) {
+  margin-top: 10px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+button {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+button[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.warning {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--medium);
+  border-radius: 8px;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.counts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.counts strong {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.severity {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.severity.high {
+  color: var(--high);
+}
+
+.severity.medium {
+  color: var(--medium);
+}
+
+.severity.low {
+  color: var(--low);
+}
+
+.finding-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--light-text);
+  font-size: 0.9375rem;
+}
+
+.finding h3 {
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+}
+
+blockquote {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--quote-bg);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+blockquote p + p {
+  margin-top: 10px;
+}
+
+dt {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+details {
+  margin-top: 8px;
+}
+
+summary {
+  width: fit-content;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.finding > details {
+  margin-top: 16px;
+}
+
+.clause {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+mark {
+  background: var(--quote-bg);
+  color: inherit;
+  font-weight: 600;
+}
+
+.related {
+  display: grid;
+  gap: 24px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.related li {
+  min-width: 0;
+}
+
+.card > p + p {
+  margin-top: 10px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 footer {

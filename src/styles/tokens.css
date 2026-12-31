@@ -11,6 +11,10 @@
   --primary: light-dark(#4361ee, #8da2fb);
   --secondary: light-dark(#d61a70, #ff6fae);
   --on-primary: light-dark(#ffffff, #1a1a2e);
+  --high: light-dark(#b3261e, #ff9c94);
+  --medium: light-dark(#8a4b00, #f5b95f);
+  --low: light-dark(#3d5a80, #9cc3e6);
+  --quote-bg: light-dark(#f1f3f9, #1f2b4d);
   --shadow: 0 4px 12px rgb(0 0 0 / 8%);
 }
 
