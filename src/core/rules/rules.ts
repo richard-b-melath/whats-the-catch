@@ -6,6 +6,7 @@ import {
   LINKED_ARBITRATION_OPT_OUT,
   NO_NOTICE,
   POWER,
+  READER_CAN_LEAVE,
   READER_MUST_NOT,
   SENSITIVE,
 } from './shared.ts';
@@ -108,6 +109,7 @@ export const RULES: readonly Rule[] = [
     match: [
       /\b(?:chang|increas|modif|adjust|rais)\w*\b[^.]{0,80}\b(?:prices?|pricing|fees?(?!-)|charges|interest rates?)\b/i,
       /\b(?:prices?|pricing|fees?)\b[^.]{0,60}\b(?:changes?|increase|adjust)/i,
+      /\bamounts? you(?:'re| are|'ll be| will be)? (?:charged|billed|pay)\b[^.]{0,60}\b(?:may|can|could) (?:change|go up|increase)\b/i,
     ],
     require: [/\b(?:may|can|reserves?|right to|subject to change|from time to time)\b/i],
     exclude: [
@@ -175,7 +177,11 @@ export const RULES: readonly Rule[] = [
     require: [
       /\b(?:subscri\w+|plans?|memberships?|bill(?:ed|ing)?|charged?|paid|payments?|trial)\b/i,
     ],
-    exclude: [/\bturn(?:ing)? off auto/i, /\b(?:not|n't)\b[^.]{0,20}\b(?:auto|renew)/i],
+    exclude: [
+      READER_CAN_LEAVE,
+      /\bturn(?:ing)? off auto/i,
+      /\b(?:not|n't)\b[^.]{0,20}\b(?:auto|renew)/i,
+    ],
     start: 'medium',
     startReason: 'you can be charged again without a new decision',
     raise: [
@@ -292,6 +298,8 @@ export const RULES: readonly Rule[] = [
     title: 'Limits what the company owes you',
     match: [
       /\b(?:not|no event|neither|isn't|won't)\b[^.]{0,300}\b(?:be |held )?liable\b/i,
+      /(?:\bnot|n't) have any (?:\w+ )?liability\b/i,
+      /\bwe(?:'re| are) (?:also )?not responsible for\b[^.]{0,450}\b(?:any|for) (?:injury, )?(?:loss|damage)/i,
       /\bno (?:event\b[^.]{0,80}\b)?(?:obligation or |responsibility or )?liability\b/i,
       /\bliability\b[^.]{0,160}\b(?:exceed|limited to|more than)\b/i,
       /\blimits? (?:our|its|the) liability\b[^.]{0,40}\bto\b/i,
@@ -335,6 +343,7 @@ export const RULES: readonly Rule[] = [
       /\b(?:you|users?|customer)\b[^.]{0,120}\bindemnify\b/i,
       /\b(?:you|users?|customer)\b[^.]{0,80}\bhold\b[^.]{0,160}\bharmless\b/i,
       /\byou(?:'ll| will| must| agree to| shall)\b[^.]{0,60}\b(?:reimburse|compensate) us\b/i,
+      /\byou(?:'ll| will| are|'re)(?: be)? (?:\w+ )?(?:liable|responsible)\b[^.]{0,120}\b(?:losses|costs|damages?)\b[^.]{0,20}\bwe (?:incur|suffer)/i,
     ],
     exclude: [
       /(?:\bnot|n't)\b (?:be )?(?:required|obliged|have|need) (?:to )?(?:\w+ )?indemnify/i,
@@ -407,7 +416,7 @@ export const RULES: readonly Rule[] = [
     title: 'Limits where or when you can sue',
     match: [
       /\bcourts?\b[^.]{0,80}\bexclusive jurisdiction\b/i,
-      /\b(?:exclusive(?:ly)?|solely)\b[^.]{0,200}\bcourts?\b/i,
+      /\b(?:exclusive(?:ly)?|solely)\b(?:[^.]|\bU\.S\.){0,200}\bcourts?\b/i,
       /\bwill be brought in\b[^.]{0,60}\bcourts?\b/i,
       /\bonly (?:the )?(?:\w+ ){0,3}courts?\b[^.]{0,40}\b(?:can|may|will|have|has|shall)\b/i,
       /\b(?:claims?|actions?)\b[^]{0,400}\b(?:within|more than)\b[^.]{0,60}\b(?:one|two|six|1|2|6)\b[^.]{0,6}\b(?:years?|months?)\b/i,
@@ -417,6 +426,7 @@ export const RULES: readonly Rule[] = [
       /\bsmall claims court\b(?![^]*\blocated in\b)/i,
       /\bamounts? paid\b|\byou paid\b/i,
       /\bupdate the\b/i,
+      /\bappeal\b[^.]{0,30}\bdecisions?\b/i,
     ],
     start: 'medium',
     startReason: 'it can make a valid claim too costly or too late',
@@ -437,8 +447,10 @@ export const RULES: readonly Rule[] = [
     category: 'termination',
     title: 'Can suspend or close your account',
     match: [
-      /\b(?:suspend|terminat|clos|disabl|deactivat|cancel|block|ban|revok|withdraw)\w*\b[^.]{0,120}\b(?:accounts?|access|your (?:use|services?|subscription)|paid subscription|membership|you as a user)\b/i,
+      /\b(?:suspend|terminat|clos|disabl|deactivat|cancel|block|ban|revok|withdraw)\w*\b[^.]{0,120}\b(?:accounts?|access|your (?:\w+ ){0,3}(?:use|services?|subscription)|paid subscription|membership|you as a user)\b/i,
+      /\brestrict your access\b/i,
       /\bban a user\b/i,
+      /\b(?:memberships?|subscriptions?)\b[^.]{0,20}\bbe cancell?ed\b/i,
       /\b(?:accounts?|access)\b[^.]{0,80}\bbe(?:ing)? (?:suspended|terminated|disabled|closed|blocked|revoked|restricted)\b/i,
     ],
     require: [POWER],
@@ -450,6 +462,9 @@ export const RULES: readonly Rule[] = [
       /\b(?:users|consumers)\b[^.]{0,80}\bright to cancel\b/i,
       /\bwish to cancel\b|\bopportunity to (?:cancel|close)\b|\bclosing your account\b/i,
       /\byou (?:cancel|suspend|close|terminate|become disabled)\b/i,
+      READER_CAN_LEAVE,
+      /\b(?:cancell?ing|deleting|deactivating) your (?:account|membership|plan|subscription) (?:does|may|or|will)\b/i,
+      /\b(?:memberships?|subscriptions?|plans?) (?:can|may) be cancell?ed\b(?![^.]*\b(?:if|by us|for|without)\b)/i,
       /\bAccount Owner\b|\badministrators\b/,
       /\bnot (?:terminate|cancel|able to)\b|\bwill not ban\b/i,
       /\bsurviv/i,
@@ -473,7 +488,7 @@ export const RULES: readonly Rule[] = [
     title: 'Can change the agreement',
     match: [
       /\b(?:these|this|our|the) (?:\w+ ){0,2}(?:terms|agreement|policy|conditions|notice|statement)\b[^.]{0,20}\b(?:may|can|could)\b[^.]{0,20}\b(?:chang|modif|updat|revis|amend)/i,
-      /\b(?:chang|modif|updat|revis|amend)\w*\b[^.]{0,60}\b(?:these|this|our|the) (?:(?:\w+ ){0,3}(?:terms|agreement|conditions)|(?:privacy )?(?:policy|notice|statement))\b/i,
+      /\b(?:chang|modif|updat|revis|amend)\w*\b[^.]{0,90}\b(?:these|this|our|the) (?:(?:\w+ ){0,3}(?:terms|agreement|conditions)|(?:privacy )?(?:policy|notice|statement))\b/i,
       /\b(?:latest|current) version\b[^.]{0,30}\bappl(?:y|ies)\b/i,
     ],
     require: [/\b(?:we|us|our|may|reserves?)\b/i, POWER],
@@ -481,6 +496,7 @@ export const RULES: readonly Rule[] = [
       /\b(?:will|shall) not (?:chang|modif|updat|revis|amend)/i,
       READER_MUST_NOT,
       /\bif you do(?: not|n't) agree\b|\bby continuing\b|\bcontinued use\b/i,
+      /\bas (?:may be )?(?:amended|changed|modified|updated)\b|\bopt[- ]?out of\b/i,
       /\bonly be modified\b|\bliable\b/i,
       /\binformation about\b|\bto learn more\b|\brefer to\b|\b(?:as|is|are) described in\b|\bupdate this software\b|\bnotices, including\b|\byou can view\b/i,
     ],

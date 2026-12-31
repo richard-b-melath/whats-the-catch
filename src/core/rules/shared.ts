@@ -7,9 +7,13 @@ export const EXCEPTION = /\b(?:except|unless|other than|apart from)\b/i;
 export const READER_MUST_NOT =
   /^\W*(?:\(?\w{1,4}[.)]\s*)?(?:you|users?)\s+(?:may|must|shall|will|can|agree)\s?(?:not\b|that you will not)/i;
 
+/** "You have the right to cancel ...": the reader's own right to leave. */
+export const READER_CAN_LEAVE =
+  /\byou (?:\w+ )?(?:are entitled|have (?:the|a) right) to (?:cancel|close|deactivate|delete|end|leave|terminate|withdraw)\b|\b(?:want|wish|like) to (?:cancel|close|deactivate|delete|end|terminate)\b/i;
+
 /** A company power, as opposed to something that merely happens. */
 export const POWER =
-  /\b(?:may|can|will|could|must|reserves?|right to|entitled|decide|necessary|won't)\b|'ll\b|\bby (?:\w+ or )?us\b/i;
+  /\b(?:may|might|can|will|could|must|reserves?|right to|entitled|decide|necessary|won't)\b|'ll\b|\bby (?:\w+ or )?us\b/i;
 
 export const ANY_TIME: Adjustment = {
   pattern: /\bat any time\b(?!,? if\b)|\b(?:any|no|any or no) reason\b|\bwith or without cause\b/i,

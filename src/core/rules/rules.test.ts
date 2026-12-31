@@ -47,6 +47,8 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'financial.price-change': {
     yes: [
+      'The amount you are charged for a membership may increase with notice.',
+
       'We can change our interest rates and charges from time to time.',
       'We may increase the price of your plan.',
       'Subscription fees are subject to change.',
@@ -77,7 +79,10 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
       'Your membership continues until you cancel it.',
       'We will automatically charge your card every year for your plan.',
     ],
-    no: ['You can renew your library card in person.'],
+    no: [
+      'You have the right to cancel your plan within 14 days of your subscription automatically renewing.',
+      'You can renew your library card in person.',
+    ],
     negated: ['Your subscription will not renew automatically.'],
   },
   'cancellation.non-refundable': {
@@ -106,6 +111,9 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'liability.limit': {
     yes: [
+      'We are not responsible for mistakes made by a shopping assistant you use, including when it misreads your request, or for loss caused by those mistakes.',
+      'We will not have any liability to you if you share your password.',
+
       'In no event will we be liable for any losses, including but not limited to lost profits.',
       'We are not responsible for any loss or damage to your device.',
       "You won't be able to claim back money you lost.",
@@ -124,11 +132,16 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'liability.indemnity': {
     yes: [
+      'You will be financially liable for any losses we incur if you break these terms.',
+
       'You must reimburse us for any costs your breach causes.',
       'You agree to indemnify us against any claims.',
       'You will defend and hold the company harmless from all losses.',
     ],
-    no: ['We will indemnify you against third-party claims.'],
+    no: [
+      'You are responsible for the cost of your own internet connection.',
+      'We will indemnify you against third-party claims.',
+    ],
     negated: ['You are not required to indemnify us.'],
   },
   'disputes.arbitration': {
@@ -151,16 +164,26 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'disputes.forum': {
     yes: [
+      'Any dispute will be resolved exclusively in the U.S. District Court for the District of Oregon.',
+
       'Only Scottish courts can decide a dispute.',
       'The courts of Delaware have exclusive jurisdiction.',
       'Any claim must be filed within one year.',
       'You agree that disputes will be heard exclusively in the courts of Singapore.',
     ],
-    no: ['The tennis courts are open daily.'],
+    no: [
+      'If you think our action was a mistake, you can appeal our decision within six months.',
+      'The tennis courts are open daily.',
+    ],
     negated: ['The courts of England do not have exclusive jurisdiction.'],
   },
   'termination.account': {
     yes: [
+      'If you refuse to verify your age, we might close your Acme account.',
+      'If we suspect misuse, Acme may immediately terminate your Acme Gold subscription.',
+      'We may set limits on features or restrict your access to the service without notice.',
+      'Your membership may be cancelled if you break the rules.',
+
       'Breaking the rules may result in your access being suspended.',
       'We may limit or terminate your services at any time.',
       'We may close your account at any time.',
@@ -168,7 +191,13 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
       'The company can terminate your membership for any reason.',
     ],
     no: [
+      'You are entitled to end this contract at once by deactivating your account.',
+      'Residents of Spain have the right to cancel, and you also have the right to cancel your subscription within 14 days.',
+      'If you want to deactivate your account, write to us, but we may keep some records.',
+      'Yearly memberships may be cancelled or upgraded, but not paused.',
+
       'You must still pay if you suspend your service.',
+      'Cancelling your membership will take effect before your next charge.',
       'You will have the opportunity to cancel your subscription.',
       'You may cancel your account at any time.',
       'You must not block access to other accounts.',
@@ -177,6 +206,8 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
   },
   'changes.terms': {
     yes: [
+      'Sometimes we may make changes to Acme Gold, including the perks we offer to our members and/or these terms.',
+
       "Check back often, as the latest version always applies and we'll update it when needed.",
       'We may update this Privacy Notice.',
       'We may change these terms at any time.',
@@ -184,6 +215,9 @@ const CASES: Record<string, { yes: string[]; no: string[]; negated: string[] }> 
       'These terms may be updated by us from time to time.',
     ],
     no: [
+      'If we ban you, these terms (as may be amended) will end, except for the parts that continue.',
+      'If you opt out of this updated agreement, we will not be bound by the earlier agreement.',
+
       'We may update this software automatically and these terms apply to it.',
       'You may not modify these terms.',
     ],
