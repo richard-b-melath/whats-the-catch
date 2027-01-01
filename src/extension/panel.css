@@ -260,6 +260,18 @@ button:active,
   background: var(--surface);
 }
 
+/* Wide, because it is the main action on a sign-up page. */
+.check-all {
+  width: 100%;
+  margin: 0.6rem 0 0;
+  padding: 0.6rem;
+  text-align: center;
+}
+
+.check-all + .rows {
+  margin: 0.6rem 0;
+}
+
 .level {
   margin-top: 0.9rem;
 }

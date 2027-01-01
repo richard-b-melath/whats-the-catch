@@ -11,8 +11,10 @@ severity rating, and the page's exact wording for each one.
   [Ollama](https://ollama.com) on the same computer, so the page isn't sent to the
   internet or saved. AI can be wrong, and it can't change what the rules found.
 - You can ask a question about the terms. Every answer shows the wording it is based on.
-- On a sign-up page, it can check the linked terms without leaving the page. It opens
-  the link in a background tab, reads it and closes it.
+- It reads terms, privacy policies and cookie policies. One button checks all that a
+  sign-up page links to, in one result, without leaving the page. It opens the links in
+  background tabs, reads them and closes them.
+- The fixed rules don't cover cookies yet. Only AI points out what a cookie policy says.
 - It can colour the risky wording on the page, include folded-away sections and copy
   the result as text.
 - It can read a page only after you click the icon there (or press Alt+Shift+T). For a

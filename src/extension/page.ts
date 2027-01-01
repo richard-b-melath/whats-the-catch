@@ -46,8 +46,9 @@ function readPage(includeHidden: boolean): PageContent {
   const links = new Map<string, TermsLink>();
   for (const link of document.querySelectorAll('a')) {
     const label = link.innerText.replace(/\s+/g, ' ').trim();
-    if (!/\b(?:terms|privacy|conditions|agreement|eula)\b/i.test(label) || label.length > 60)
-      continue;
+    if (!/\b(?:terms|privacy|cookies?|conditions|agreement|eula)\b/i.test(label)) continue;
+    // "Cookie settings" opens a dialog, not a document.
+    if (label.length > 60 || /\b(?:settings|preferences|choices|manage)\b/i.test(label)) continue;
     const url = link.href.split('#')[0] ?? '';
     if (/^https?:/.test(url) && url !== location.href.split('#')[0]) {
       links.set(url, links.get(url) ?? { text: label, url });
@@ -66,7 +67,7 @@ function readPage(includeHidden: boolean): PageContent {
       !includeHidden &&
       everything.length > 3000 &&
       length(text) < length(everything) * 0.7,
-    links: [...links.values()].slice(0, 6),
+    links: [...links.values()].slice(0, 8),
   };
 }
 
@@ -165,19 +166,8 @@ export async function markOnPage(tabId: number, marks: Mark[]): Promise<boolean>
 
 const wait = (time: number) => new Promise((resolve) => setTimeout(resolve, time));
 
-/**
- * Reads a linked page in a background tab, which it closes again. Chrome asks the reader
- * to allow that site first, and the access is given back afterwards.
- */
-export async function readLink(
-  url: string,
-  signal: AbortSignal,
-): Promise<PageContent | 'refused' | undefined> {
-  // Permissions cover a whole host, so the port is left out.
-  const { protocol, hostname } = new URL(url);
-  const origins = [`${protocol}//${hostname}/*`];
-  // Must come first: Chrome shows the question only right after a click.
-  if (!(await chrome.permissions.request({ origins }))) return 'refused';
+/** Reads a linked page in a background tab, which it closes again. */
+async function readLink(url: string, signal: AbortSignal): Promise<PageContent | undefined> {
   let id: number | undefined;
   try {
     ({ id } = await chrome.tabs.create({ url, active: false }));
@@ -198,6 +188,25 @@ export async function readLink(
     return undefined;
   } finally {
     if (id !== undefined) await chrome.tabs.remove(id).catch(() => undefined);
+  }
+}
+
+/**
+ * Reads linked pages side by side. Chrome asks the reader once to allow their sites, and the
+ * access is given back afterwards.
+ */
+export async function readLinks(
+  links: readonly TermsLink[],
+  signal: AbortSignal,
+): Promise<(PageContent | undefined)[] | 'refused'> {
+  // Permissions cover a whole host, so the port is left out.
+  const hosts = links.map(({ url }) => new URL(url));
+  const origins = [...new Set(hosts.map(({ protocol, hostname }) => `${protocol}//${hostname}/*`))];
+  // Must come first: Chrome shows the question only right after a click.
+  if (!(await chrome.permissions.request({ origins }))) return 'refused';
+  try {
+    return await Promise.all(links.map(({ url }) => readLink(url, signal)));
+  } finally {
     await chrome.permissions.remove({ origins }).catch(() => undefined);
   }
 }

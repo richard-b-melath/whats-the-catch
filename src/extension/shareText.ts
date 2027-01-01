@@ -4,7 +4,7 @@ import { SEVERITY_LABELS } from '../features/report/labels.ts';
 import type { ScanResult } from './useScan.ts';
 
 /** The result as plain text, for pasting into a message or notes. */
-export function shareText({ page, document, groups, summary }: ScanResult): string {
+export function shareText({ page, sections, document, groups, summary }: ScanResult): string {
   const dangers = groups.flatMap(({ ruleId, severity, findings: [main] }) => {
     const span = main?.evidence[0];
     const quote = span && quoteAt(document, span)?.replace(/\s+/g, ' ').trim();
@@ -15,7 +15,7 @@ export function shareText({ page, document, groups, summary }: ScanResult): stri
       : [];
   });
   return [
-    `${page.title || page.host}\n${page.address}`,
+    `${sections.map(({ title }) => title).join(', ')}\n${page.address}`,
     ...(summary === undefined ? [] : [`In short (written by AI, can be wrong)\n${summary}`]),
     dangers.length > 0
       ? `What to watch out for\n\n${dangers.join('\n\n')}`

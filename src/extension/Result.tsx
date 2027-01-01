@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { relatedLinks } from '../core/document/kind.ts';
 import { quoteAt } from '../core/evidence/verify.ts';
 import type { FindingGroup } from '../core/rules/group.ts';
 import { ruleTitle } from '../core/rules/rules.ts';
@@ -11,7 +12,7 @@ import { markOnPage, type Mark } from './page.ts';
 import { PageQuote, type QuoteContext } from './PageQuote.tsx';
 import { shareText } from './shareText.ts';
 import { useQuestions } from './useQuestions.ts';
-import type { AiConnection, ScanOptions, ScanResult } from './useScan.ts';
+import { sectionOf, type AiConnection, type ScanOptions, type ScanResult } from './useScan.ts';
 
 const AI_PROBLEMS: Record<ProviderProblem, [title: string, text: string]> = {
   unreachable: [
@@ -80,25 +81,45 @@ interface Props {
 }
 
 export function Result({ tabId, result, ai, scan, stop }: Props) {
-  const { page, fromLink, document, groups, points, skipped, ai: progress } = result;
+  const {
+    page,
+    sources,
+    sections,
+    unread,
+    document,
+    groups,
+    points,
+    skipped,
+    ai: progress,
+  } = result;
   const [asking, setAsking] = useState(false);
   const [marked, setMarked] = useState(false);
   const [copied, setCopied] = useState(false);
   const { questions, send } = useQuestions(result, ai);
 
+  const onScreen = sections.some((section) => section.onScreen);
+  const covered = sections.map(({ kind }) => kind);
+  const related = relatedLinks(
+    sources.flatMap((source) => source.page.links),
+    page.host,
+    covered,
+  ).filter(({ text }) => !unread.includes(text));
+  const several = sections.length > 1;
+
   const marks: Mark[] = groups.flatMap(({ findings }) =>
     findings.flatMap(({ severity, evidence }) =>
       evidence.flatMap((span) => {
         const quote = quoteAt(document, span);
-        return quote === undefined ? [] : [{ quote, level: severity }];
+        return quote === undefined || !sectionOf(sections, span)?.onScreen
+          ? []
+          : [{ quote, level: severity }];
       }),
     ),
   );
   const context: QuoteContext = {
     document,
-    show: fromLink
-      ? undefined
-      : (quote) => markOnPage(tabId, [...(marked ? marks : []), { quote, level: 'focus' }]),
+    sections,
+    show: (quote) => markOnPage(tabId, [...(marked ? marks : []), { quote, level: 'focus' }]),
   };
   const again = () => void scan({ model: ai?.model });
   const waiting = progress.step === 'connecting' || progress.step === 'summarising';
@@ -107,13 +128,13 @@ export function Result({ tabId, result, ai, scan, stop }: Props) {
     <>
       <header className="bar">
         <div>
-          <h1>{page.title || page.host}</h1>
+          <h1>{sections.map(({ title }) => title).join(' · ')}</h1>
           <p>
             {page.host}
             {page.selected && ' · selected text only'}
           </p>
         </div>
-        {!fromLink && marks.length > 0 && (
+        {marks.length > 0 && (
           <button
             type="button"
             className="icon"
@@ -147,8 +168,8 @@ export function Result({ tabId, result, ai, scan, stop }: Props) {
         <button
           type="button"
           className="icon"
-          aria-label={fromLink ? 'Scan the open page' : 'Scan again'}
-          title={fromLink ? 'Scan the open page' : 'Scan again'}
+          aria-label={onScreen ? 'Scan again' : 'Scan the open page'}
+          title={onScreen ? 'Scan again' : 'Scan the open page'}
           onClick={again}
         >
           <ReloadIcon />
@@ -159,7 +180,7 @@ export function Result({ tabId, result, ai, scan, stop }: Props) {
         {progress.step === 'error' ? (
           <AiProblem problem={progress.problem} onRetry={again} />
         ) : (
-          (waiting || result.summary !== undefined) && (
+          (waiting || progress.step === 'reading' || result.summary !== undefined) && (
             <section aria-labelledby="short" className="short">
               <h2 id="short">In short</h2>
               {result.summary === undefined ? (
@@ -194,10 +215,38 @@ export function Result({ tabId, result, ai, scan, stop }: Props) {
           </div>
         )}
 
+        {related.length > 0 && (
+          <div className="card notice">
+            <h2>Not checked yet</h2>
+            <p>{related.map(({ text }) => text).join(' and ')} may also apply to you.</p>
+            <div className="actions">
+              <button
+                type="button"
+                className="filled"
+                onClick={() => void scan({ model: ai?.model, links: related, keep: sources })}
+              >
+                {related.length > 1 ? 'Check these too' : 'Check it too'}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {unread.length > 0 && (
+          <p className="note" role="status">
+            Couldn’t read {unread.join(' or ')}, so it isn’t covered here. Open it and click the
+            icon there.
+          </p>
+        )}
+
         <section aria-labelledby="dangers">
           <h2 id="dangers">What to watch out for</h2>
           {groups.length === 0 && (
             <p>No known risky wording was found. That doesn’t mean the agreement is safe.</p>
+          )}
+          {covered.includes('cookies') && (
+            <p className="note">
+              This list doesn’t cover cookies yet. See what the AI noticed below.
+            </p>
           )}
           {SEVERITIES.map((severity) => {
             const items = groups.filter((group) => group.severity === severity);
@@ -229,7 +278,12 @@ export function Result({ tabId, result, ai, scan, stop }: Props) {
                   <li key={span.start}>
                     <details>
                       <summary>
-                        <span className="row-text">{meaning}</span>
+                        <span className="row-text">
+                          <span>{meaning}</span>
+                          {several && (
+                            <span className="note">{sectionOf(sections, span)?.title}</span>
+                          )}
+                        </span>
                         <ChevronIcon />
                       </summary>
                       <div className="details">

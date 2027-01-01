@@ -1,3 +1,4 @@
+import { relatedLinks } from '../core/document/kind.ts';
 import { ChevronIcon } from './icons.tsx';
 import type { TermsLink } from './page.ts';
 import { Result } from './Result.tsx';
@@ -16,10 +17,28 @@ const MESSAGES = {
   failed: ['The scan stopped', 'Something went wrong. Try again.'],
 } as const;
 
-function Links({ links, onCheck }: { links: TermsLink[]; onCheck: (link: TermsLink) => void }) {
+interface LinksProps {
+  links: TermsLink[];
+  host: string;
+  onCheck: (links: TermsLink[]) => void;
+}
+
+function Links({ links, host, onCheck }: LinksProps) {
+  const related = relatedLinks(links, host);
   return (
     <section aria-labelledby="links">
       <h2 id="links">Check before you agree</h2>
+      {related.length > 1 && (
+        <button
+          type="button"
+          className="filled check-all"
+          onClick={() => {
+            onCheck(related);
+          }}
+        >
+          Check all {related.length} together
+        </button>
+      )}
       <ul className="card rows">
         {links.map((link) => (
           <li key={link.url}>
@@ -27,7 +46,7 @@ function Links({ links, onCheck }: { links: TermsLink[]; onCheck: (link: TermsLi
               type="button"
               className="row"
               onClick={() => {
-                onCheck(link);
+                onCheck([link]);
               }}
             >
               <span className="row-text">
@@ -64,7 +83,11 @@ export function Panel({ tabId }: { tabId: number }) {
     return (
       <main className="message">
         <div className="scan-line" />
-        <h1 role="status">{state.link ? `Reading ${state.link.text}…` : 'Reading the page…'}</h1>
+        <h1 role="status">
+          {state.links
+            ? `Reading ${state.links.map(({ text }) => text).join(', ')}…`
+            : 'Reading the page…'}
+        </h1>
       </main>
     );
   }
@@ -77,10 +100,14 @@ export function Panel({ tabId }: { tabId: number }) {
         <p>
           {page.links.length > 0
             ? `This ${fromLink ? 'linked ' : ''}page doesn’t look like an agreement, but it links to one.`
-            : 'Open the terms or privacy policy you want checked, then click the Terms Analyzer icon there.'}
+            : 'Open the terms, privacy or cookie policy you want checked, then click the Terms Analyzer icon there.'}
         </p>
         {page.links.length > 0 && (
-          <Links links={page.links} onCheck={(link) => void scan({ model, link })} />
+          <Links
+            links={page.links}
+            host={page.host}
+            onCheck={(links) => void scan({ model, links })}
+          />
         )}
         <div className="actions">
           {page.text.trim() !== '' && !fromLink && (
@@ -99,7 +126,7 @@ export function Panel({ tabId }: { tabId: number }) {
   }
 
   if (state.step === 'link-refused' || state.step === 'link-unreadable') {
-    const { link } = state;
+    const link = state.links?.[0];
     return (
       <main className="message">
         <h1>

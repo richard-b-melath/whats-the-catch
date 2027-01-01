@@ -55,6 +55,7 @@ const SUBJECTS: [said: RegExp, source: RegExp][] = [
   [/\brefund/, /\brefund|\bcredits?\b|\breimburs|\bnon-?refundable/],
   [/\barbitrat/, /\barbitrat/],
   [/\bjury\b/, /\bjury\b/],
+  [/\bcancel/, /\bcancel|\bterminat|\bunsubscri|\bend (?:your|the)\b/],
   [/\bcourts?\b/, /\bcourt|\bjudicial|\blitigat|\blawsuit|\barbitrat/],
   [/\bforever\b|\bpermanent/, /\bperpetual|\birrevocabl|\bpermanent|\bindefinite|\bforever/],
   [/\bsell(?:s|ing)?\b|\bsold\b/, /\bsell|\bsold\b|\bsale\b/],

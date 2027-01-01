@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import { quoteAt } from '../core/evidence/verify.ts';
+import { sectionOf, type Section } from './useScan.ts';
 import type { SourceDocument, SourceSpan } from '../core/types.ts';
 
 export interface QuoteContext {
   document: SourceDocument;
-  /** Missing when the text comes from a linked page that isn't on screen. */
-  show: ((quote: string) => Promise<boolean>) | undefined;
+  sections: readonly Section[];
+  show: (quote: string) => Promise<boolean>;
 }
 
 /** The page's own words, always cut from the text that was read. */
 export function PageQuote({ context, span }: { context: QuoteContext; span: SourceSpan }) {
   const [missing, setMissing] = useState(false);
-  const { document, show } = context;
+  const { document, sections, show } = context;
+  const section = sectionOf(sections, span);
   const quote = quoteAt(document, span);
   if (quote === undefined) return null;
   return (
@@ -19,7 +21,8 @@ export function PageQuote({ context, span }: { context: QuoteContext; span: Sour
       <blockquote>
         <span>{quote}</span>
       </blockquote>
-      {show && (
+      {sections.length > 1 && <p className="note">From {section?.title}</p>}
+      {section?.onScreen && (
         <button
           type="button"
           className="text"

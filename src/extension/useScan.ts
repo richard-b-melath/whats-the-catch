@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { looksLikeAgreement } from '../core/document/agreement.ts';
+import { kindOf, type AgreementKind } from '../core/document/kind.ts';
 import { groupFindings, type FindingGroup } from '../core/rules/group.ts';
 import * as summary from '../core/summary/summary.ts';
-import type { Report, SourceDocument } from '../core/types.ts';
+import type { Report, SourceDocument, SourceSpan } from '../core/types.ts';
 import { runAnalysis } from '../features/analyze/runAnalysis.ts';
 import { readPastedText } from '../ingest/text.ts';
 import { createOllama } from '../providers/ollama.ts';
@@ -13,20 +14,42 @@ import {
 } from '../providers/types.ts';
 import { allowOllama } from './allowOllama.ts';
 import { PANEL_PORT, type ScanMessage } from './messages.ts';
-import { readLink, scanPage, type PageContent, type TermsLink } from './page.ts';
+import { readLinks, scanPage, type PageContent, type TermsLink } from './page.ts';
 
 export type AiProgress =
   | { step: 'connecting' | 'summarising' | 'done' | 'stopped' }
   | { step: 'reading'; part: number; parts: number }
   | { step: 'error'; problem: ProviderProblem };
 
+/** A document as it was read. */
+export interface Source {
+  title: string;
+  page: PageContent;
+  onScreen: boolean;
+}
+
+/** One of the documents in a result. Together they make up its text. */
+export interface Section {
+  title: string;
+  kind: AgreementKind | undefined;
+  start: number;
+  /** Read from the open page, so its quotes can be shown there. */
+  onScreen: boolean;
+}
+
+export const sectionOf = (sections: readonly Section[], { start }: SourceSpan) =>
+  sections.findLast((section) => section.start <= start);
+
 export interface ScanResult {
   step: 'result';
   /** Changes with every scan. */
   id: number;
+  /** The first document's page. */
   page: PageContent;
-  /** The page was opened from a link, so it isn't the one on screen. */
-  fromLink: boolean;
+  sources: Source[];
+  sections: Section[];
+  /** Linked documents that couldn't be read. */
+  unread: string[];
   document: SourceDocument;
   report: Report;
   groups: FindingGroup[];
@@ -39,7 +62,7 @@ export interface ScanResult {
 
 export type ScanState =
   | { step: 'unreadable' | 'too-long' | 'failed' | 'moved' }
-  | { step: 'scanning' | 'link-refused' | 'link-unreadable'; link?: TermsLink }
+  | { step: 'scanning' | 'link-refused' | 'link-unreadable'; links?: TermsLink[] }
   | { step: 'not-terms'; page: PageContent; fromLink: boolean }
   | ScanResult;
 
@@ -48,7 +71,10 @@ export interface ScanOptions {
   /** Check the page even if it doesn't look like an agreement. */
   force?: boolean;
   includeHidden?: boolean;
-  link?: TermsLink;
+  /** Documents to read from links. */
+  links?: TermsLink[];
+  /** Documents that were read before and stay in the result. */
+  keep?: Source[];
 }
 
 export interface AiConnection {
@@ -76,7 +102,7 @@ export function useScan(tabId: number) {
   const current = useRef<AbortController>(undefined);
 
   const scan = useCallback(
-    async ({ model, force = false, includeHidden = false, link }: ScanOptions = {}) => {
+    async ({ model, force = false, includeHidden = false, links, keep = [] }: ScanOptions = {}) => {
       current.current?.abort();
       const controller = new AbortController();
       const { signal } = controller;
@@ -84,22 +110,53 @@ export function useScan(tabId: number) {
       const update = (next: ScanState) => {
         if (!signal.aborted) setState(next);
       };
-      update(link ? { step: 'scanning', link } : { step: 'scanning' });
+      update(links ? { step: 'scanning', links } : { step: 'scanning' });
 
-      const page = link ? await readLink(link.url, signal) : await scanPage(tabId, includeHidden);
-      if (page === 'refused' || !page) {
-        if (!link) update({ step: 'unreadable' });
-        else update({ step: page === 'refused' ? 'link-refused' : 'link-unreadable', link });
+      const sources = [...keep];
+      const unread: string[] = [];
+      if (!links) {
+        const page = await scanPage(tabId, includeHidden);
+        if (!page) {
+          update({ step: 'unreadable' });
+          return;
+        }
+        if (!force && !looksLikeAgreement(page.text)) {
+          update({ step: 'not-terms', page, fromLink: false });
+          return;
+        }
+        sources.push({ title: page.title || page.host, page, onScreen: true });
+      } else {
+        const pages = await readLinks(links, signal);
+        if (pages === 'refused') {
+          update({ step: 'link-refused', links });
+          return;
+        }
+        for (const [index, { text: title }] of links.entries()) {
+          const page = pages[index];
+          if (page && looksLikeAgreement(page.text)) sources.push({ title, page, onScreen: false });
+          else if (page && links.length === 1 && keep.length === 0 && page.links.length > 0) {
+            update({ step: 'not-terms', page, fromLink: true });
+            return;
+          } else unread.push(title);
+        }
+      }
+      const page = sources[0]?.page;
+      if (!page) {
+        update({ step: 'link-unreadable', ...(links && { links }) });
         return;
       }
-      const fromLink = link !== undefined;
-      const intake = readPastedText(page.text);
-      if (!intake.ok && intake.reason === 'too-long') {
-        update({ step: 'too-long' });
-        return;
-      }
-      if (!intake.ok || (!force && !looksLikeAgreement(page.text))) {
-        update({ step: 'not-terms', page, fromLink });
+
+      let text = '';
+      const sections: Section[] = sources.map(({ title, page: source, onScreen }) => {
+        if (text !== '') text += '\n\n';
+        const start = text.length;
+        text += source.text;
+        const kind = kindOf(onScreen ? `${source.title} ${source.address}` : title);
+        return { title, kind, start, onScreen };
+      });
+      const intake = readPastedText(text);
+      if (!intake.ok) {
+        update({ step: intake.reason === 'too-long' ? 'too-long' : 'unreadable' });
         return;
       }
 
@@ -117,7 +174,9 @@ export function useScan(tabId: number) {
         step: 'result',
         id: scans,
         page,
-        fromLink,
+        sources,
+        sections,
+        unread,
         document,
         report,
         groups,
@@ -141,15 +200,21 @@ export function useScan(tabId: number) {
         if (signal.aborted) return;
         setAi({ provider, models, model: use });
 
-        const summarise = async () => {
-          const request = summary.summaryRequest(document, groups, result.points);
+        const summarise = async (points: { meaning: string; topic?: string }[]) => {
+          const request = summary.summaryRequest(document, groups, points);
           if (!request) return;
           change({ ai: { step: 'summarising' } });
           const answer = await provider.ask(request.prompt, use, signal);
-          change({ summary: summary.readSummary(answer, request) });
+          change({ summary: summary.readSummary(answer, request) ?? result.summary });
         };
-        if (groups.length > 0) await summarise();
-        const read = summary.createPointReader(document, report);
+        // With little from the rules, a summary written now would leave most things out.
+        const early = groups.length >= 3;
+        if (early) await summarise([]);
+        const read = summary.createPointReader(
+          document,
+          report,
+          sections.map(({ start }) => start),
+        );
         const parts = summary.splitIntoParts(document.text, report.clauses);
         for (const [index, part] of parts.entries()) {
           change({ ai: { step: 'reading', part: index + 1, parts: parts.length } });
@@ -162,7 +227,12 @@ export function useScan(tabId: number) {
             change({ skipped: result.skipped + 1 });
           }
         }
-        if (groups.length === 0) await summarise();
+        // The rules don't cover cookies, so what the AI noticed about them is added at the end.
+        const cookies = result.points
+          .filter(({ span }) => sectionOf(sections, span)?.kind === 'cookies')
+          .map(({ meaning }) => ({ meaning, topic: 'Cookies' }));
+        if (!early) await summarise(result.points);
+        else if (cookies.length > 0) await summarise(cookies);
         change({ ai: { step: 'done' } });
       } catch (error) {
         const problem = error instanceof ProviderError ? error.problem : 'failed';

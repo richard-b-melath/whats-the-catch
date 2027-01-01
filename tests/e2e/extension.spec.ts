@@ -42,7 +42,7 @@ const test = base.extend<{ extension: Extension }, { browserWithExtension: Brows
     let current = '';
     const server = createServer(({ url }, response) => {
       response.setHeader('Content-Type', 'text/html; charset=utf-8');
-      response.end(url === '/terms' ? TERMS : current);
+      response.end(url === '/terms' ? TERMS : url === '/cookies' ? COOKIES : current);
     });
     await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
     const address = `http://127.0.0.1:${(server.address() as AddressInfo).port.toString()}/`;
@@ -80,6 +80,7 @@ const TERMS = `<title>Acme terms</title><main><h1>Terms</h1>
 <p>By using Acme you agree to these terms. We are not liable for any loss of data.</p>
 <p>We may <b>close your account</b> at any time without notice. Third parties run some parts.</p>
 <p>${SECRET}</p><p>${'Our office has a garden with many plants in it. '.repeat(12)}</p></main>`;
+const COOKIES = `<title>Acme cookies</title><main><h1>Cookies</h1>${'<p>Cookies are small text files. We use cookies to remember you. You can block cookies in your browser.</p>'.repeat(5)}<p>Advertising cookies follow you on other sites and build a profile of you.</p></main>`;
 const SUMMARY = 'The company can close your account at any time without notice.';
 
 /** The words on the page that the extension coloured. */
@@ -194,7 +195,7 @@ test('checks linked terms from an ordinary page', async ({ extension }) => {
 
   const before = extension.context.pages().length;
   await panel.getByRole('button', { name: 'Terms of Service' }).click();
-  await expect(panel.getByRole('heading', { name: 'Acme terms' })).toBeVisible();
+  await expect(panel.getByRole('heading', { name: 'Terms of Service' })).toBeVisible();
   await expect(panel.getByText('Can suspend or close your account')).toBeVisible();
   await expect.poll(() => extension.context.pages().length).toBe(before);
   // The linked page is closed again, so there is nothing to show quotes on.
@@ -277,4 +278,35 @@ test('copies the result and clears its colours when closed', async ({ extension 
   await expect.poll(() => marked(page, 'high')).not.toBe('');
   await panel.close();
   await expect.poll(() => marked(page, 'high')).toBe('');
+});
+
+test('checks terms and cookies together, and adds to what was read', async ({ extension }) => {
+  await fakeOllama(extension.context);
+  const links = `<a href="/terms">Terms of Service</a> <a href="/cookies">Cookie Policy</a>`;
+  const signUp = await extension.open(`<h1>Sign up</h1>${links}`);
+  await signUp.panel.getByRole('button', { name: 'Check all 2 together' }).click();
+  const both = 'Terms of Service · Cookie Policy';
+  await expect(signUp.panel.getByRole('heading', { name: both })).toBeVisible({ timeout: 15_000 });
+  await expect(signUp.panel.getByText('doesn’t cover cookies yet')).toBeVisible();
+  await signUp.panel.getByText('Can suspend or close your account').click();
+  await expect(signUp.panel.getByText('From Terms of Service').first()).toBeVisible();
+
+  const { page, panel } = await extension.open(TERMS.replace('</main>', `${links}</main>`));
+  await panel.getByRole('button', { name: 'Check it too' }).click();
+  await expect(panel.getByRole('heading', { name: 'Acme terms · Cookie Policy' })).toBeVisible({
+    timeout: 15_000,
+  });
+  // The open page's own wording can still be shown on it.
+  await panel.getByRole('button', { name: 'Highlight on page' }).click();
+  await expect.poll(() => marked(page, 'high')).toContain('We may close your account');
+});
+
+test('says when a linked document could not be read', async ({ extension }) => {
+  await fakeOllama(extension.context);
+  const { panel } = await extension.open(
+    `<h1>Sign up</h1><a href="/terms">Terms</a> <a href="/broken">Privacy Policy</a>`,
+  );
+  await panel.getByRole('button', { name: 'Check all 2 together' }).click();
+  await expect(panel.getByText('Couldn’t read Privacy Policy')).toBeVisible({ timeout: 25_000 });
+  await expect(panel.getByText('Can suspend or close your account')).toBeVisible();
 });
