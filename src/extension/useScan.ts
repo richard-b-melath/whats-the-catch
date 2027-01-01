@@ -71,6 +71,8 @@ export interface ScanOptions {
   /** Check the page even if it doesn't look like an agreement. */
   force?: boolean;
   includeHidden?: boolean;
+  /** The tab went to another page by itself, without a click on the icon. */
+  moved?: boolean;
   /** Documents to read from links. */
   links?: TermsLink[];
   /** Documents that were read before and stay in the result. */
@@ -102,7 +104,14 @@ export function useScan(tabId: number) {
   const current = useRef<AbortController>(undefined);
 
   const scan = useCallback(
-    async ({ model, force = false, includeHidden = false, links, keep = [] }: ScanOptions = {}) => {
+    async ({
+      model,
+      force = false,
+      includeHidden = false,
+      links,
+      keep = [],
+      moved = false,
+    }: ScanOptions = {}) => {
       current.current?.abort();
       const controller = new AbortController();
       const { signal } = controller;
@@ -117,7 +126,7 @@ export function useScan(tabId: number) {
       if (!links) {
         const page = await scanPage(tabId, includeHidden);
         if (!page) {
-          update({ step: 'unreadable' });
+          update({ step: moved ? 'moved' : 'unreadable' });
           return;
         }
         if (!force && !looksLikeAgreement(page.text)) {
@@ -249,9 +258,13 @@ export function useScan(tabId: number) {
       if (message.scan === tabId) void scan();
     };
     const onUpdated = (id: number, { status }: { status?: string }) => {
-      if (id !== tabId || status !== 'loading') return;
-      current.current?.abort();
-      setState({ step: 'moved' });
+      if (id !== tabId) return;
+      if (status === 'loading') {
+        current.current?.abort();
+        setState({ step: 'scanning' });
+      }
+      // Chrome keeps the access while the tab stays on the same site, so this often works.
+      if (status === 'complete') void scan({ moved: true });
     };
     chrome.runtime.onMessage.addListener(onMessage);
     chrome.tabs.onUpdated.addListener(onUpdated);

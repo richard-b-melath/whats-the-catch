@@ -1,3 +1,4 @@
+import type { CookieBanner } from '../core/document/cookies.ts';
 import type { Severity } from '../core/types.ts';
 
 export interface TermsLink {
@@ -7,6 +8,8 @@ export interface TermsLink {
 
 export interface PageContent {
   title: string;
+  /** The language the page says it is in, such as "de-DE". Often empty. */
+  language: string;
   host: string;
   /** Without the query, which can hold personal details. */
   address: string;
@@ -16,6 +19,8 @@ export interface PageContent {
   /** Much of the page is folded away, so it isn't in the text. */
   hidden: boolean;
   links: TermsLink[];
+  /** The cookie pop-up that is open on the page. */
+  banner?: CookieBanner;
 }
 
 /** Runs inside the page, so it can't use anything outside this function. It changes nothing. */
@@ -43,8 +48,44 @@ function readPage(includeHidden: boolean): PageContent {
   collect(area);
   everything = everything.replace(/ *\n[ \n]*/g, '\n\n').trim();
 
+  // Cookie pop-ups often live in a shadow root, which page text and searches leave out.
+  const roots: (Document | ShadowRoot)[] = [document];
+  for (const root of roots) {
+    for (const element of root.querySelectorAll('*')) {
+      if (element.shadowRoot) roots.push(element.shadowRoot);
+    }
+  }
+  const tidy = (value: string) => value.replace(/\s+/g, ' ').trim();
+  const BUTTONS = 'button, [role=button], input[type=button], input[type=submit], a';
+  let banner: CookieBanner | undefined;
+  for (const root of roots) {
+    const boxes = root.querySelectorAll<HTMLElement>(
+      'dialog, [role=dialog], [role=alertdialog], [aria-modal=true], [id*=cookie i], [class*=cookie i], [id*=consent i], [class*=consent i], [id*=onetrust i], [id*=didomi i], [id*=cmp i]',
+    );
+    for (const box of boxes) {
+      if (box === document.body || !(box instanceof HTMLElement) || !box.checkVisibility())
+        continue;
+      const words = box.innerText.trim();
+      if (words.length < 60 || words.length > 15000 || !/cookie/i.test(words)) continue;
+      const { width, height } = box.getBoundingClientRect();
+      if (width < 150 || height < 40) continue;
+      const buttons = [...box.querySelectorAll<HTMLElement>(BUTTONS)]
+        .filter((button) => button.checkVisibility())
+        .map((button) => tidy(button instanceof HTMLInputElement ? button.value : button.innerText))
+        .filter((label) => label !== '' && label.length <= 50);
+      const asks =
+        /\b(?:accept|allow|agree|ok|okay|got it|akzeptieren|zustimmen|zulassen|erlauben|einverstanden)\b/i;
+      if (!buttons.some((label) => asks.test(label))) continue;
+      if (words.length > (banner?.text.length ?? 0)) {
+        banner = { text: words, buttons: [...new Set(buttons)] };
+      }
+    }
+  }
+
   const links = new Map<string, TermsLink>();
-  for (const link of document.querySelectorAll('a')) {
+  for (const link of roots.flatMap((root) => [...root.querySelectorAll('a')])) {
+    // Links inside drawings have neither text nor a plain address.
+    if (!(link instanceof HTMLAnchorElement)) continue;
     const label = link.innerText.replace(/\s+/g, ' ').trim();
     if (!/\b(?:terms|privacy|cookies?|conditions|agreement|eula)\b/i.test(label)) continue;
     // "Cookie settings" opens a dialog, not a document.
@@ -58,6 +99,7 @@ function readPage(includeHidden: boolean): PageContent {
   const selected = selection.length >= 200;
   return {
     title: document.title,
+    language: document.documentElement.lang,
     host: location.hostname,
     address: location.origin + location.pathname,
     text: selected ? selection : includeHidden ? everything : text,
@@ -68,6 +110,7 @@ function readPage(includeHidden: boolean): PageContent {
       everything.length > 3000 &&
       length(text) < length(everything) * 0.7,
     links: [...links.values()].slice(0, 8),
+    ...(banner && { banner }),
   };
 }
 

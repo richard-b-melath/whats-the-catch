@@ -19,6 +19,9 @@ severity rating, and the page's exact wording for each one.
 - The fixed rules don't cover cookies yet. Only AI points out what a cookie policy says.
 - It can colour the risky wording on the page, include folded-away sections and copy
   the result as text.
+- It explains an open cookie pop-up: what accepting means and which button refuses. It
+  reads English and German pop-ups, and never clicks anything. Pop-ups that come from
+  another site in a frame can't be read.
 - It can read a page only after you click the icon there (or press Alt+Shift+T). For a
   linked page, Chrome asks you to allow that site, and the access is removed afterwards.
 - It can't read PDFs or Chrome's own pages, and it works on English text.

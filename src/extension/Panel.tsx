@@ -1,4 +1,6 @@
 import { relatedLinks } from '../core/document/kind.ts';
+import { looksEnglish } from '../ingest/language.ts';
+import { CookieCard } from './CookieCard.tsx';
 import { ChevronIcon } from './icons.tsx';
 import type { TermsLink } from './page.ts';
 import { Result } from './Result.tsx';
@@ -6,10 +8,13 @@ import { useScan } from './useScan.ts';
 
 const MESSAGES = {
   unreadable: [
-    'This page can’t be read',
-    'Open a website and click the Terms Analyzer icon there. Chrome’s own pages, the Chrome Web Store and PDF files can’t be scanned.',
+    'Click the icon to scan',
+    'Chrome lets me read a page only after you click the icon there. Its own pages, the Chrome Web Store and PDFs can’t be read.',
   ],
-  moved: ['The page changed', 'Click the Terms Analyzer icon to scan the new page.'],
+  moved: [
+    'New site',
+    'Click the icon to scan this page. Chrome asks for a click on every new site.',
+  ],
   'too-long': [
     'This page is too long',
     'Select the part you want checked with your mouse, then scan again.',
@@ -94,13 +99,24 @@ export function Panel({ tabId }: { tabId: number }) {
 
   if (state.step === 'not-terms') {
     const { page, fromLink } = state;
+    // The rules know only English, so checking this text would wrongly find nothing.
+    const foreign = /^(?!en)[a-z]/i.test(page.language) && !looksEnglish(page.text);
     return (
       <main className="message">
-        <h1>These aren’t the terms</h1>
+        {page.banner && !fromLink && <CookieCard banner={page.banner} />}
+        <h1>
+          {foreign
+            ? 'This page isn’t in English'
+            : page.banner && !fromLink
+              ? 'Before you accept'
+              : 'These aren’t the terms'}
+        </h1>
         <p>
-          {page.links.length > 0
-            ? `This ${fromLink ? 'linked ' : ''}page doesn’t look like an agreement, but it links to one.`
-            : 'Open the terms, privacy or cookie policy you want checked, then click the Terms Analyzer icon there.'}
+          {foreign
+            ? 'I can only check agreements in English. Switch the site to English, or translate the page with Chrome, then click the icon again.'
+            : page.links.length > 0
+              ? `This ${fromLink ? 'linked ' : ''}page doesn’t look like an agreement, but it links to one.`
+              : 'Open the terms, privacy or cookie policy you want checked, then click the Terms Analyzer icon there.'}
         </p>
         {page.links.length > 0 && (
           <Links
@@ -110,7 +126,7 @@ export function Panel({ tabId }: { tabId: number }) {
           />
         )}
         <div className="actions">
-          {page.text.trim() !== '' && !fromLink && (
+          {page.text.trim() !== '' && !fromLink && !foreign && (
             <button
               type="button"
               className="text"
@@ -148,11 +164,21 @@ export function Panel({ tabId }: { tabId: number }) {
   }
 
   const [title, text] = MESSAGES[state.step];
+  // A button here couldn't help: only a click on the toolbar icon gives access.
+  const needsClick = state.step === 'moved' || state.step === 'unreadable';
   return (
     <main className="message">
+      {needsClick && (
+        <div className="pointer" aria-hidden="true">
+          <img src="icon-48.png" alt="" width="40" height="40" />
+          <svg viewBox="0 0 40 40" width="40" height="40">
+            <path d="M6 34C22 32 32 24 33 7M25 13l8-7 6 9" />
+          </svg>
+        </div>
+      )}
       <h1>{title}</h1>
       <p>{text}</p>
-      <div className="actions">{again}</div>
+      {!needsClick && <div className="actions">{again}</div>}
     </main>
   );
 }

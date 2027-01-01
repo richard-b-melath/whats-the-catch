@@ -231,12 +231,35 @@ test('shows page text as text, never as HTML', async ({ extension }) => {
   await expect(panel.locator('img')).toHaveCount(0);
 });
 
-test('asks for a new scan after the page changes', async ({ extension }) => {
+test('scans again when the page changes', async ({ extension }) => {
   await fakeOllama(extension.context);
   const { page, panel } = await extension.open(TERMS);
   await expect(panel.getByText(SUMMARY)).toBeVisible();
-  await page.reload();
-  await expect(panel.getByRole('heading', { name: 'The page changed' })).toBeVisible();
+  await page.goto(`${page.url()}cookies`);
+  await expect(panel.getByRole('heading', { name: 'Acme cookies' })).toBeVisible();
+  // A site the extension has no access to.
+  await page.goto('data:text/html,<p>Elsewhere</p>');
+  await expect(panel.getByRole('heading', { name: 'New site' })).toBeVisible();
+  await expect(panel.getByRole('button')).toHaveCount(0);
+});
+
+test('explains a cookie pop-up, also inside a shadow root', async ({ extension }) => {
+  const { page, panel } = await extension.open(
+    `<h1>Jobs</h1><svg><a href="/x"><text>Privacy</text></a></svg><div id="host"></div>
+     <template id="popup"><div role="dialog" style="position:fixed;inset:20% 20% auto;background:#fff">
+     <p>We and our partners use cookies for personalised advertising. We create visit profiles by linking data.</p>
+     <a href="/terms">Terms of use</a> <button>More options</button> <button>Allow only necessary</button>
+     <button onclick="document.title='CLICKED'">Allow all</button></div></template>
+     <script>host.attachShadow({mode:'open'}).append(popup.content.cloneNode(true))</script>`,
+  );
+  await expect(panel.getByRole('heading', { name: 'If you accept the cookies' })).toBeVisible();
+  await expect(panel.getByText('Builds a profile of you')).toBeVisible();
+  await expect(panel.getByText('To refuse, choose')).toContainText('Allow only necessary');
+  await expect(panel.getByRole('button', { name: 'Terms of use' })).toBeVisible();
+  await panel.getByText('Shows you targeted ads').click();
+  await expect(panel.locator('blockquote').first()).toContainText('personalised advertising');
+  expect((await new AxeBuilder({ page: panel }).analyze()).violations).toEqual([]);
+  expect(await page.title()).not.toBe('CLICKED');
 });
 
 test('answers a question with the page’s own words', async ({ extension }) => {
@@ -334,4 +357,12 @@ test('tiles filter the list and long quotes start short', async ({ extension }) 
 
   await panel.getByRole('button', { name: 'Show every topic' }).click();
   await expect(panel.getByText('Can suspend or close your account')).toBeVisible();
+});
+
+test('says that it cannot check an agreement in another language', async ({ extension }) => {
+  const { panel } = await extension.open(
+    `<html lang="de"><h1>AGB</h1>${'<p>Der Anbieter kann das Konto des Kunden jederzeit ohne Angabe von Gründen kündigen und die Preise ändern.</p>'.repeat(12)}`,
+  );
+  await expect(panel.getByRole('heading', { name: 'isn’t in English' })).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Check this page anyway' })).toHaveCount(0);
 });

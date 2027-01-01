@@ -7,6 +7,7 @@ import type { Severity } from '../core/types.ts';
 import { SEVERITY_LABELS } from '../features/report/labels.ts';
 import type { ProviderProblem } from '../providers/types.ts';
 import { Ask } from './Ask.tsx';
+import { CookieCard } from './CookieCard.tsx';
 import { CheckIcon, ChevronIcon, CopyIcon, MarkerIcon, ReloadIcon, WarningIcon } from './icons.tsx';
 import { markOnPage, type Mark } from './page.ts';
 import { PageQuote, type QuoteContext } from './PageQuote.tsx';
@@ -300,6 +301,8 @@ export function Result({ tabId, result, ai, scan, stop }: Props) {
             </p>
           )}
         </section>
+
+        {page.banner && onScreen && <CookieCard banner={page.banner} />}
 
         {page.hidden && (
           <div className="card nudge">

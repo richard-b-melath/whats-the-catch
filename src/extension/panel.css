@@ -520,6 +520,33 @@ details[open]::details-content {
   color: var(--accent);
 }
 
+.rows summary svg.use {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
+}
+
+.choice {
+  margin-top: 0.6rem;
+  padding: 0.7rem 0.9rem;
+}
+
+.pointer {
+  display: flex;
+  gap: 0.25rem;
+  align-items: end;
+  justify-content: end;
+  margin-bottom: 1rem;
+}
+
+.pointer path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .nudge {
   display: flex;
   gap: 0.75rem;
