@@ -46,7 +46,7 @@ test('blocks added scripts and requests to other sites', async ({ page }) => {
     );
     return { request, title: document.title };
   });
-  expect(result).toEqual({ request: 'blocked', title: 'Terms Analyzer' });
+  expect(result).toEqual({ request: 'blocked', title: 'What’s the Catch?' });
   expect(reached).toBe(false);
 });
 

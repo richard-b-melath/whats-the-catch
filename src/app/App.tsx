@@ -68,8 +68,8 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
             }}
           />
         </label>
-        <h1 className="logo">Terms Analyzer</h1>
-        <p className="subtitle">Understand before you agree.</p>
+        <h1 className="logo">What’s the Catch?</h1>
+        <p className="subtitle">Know what you’re saying yes to.</p>
       </header>
 
       <main>
@@ -108,7 +108,7 @@ export function App({ initialTheme }: { initialTheme: Theme }) {
       </main>
 
       <footer>
-        <p>Terms Analyzer provides information, not legal advice.</p>
+        <p>This tool provides information, not legal advice.</p>
         <PrivacyNotice />
       </footer>
     </div>

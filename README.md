@@ -2,9 +2,9 @@
 
 <img src="src/extension/public/icon-128.png" width="88" alt="">
 
-# Terms Analyzer
+# What’s the Catch?
 
-**Understand before you agree.**
+**Know what you’re saying yes to.**
 
 A Chrome extension that reads the terms, privacy and cookie policy on a page<br>
 and shows you, in seconds, what to watch out for.
@@ -109,7 +109,7 @@ The rules have been improved since, but not tested again on new agreements. The 
 
 **So it misses things.** "None found" doesn't mean an agreement is safe. It also can't read PDFs, Chrome's own pages, or cookie pop-ups that come from another company's site.
 
-> Terms Analyzer gives information, not legal advice.
+> This gives information, not legal advice.
 
 ## Develop
 

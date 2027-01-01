@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Terms Analyzer",
+  "name": "What’s the Catch?",
   "version": "0.2.0",
   "description": "Scans the terms on the page you are reading and shows, in short, what to watch out for.",
   "minimum_chrome_version": "123",

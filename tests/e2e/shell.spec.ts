@@ -8,7 +8,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });
     await page.goto('/');
     await expect(page.locator(html)).toHaveAttribute('data-theme', theme);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Terms Analyzer');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('What’s the Catch?');
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
   });

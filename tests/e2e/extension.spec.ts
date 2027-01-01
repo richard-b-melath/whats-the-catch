@@ -17,7 +17,7 @@ interface Extension {
 const test = base.extend<{ extension: Extension }, { browserWithExtension: BrowserContext }>({
   browserWithExtension: [
     async ({ headless }, use) => {
-      const folder = mkdtempSync(join(tmpdir(), 'terms-analyzer-'));
+      const folder = mkdtempSync(join(tmpdir(), 'whats-the-catch-'));
       cpSync('dist-extension', folder, { recursive: true });
       const file = join(folder, 'manifest.json');
       const manifest = JSON.parse(readFileSync(file, 'utf8')) as { host_permissions: string[] };
@@ -91,7 +91,7 @@ const marked = (page: Page, level: string) =>
         [...(CSS.highlights.get(name) ?? [])].map((range) =>
           range instanceof Range ? range.toString() : '',
         ),
-      `terms-analyzer-${level}`,
+      `whats-the-catch-${level}`,
     )
     .then((quotes) => quotes.join('\n'));
 

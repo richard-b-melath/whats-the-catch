@@ -133,7 +133,7 @@ export interface Mark {
 function markPage(marks: Mark[]): boolean {
   const squash = (value: string) => value.replace(/[\s\u200B-\u200D\uFEFF]+/g, '').toLowerCase();
   for (const level of ['high', 'medium', 'low', 'focus']) {
-    CSS.highlights.delete(`terms-analyzer-${level}`);
+    CSS.highlights.delete(`whats-the-catch-${level}`);
   }
   if (marks.length === 0) return true;
   const places: { node: Text; at: number }[] = [];
@@ -175,16 +175,16 @@ function markPage(marks: Mark[]): boolean {
   for (const [level, found] of ranges) {
     const highlight = new Highlight(...found);
     if (level === 'focus') highlight.priority = 1;
-    CSS.highlights.set(`terms-analyzer-${level}`, highlight);
+    CSS.highlights.set(`whats-the-catch-${level}`, highlight);
   }
   return marks.some(({ level }) => level === 'focus') ? focused : ranges.size > 0;
 }
 
 const MARK_COLOURS = `
-::highlight(terms-analyzer-high) { background-color: #ffc9c4; color: #1d1d1f; }
-::highlight(terms-analyzer-medium) { background-color: #ffe0ad; color: #1d1d1f; }
-::highlight(terms-analyzer-low) { background-color: #cfe3fb; color: #1d1d1f; }
-::highlight(terms-analyzer-focus) { background-color: #ffd60a; color: #1d1d1f; }`;
+::highlight(whats-the-catch-high) { background-color: #ffc9c4; color: #1d1d1f; }
+::highlight(whats-the-catch-medium) { background-color: #ffe0ad; color: #1d1d1f; }
+::highlight(whats-the-catch-low) { background-color: #cfe3fb; color: #1d1d1f; }
+::highlight(whats-the-catch-focus) { background-color: #ffd60a; color: #1d1d1f; }`;
 
 /** Undefined when Chrome doesn't let the extension read the page. */
 export async function scanPage(

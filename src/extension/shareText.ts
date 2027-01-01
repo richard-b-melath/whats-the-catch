@@ -20,6 +20,6 @@ export function shareText({ page, sections, document, groups, summary }: ScanRes
     dangers.length > 0
       ? `What to watch out for\n\n${dangers.join('\n\n')}`
       : 'No known risky wording was found. That doesn’t mean the agreement is safe.',
-    'Checked with Terms Analyzer. Information, not legal advice.',
+    'Checked with What’s the Catch? This is information, not legal advice.',
   ].join('\n\n');
 }

@@ -116,7 +116,7 @@ export function Panel({ tabId }: { tabId: number }) {
             ? 'I can only check agreements in English and German. Switch the site’s language, or translate the page with Chrome, then click the icon again.'
             : page.links.length > 0
               ? `This ${fromLink ? 'linked ' : ''}page doesn’t look like an agreement, but it links to one.`
-              : 'Open the terms, privacy or cookie policy you want checked, then click the Terms Analyzer icon there.'}
+              : 'Open the terms, privacy or cookie policy you want checked, then click this extension’s icon there.'}
         </p>
         {page.links.length > 0 && (
           <Links
@@ -148,7 +148,7 @@ export function Panel({ tabId }: { tabId: number }) {
         <h1>
           {state.step === 'link-refused' ? 'The site wasn’t allowed' : 'Couldn’t read that page'}
         </h1>
-        <p>You can open the page yourself and click the Terms Analyzer icon there.</p>
+        <p>You can open the page yourself and click this extension’s icon there.</p>
         <div className="actions">
           {link && (
             <a className="button filled" href={link.url} target="_blank" rel="noreferrer">
