@@ -6,30 +6,56 @@ import type { Report, SourceDocument } from '../core/types.ts';
 import { runAnalysis } from '../features/analyze/runAnalysis.ts';
 import { readPastedText } from '../ingest/text.ts';
 import { createOllama } from '../providers/ollama.ts';
-import { ProviderError, type ProviderProblem } from '../providers/types.ts';
+import {
+  ProviderError,
+  type ExplanationProvider,
+  type ProviderProblem,
+} from '../providers/types.ts';
 import { allowOllama } from './allowOllama.ts';
-import type { ScanMessage } from './messages.ts';
-import { scanPage, type PageContent } from './page.ts';
+import { PANEL_PORT, type ScanMessage } from './messages.ts';
+import { readLink, scanPage, type PageContent, type TermsLink } from './page.ts';
 
 export type AiProgress =
   | { step: 'connecting' | 'summarising' | 'done' | 'stopped' }
   | { step: 'reading'; part: number; parts: number }
   | { step: 'error'; problem: ProviderProblem };
 
+export interface ScanResult {
+  step: 'result';
+  /** Changes with every scan. */
+  id: number;
+  page: PageContent;
+  /** The page was opened from a link, so it isn't the one on screen. */
+  fromLink: boolean;
+  document: SourceDocument;
+  report: Report;
+  groups: FindingGroup[];
+  summary: string | undefined;
+  points: summary.AiPoint[];
+  /** Parts of the page the AI failed on. */
+  skipped: number;
+  ai: AiProgress;
+}
+
 export type ScanState =
-  | { step: 'scanning' | 'unreadable' | 'too-long' | 'failed' | 'moved' }
-  | { step: 'not-terms'; page: PageContent }
-  | {
-      step: 'result';
-      page: PageContent;
-      document: SourceDocument;
-      groups: FindingGroup[];
-      summary: string | undefined;
-      points: summary.AiPoint[];
-      /** Parts of the page the AI failed on. */
-      skipped: number;
-      ai: AiProgress;
-    };
+  | { step: 'unreadable' | 'too-long' | 'failed' | 'moved' }
+  | { step: 'scanning' | 'link-refused' | 'link-unreadable'; link?: TermsLink }
+  | { step: 'not-terms'; page: PageContent; fromLink: boolean }
+  | ScanResult;
+
+export interface ScanOptions {
+  model?: string | undefined;
+  /** Check the page even if it doesn't look like an agreement. */
+  force?: boolean;
+  includeHidden?: boolean;
+  link?: TermsLink;
+}
+
+export interface AiConnection {
+  provider: ExplanationProvider;
+  models: string[];
+  model: string;
+}
 
 const check = (document: SourceDocument, signal: AbortSignal) =>
   new Promise<Report>((resolve, reject) => {
@@ -42,14 +68,15 @@ const check = (document: SourceDocument, signal: AbortSignal) =>
     signal.addEventListener('abort', stop);
   });
 
+let scans = 0;
+
 export function useScan(tabId: number) {
   const [state, setState] = useState<ScanState>({ step: 'scanning' });
-  const [models, setModels] = useState<string[]>([]);
-  const [model, setModel] = useState<string>();
+  const [ai, setAi] = useState<AiConnection>();
   const current = useRef<AbortController>(undefined);
 
   const scan = useCallback(
-    async (chosen?: string, force = false) => {
+    async ({ model, force = false, includeHidden = false, link }: ScanOptions = {}) => {
       current.current?.abort();
       const controller = new AbortController();
       const { signal } = controller;
@@ -57,20 +84,22 @@ export function useScan(tabId: number) {
       const update = (next: ScanState) => {
         if (!signal.aborted) setState(next);
       };
-      update({ step: 'scanning' });
+      update(link ? { step: 'scanning', link } : { step: 'scanning' });
 
-      const page = await scanPage(tabId);
-      if (!page) {
-        update({ step: 'unreadable' });
+      const page = link ? await readLink(link.url, signal) : await scanPage(tabId, includeHidden);
+      if (page === 'refused' || !page) {
+        if (!link) update({ step: 'unreadable' });
+        else update({ step: page === 'refused' ? 'link-refused' : 'link-unreadable', link });
         return;
       }
+      const fromLink = link !== undefined;
       const intake = readPastedText(page.text);
       if (!intake.ok && intake.reason === 'too-long') {
         update({ step: 'too-long' });
         return;
       }
       if (!intake.ok || (!force && !looksLikeAgreement(page.text))) {
-        update({ step: 'not-terms', page });
+        update({ step: 'not-terms', page, fromLink });
         return;
       }
 
@@ -83,17 +112,21 @@ export function useScan(tabId: number) {
         return;
       }
       const groups = groupFindings(report.findings);
-      let result = {
-        step: 'result' as const,
+      scans += 1;
+      let result: ScanResult = {
+        step: 'result',
+        id: scans,
         page,
+        fromLink,
         document,
+        report,
         groups,
-        summary: undefined as string | undefined,
-        points: [] as summary.AiPoint[],
+        summary: undefined,
+        points: [],
         skipped: 0,
-        ai: { step: 'connecting' } as AiProgress,
+        ai: { step: 'connecting' },
       };
-      const change = (part: Partial<typeof result>) => {
+      const change = (part: Partial<ScanResult>) => {
         result = { ...result, ...part };
         update(result);
       };
@@ -102,18 +135,17 @@ export function useScan(tabId: number) {
       // The findings above are already on screen, so an AI problem never hides them.
       try {
         await allowOllama();
-        const ollama = createOllama();
-        const available = await ollama.listModels(signal);
-        const use = chosen && available.includes(chosen) ? chosen : (available[0] ?? '');
+        const provider = createOllama();
+        const models = await provider.listModels(signal);
+        const use = model && models.includes(model) ? model : (models[0] ?? '');
         if (signal.aborted) return;
-        setModels(available);
-        setModel(use);
+        setAi({ provider, models, model: use });
 
         const summarise = async () => {
           const request = summary.summaryRequest(document, groups, result.points);
           if (!request) return;
           change({ ai: { step: 'summarising' } });
-          const answer = await ollama.ask(request.prompt, use, signal);
+          const answer = await provider.ask(request.prompt, use, signal);
           change({ summary: summary.readSummary(answer, request) });
         };
         if (groups.length > 0) await summarise();
@@ -122,7 +154,7 @@ export function useScan(tabId: number) {
         for (const [index, part] of parts.entries()) {
           change({ ai: { step: 'reading', part: index + 1, parts: parts.length } });
           try {
-            const answer = await ollama.ask(summary.partPrompt(document.text, part), use, signal);
+            const answer = await provider.ask(summary.partPrompt(document.text, part), use, signal);
             change({ points: read(answer) });
           } catch (error) {
             // One bad answer shouldn't end the scan, but a stopped Ollama should.
@@ -134,6 +166,7 @@ export function useScan(tabId: number) {
         change({ ai: { step: 'done' } });
       } catch (error) {
         const problem = error instanceof ProviderError ? error.problem : 'failed';
+        if (!signal.aborted) setAi(undefined);
         change({ ai: { step: 'error', problem } });
       }
     },
@@ -141,6 +174,7 @@ export function useScan(tabId: number) {
   );
 
   useEffect(() => {
+    const port = chrome.runtime.connect({ name: `${PANEL_PORT}${tabId.toString()}` });
     const onMessage = (message: ScanMessage) => {
       if (message.scan === tabId) void scan();
     };
@@ -156,6 +190,7 @@ export function useScan(tabId: number) {
     return () => {
       clearTimeout(start);
       current.current?.abort();
+      port.disconnect();
       chrome.runtime.onMessage.removeListener(onMessage);
       chrome.tabs.onUpdated.removeListener(onUpdated);
     };
@@ -163,8 +198,7 @@ export function useScan(tabId: number) {
 
   return {
     state,
-    models,
-    model,
+    ai,
     scan,
     stop: () => {
       current.current?.abort();

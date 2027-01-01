@@ -98,6 +98,8 @@ const NOT_A_DANGER = /\b(?:do not|don't|does not|doesn't) (?:own|sell|provide)\b
 const OVERSTATED =
   /\byou (?:can't|cannot|can not|won't be able to|lose the right to|give up the right to) (?:\w+ )?(?:take (?:any )?legal action|sue|bring (?:a|any) claims?)\b(?! (?:in court|as part|as a group|together))/i;
 
+export const isOverstated = (text: string): boolean => OVERSTATED.test(text);
+
 const overlaps = (a: SourceSpan, b: SourceSpan) => a.start < b.end && b.start < a.end;
 
 /** Keeps only points whose quote is really in the page and whose meaning passes the checks. */

@@ -4,6 +4,8 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
+  // More browsers than this slow each other down until tests time out.
+  workers: 4,
   forbidOnly: !!process.env.CI,
   use: { baseURL: 'http://localhost:4173' },
   projects: [

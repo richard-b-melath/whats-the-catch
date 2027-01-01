@@ -10,8 +10,14 @@ severity rating, and the page's exact wording for each one.
 - AI writes the summary and points out other terms. It uses
   [Ollama](https://ollama.com) on the same computer, so the page isn't sent to the
   internet or saved. AI can be wrong, and it can't change what the rules found.
-- It can read a page only after you click the icon there. It can't read PDFs or
-  Chrome's own pages, and it works on English text.
+- You can ask a question about the terms. Every answer shows the wording it is based on.
+- On a sign-up page, it can check the linked terms without leaving the page. It opens
+  the link in a background tab, reads it and closes it.
+- It can colour the risky wording on the page, include folded-away sections and copy
+  the result as text.
+- It can read a page only after you click the icon there (or press Alt+Shift+T). For a
+  linked page, Chrome asks you to allow that site, and the access is removed afterwards.
+- It can't read PDFs or Chrome's own pages, and it works on English text.
 
 The repository also has a web version, where you paste an agreement or choose a PDF.
 

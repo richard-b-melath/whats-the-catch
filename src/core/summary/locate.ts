@@ -1,8 +1,8 @@
 import type { SourceSpan } from '../types.ts';
 
 const plain = (character: string) => {
-  if (/[\u2018\u2019\u02BC]/u.test(character)) return "'";
-  if (/[\u201C\u201D]/u.test(character)) return '"';
+  // Models swap double and single quote marks inside a quote.
+  if (/["\u2018\u2019\u02BC\u201C\u201D]/u.test(character)) return "'";
   return character.toLowerCase();
 };
 
@@ -34,6 +34,7 @@ export function createLocator(text: string): (quote: string) => SourceSpan | und
     const start = source.positions[from];
     const last = source.positions[from + wanted.length - 1];
     if (from === -1 || start === undefined || last === undefined) return undefined;
-    return { start, end: last + 1 };
+    // Keeps the full stop, which was left out of the comparison.
+    return { start, end: last + (/[.!?]/.test(text.charAt(last + 1)) ? 2 : 1) };
   };
 }

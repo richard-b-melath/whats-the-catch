@@ -24,7 +24,7 @@ describe('locator', () => {
 
   it('finds a quote when only spacing, capitals and quote marks differ', () => {
     const span = locate(RENEWAL.toUpperCase());
-    expect(TEXT.slice(span?.start, span?.end)).toMatch(/^If you cancel.*still due$/);
+    expect(TEXT.slice(span?.start, span?.end)).toMatch(/^If you cancel.*still due\.$/);
   });
 
   it('refuses changed words and very short quotes', () => {
