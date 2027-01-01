@@ -150,7 +150,11 @@ for (const theme of ['light', 'dark'] as const) {
     await panel.emulateMedia({ colorScheme: theme });
     await expect(panel.getByRole('heading', { name: 'Acme terms' })).toBeVisible();
     await expect(panel.getByText(SUMMARY)).toBeVisible();
+    await panel.getByText('AI also noticed').click();
     await expect(panel.getByText('You still pay for the next term.')).toBeVisible();
+    const account = panel.getByRole('button', { name: /Your account/ });
+    await expect(account).toContainText('High');
+    await expect(panel.getByRole('button', { name: /Your content/ })).toContainText('None found');
     await expect(panel.getByText('take your house')).toHaveCount(0);
     await expect(panel.locator('main')).not.toContainText(/%|\/\s?10\b|score/i);
 
@@ -163,7 +167,7 @@ for (const theme of ['light', 'dark'] as const) {
       .poll(() => marked(page, 'focus'))
       .toContain('We may close your account at any time without notice.');
     // Waits for the row to finish opening, because contrast is measured on screen.
-    await expect(danger.getByText('What you can do')).toBeInViewport();
+    await expect(danger.locator('.fact.do p')).toBeInViewport();
     const { violations } = await new AxeBuilder({ page: panel }).analyze();
     expect(violations).toEqual([]);
   });
@@ -287,7 +291,7 @@ test('checks terms and cookies together, and adds to what was read', async ({ ex
   await signUp.panel.getByRole('button', { name: 'Check all 2 together' }).click();
   const both = 'Terms of Service · Cookie Policy';
   await expect(signUp.panel.getByRole('heading', { name: both })).toBeVisible({ timeout: 15_000 });
-  await expect(signUp.panel.getByText('doesn’t cover cookies yet')).toBeVisible();
+  await expect(signUp.panel.getByText('Cookies not rated')).toBeVisible();
   await signUp.panel.getByText('Can suspend or close your account').click();
   await expect(signUp.panel.getByText('From Terms of Service').first()).toBeVisible();
 
@@ -308,5 +312,26 @@ test('says when a linked document could not be read', async ({ extension }) => {
   );
   await panel.getByRole('button', { name: 'Check all 2 together' }).click();
   await expect(panel.getByText('Couldn’t read Privacy Policy')).toBeVisible({ timeout: 25_000 });
+  await expect(panel.getByText('Can suspend or close your account')).toBeVisible();
+});
+
+test('tiles filter the list and long quotes start short', async ({ extension }) => {
+  await fakeOllama(extension.context);
+  const long = `We may sell your personal data to other companies${', including partners in many places'.repeat(8)}.`;
+  const { panel } = await extension.open(TERMS.replace('</main>', `<p>${long}</p></main>`));
+  const data = panel.getByRole('button', { name: /Your data/ });
+  await data.click();
+  await expect(data).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel.getByText('Can suspend or close your account')).toHaveCount(0);
+
+  await panel.getByText('Sells personal data').click();
+  const quote = panel.locator('blockquote').first();
+  const height = async () => (await quote.boundingBox())?.height ?? 0;
+  await expect.poll(height).toBeGreaterThan(40);
+  const before = await height();
+  await panel.getByRole('button', { name: 'Read it all' }).click();
+  await expect.poll(height).toBeGreaterThan(before);
+
+  await panel.getByRole('button', { name: 'Show every topic' }).click();
   await expect(panel.getByText('Can suspend or close your account')).toBeVisible();
 });

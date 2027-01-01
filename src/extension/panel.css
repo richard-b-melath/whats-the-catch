@@ -87,7 +87,7 @@ h2 {
 
 main {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.25rem;
   padding: 1rem 1rem 6rem;
 }
 
@@ -101,6 +101,16 @@ footer {
   color: var(--quiet);
   font-size: 0.75rem;
   letter-spacing: 0.005em;
+}
+
+/* For screen readers only. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Controls */
@@ -212,13 +222,6 @@ button:active,
 
 /* Summary */
 
-.short h2 {
-  margin-bottom: 0.4rem;
-  color: var(--quiet);
-  font-size: 0.8125rem;
-  letter-spacing: 0;
-}
-
 .short .arrive {
   display: grid;
   gap: 0.5rem;
@@ -234,12 +237,11 @@ button:active,
   letter-spacing: 0.005em;
 }
 
-/* Keeps the space a summary needs, so the list below doesn't jump. */
+/* Keeps the space a summary needs, so the tiles below don't jump. */
 .lines {
-  min-height: 9.5rem;
-  background: repeating-linear-gradient(var(--line) 0 0.7rem, transparent 0.7rem 1.57rem) 0 1.9rem /
-    88% 5.41rem no-repeat;
-  color: var(--quiet);
+  height: 5.2rem;
+  background: repeating-linear-gradient(var(--line) 0 0.8rem, transparent 0.8rem 1.57rem) 0 0.3rem /
+    88% 3.94rem no-repeat;
 }
 
 .arrive {
@@ -270,23 +272,6 @@ button:active,
 
 .check-all + .rows {
   margin: 0.6rem 0;
-}
-
-.level {
-  margin-top: 0.9rem;
-}
-
-.level h3 {
-  display: flex;
-  gap: 0.4rem;
-  padding: 0 0.9rem 0.35rem;
-  font-size: 0.8125rem;
-  font-weight: 650;
-}
-
-.level h3 span {
-  font-weight: 450;
-  font-variant-numeric: tabular-nums;
 }
 
 .high {
@@ -384,13 +369,6 @@ details[open]::details-content {
   padding: 0.2rem 0.9rem 0.9rem;
 }
 
-.details h4 {
-  margin-top: 0.6rem;
-  color: var(--quiet);
-  font-size: 0.75rem;
-  font-weight: 550;
-}
-
 .quote blockquote {
   max-height: 11rem;
   overflow: auto;
@@ -406,14 +384,189 @@ details[open]::details-content {
   box-decoration-break: clone;
 }
 
+.quote .short-quote {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
 .quote .text {
-  margin-top: 0.3rem;
+  margin: 0.3rem 1rem 0 0;
 }
 
 .quote [role='status']:not(:empty) {
   margin-left: 0.6rem;
   color: var(--quiet);
   font-size: 0.75rem;
+}
+
+/* Tiles */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr));
+  gap: 0.5rem;
+}
+
+.tiles + .note {
+  margin-top: 0.6rem;
+}
+
+.tile {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  padding: 0.7rem 0.7rem 0.6rem;
+  border-radius: 1rem;
+  background: var(--tint);
+  color: var(--text);
+}
+
+.tile.high {
+  --tint: light-dark(#ffe1de, #4a2421);
+  --ink: var(--high);
+}
+
+.tile.medium {
+  --tint: light-dark(#ffecd0, #453116);
+  --ink: var(--medium);
+}
+
+.tile.low {
+  --tint: light-dark(#e0edfc, #1f3350);
+  --ink: var(--low);
+}
+
+/* Grey, not green: finding nothing doesn't prove that a topic is safe. */
+.tile.none {
+  --tint: var(--surface);
+  --ink: var(--quiet);
+  color: var(--quiet);
+  cursor: default;
+}
+
+.tile.none:active {
+  transform: none;
+}
+
+.tile > svg {
+  margin-bottom: 0.55rem;
+  color: var(--ink);
+}
+
+.tile strong {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tile span {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  margin-top: 0.15rem;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 550;
+}
+
+.tile span svg {
+  flex: none;
+  width: 0.75rem;
+  height: 0.65rem;
+}
+
+.tile[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* Short rows */
+
+.rows summary svg:first-child {
+  width: 1rem;
+  height: 0.875rem;
+  transform: none !important;
+}
+
+.rows summary svg.high {
+  color: var(--high);
+}
+
+.rows summary svg.medium {
+  color: var(--medium);
+}
+
+.rows summary svg.low {
+  color: var(--low);
+}
+
+.fact {
+  display: flex;
+  gap: 0.6rem;
+  align-items: start;
+  padding-bottom: 0.45rem;
+}
+
+.fact svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.3rem;
+  color: var(--high);
+}
+
+.fact.do svg {
+  color: var(--accent);
+}
+
+.nudge {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.7rem 0.7rem 0.9rem;
+  font-size: 0.8125rem;
+}
+
+.nudge strong {
+  display: block;
+}
+
+.nudge button {
+  flex: none;
+}
+
+.more > summary {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.7rem 0.6rem 0.7rem 0.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.more > summary h2 {
+  flex: 1;
+  font-size: 0.875rem;
+}
+
+.more > summary span {
+  color: var(--quiet);
+}
+
+.more > summary svg {
+  width: 1rem;
+  color: var(--quiet);
+  transition: transform 340ms var(--spring);
+}
+
+.more[open] > summary svg {
+  transform: rotate(90deg);
+}
+
+.more > .note {
+  padding: 0 0.9rem 0.4rem;
 }
 
 /* Notices and progress */

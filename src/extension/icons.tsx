@@ -34,6 +34,11 @@ export const CheckIcon = () => (
     <path d="m4.5 10.5 3.7 3.7 7.3-8.4" />
   </Icon>
 );
+export const WarningIcon = () => (
+  <Icon>
+    <path d="M10 3.6 2.9 16h14.2zM10 8.4v3.4M10 13.9h.01" />
+  </Icon>
+);
 export const MarkerIcon = () => (
   <Icon>
     <path d="m7.2 10.6 6-6.3a1.6 1.6 0 0 1 2.3 0l.4.4a1.6 1.6 0 0 1 0 2.3l-6.3 6-3.1.7z" />

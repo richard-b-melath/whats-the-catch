@@ -6,6 +6,8 @@ Terms Analyzer is a Chrome extension. Open a terms or privacy page, click the ic
 and a side panel shows in short what to watch out for: a summary, the dangers with a
 severity rating, and the page's exact wording for each one.
 
+- Picture tiles show at a glance which areas matter: your money, data, content, account,
+  rights and losses. Details open only when you tap.
 - Fixed rules find and rate the dangers. This works without AI.
 - AI writes the summary and points out other terms. It uses
   [Ollama](https://ollama.com) on the same computer, so the page isn't sent to the
