@@ -1,0 +1,30 @@
+#!/bin/sh
+# Scans the staged content, not the working copy, so a partly staged file
+# cannot hide a secret. Blocks the commit if the scanner is missing.
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+scanner="$root/node_modules/secretlint/bin/secretlint.js"
+
+if [ ! -f "$scanner" ]; then
+  echo "Secret scan unavailable: run 'npm install', then commit again." >&2
+  exit 1
+fi
+
+if git diff --cached --quiet --diff-filter=ACMRT; then
+  exit 0
+fi
+
+staged=$(mktemp -d)
+trap 'rm -rf "$staged"' EXIT
+git diff --cached --name-only --diff-filter=ACMRT -z |
+  git checkout-index -z --stdin --prefix="$staged/"
+
+cd "$staged"
+if ! node "$scanner" --no-gitignore \
+  --secretlintrc "$root/.secretlintrc.json" \
+  --secretlintignore "$root/.secretlintignore" "**/*"; then
+  echo "Commit blocked: remove the secret above. If it is real, revoke it too." >&2
+  exit 1
+fi
