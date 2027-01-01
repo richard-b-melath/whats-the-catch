@@ -22,6 +22,11 @@ const NUMBER_WORDS = new Map<string, string>([
   ...TENS.map((word, index): [string, string] => [word, ((index + 3) * 10).toString()]),
   ['hundred', '100'],
   ['thousand', '1000'],
+  ...'zwei drei vier fünf sechs sieben acht neun zehn elf zwölf'
+    .split(' ')
+    .map((word, index): [string, string] => [word, (index + 2).toString()]),
+  ['vierzehn', '14'],
+  ['dreißig', '30'],
 ]);
 
 const normalise = (text: string) =>
@@ -36,7 +41,11 @@ function numbersIn(text: string): Set<string> {
   for (const [digits] of text.matchAll(/\d[\d,]*(?:\.\d+)?/g)) {
     found.add(Number(digits.replaceAll(',', '')).toString());
   }
-  for (const [word] of text.matchAll(/[a-z]+/g)) {
+  // German writes 1.000 and 1,50. Both readings count, because only the clause can contain them.
+  for (const [digits] of text.matchAll(/\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+,\d{1,2}(?!\d)/g)) {
+    found.add(Number(digits.replaceAll('.', '').replace(',', '.')).toString());
+  }
+  for (const [word] of text.matchAll(/[a-zäöüß]+/g)) {
     // "One" is usually a pronoun, as in "one of them".
     const value = word === 'one' ? undefined : NUMBER_WORDS.get(word);
     if (value) found.add(value);
@@ -49,16 +58,32 @@ const VERDICT =
 
 /** Claims that matter to the reader. The clause must mention the subject too. */
 const SUBJECTS: [said: RegExp, source: RegExp][] = [
-  [/\bnotice\b|\bnotif|\bwarn/, /\bnotice|\bnotif|\bwarn|\binform|\bemail|\btell/],
-  [/\breasons?\b/, /\breason|\bcause\b|\bdiscretion|\bbecause\b|\bif\b/],
-  [/\bpermission\b|\bconsent\b/, /\bpermi|\bconsent|\bapproval|\bagree|\bauthori|\bgrant|\blicen/],
-  [/\brefund/, /\brefund|\bcredits?\b|\breimburs|\bnon-?refundable/],
-  [/\barbitrat/, /\barbitrat/],
+  [
+    /\bany ?time\b/,
+    /\bany ?time\b|\bdiscretion|\bany reason|\bwithout (?:\w+ )?(?:notice|reason|cause)|jederzeit|ermessen/,
+  ],
+  [
+    /\bnotice\b|\bnotif|\bwarn/,
+    /\bnotice|\bnotif|\bwarn|\binform|\bemail|\btell|\bmitteil|\bbenachricht|ankündig|\bhinweis|\be-mail|textform/,
+  ],
+  [
+    /\breasons?\b/,
+    /\breason|\bcause\b|\bdiscretion|\bbecause\b|\bif\b|\bgrund\b|\bgründe|\bermessen|\bwenn\b|\bfalls\b|\bsofern\b/,
+  ],
+  [
+    /\bpermission\b|\bconsent\b/,
+    /\bpermi|\bconsent|\bapproval|\bagree|\bauthori|\bgrant|\blicen|zustimm|einwillig|einverstanden|erlaub|genehmig|lizenz|recht ein\b/,
+  ],
+  [/\brefund/, /\brefund|\bcredits?\b|\breimburs|\bnon-?refundable|erstatt|rückzahl|guthaben/],
+  [/\barbitrat/, /\barbitrat|schiedsgericht|schiedsverfahren/],
   [/\bjury\b/, /\bjury\b/],
-  [/\bcancel/, /\bcancel|\bterminat|\bunsubscri|\bend (?:your|the)\b/],
-  [/\bcourts?\b/, /\bcourt|\bjudicial|\blitigat|\blawsuit|\barbitrat/],
-  [/\bforever\b|\bpermanent/, /\bperpetual|\birrevocabl|\bpermanent|\bindefinite|\bforever/],
-  [/\bsell(?:s|ing)?\b|\bsold\b/, /\bsell|\bsold\b|\bsale\b/],
+  [/\bcancel/, /\bcancel|\bterminat|\bunsubscri|\bend (?:your|the)\b|kündig|\bbeend|widerruf/],
+  [/\bcourts?\b/, /\bcourt|\bjudicial|\blitigat|\blawsuit|\barbitrat|gericht/],
+  [
+    /\bforever\b|\bpermanent/,
+    /\bperpetual|\birrevocabl|\bpermanent|\bindefinite|\bforever|unwiderruflich|unbefristet|dauerhaft|unbegrenzt/,
+  ],
+  [/\bsell(?:s|ing)?\b|\bsold\b/, /\bsell|\bsold\b|\bsale\b|verkauf/],
 ];
 
 /** Things companies do. "You can suspend your account" usually means the roles were swapped. */
@@ -93,7 +118,7 @@ export function checkExplanation(answer: string, clause: string): CheckedExplana
   }
   const known = numbersIn(source);
   // "One" in the clause may be written as 1 in the answer.
-  if (/\bone\b/.test(source)) known.add('1');
+  if (/\bone\b|\bein(?:e[mnrs]?)?\b/.test(source)) known.add('1');
   for (const value of numbersIn(said)) {
     if (!known.has(value)) return { ok: false, reason: 'number' };
   }

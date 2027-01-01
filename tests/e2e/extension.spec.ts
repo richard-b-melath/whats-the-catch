@@ -361,8 +361,24 @@ test('tiles filter the list and long quotes start short', async ({ extension }) 
 
 test('says that it cannot check an agreement in another language', async ({ extension }) => {
   const { panel } = await extension.open(
-    `<html lang="de"><h1>AGB</h1>${'<p>Der Anbieter kann das Konto des Kunden jederzeit ohne Angabe von Gründen kündigen und die Preise ändern.</p>'.repeat(12)}`,
+    `<html lang="fr"><h1>Conditions</h1>${'<p>Nous pouvons fermer votre compte à tout moment, sans préavis, et modifier les prix.</p>'.repeat(12)}`,
   );
-  await expect(panel.getByRole('heading', { name: 'isn’t in English' })).toBeVisible();
+  await expect(panel.getByRole('heading', { name: 'can’t read this language' })).toBeVisible();
   await expect(panel.getByRole('button', { name: 'Check this page anyway' })).toHaveCount(0);
+});
+
+test('reads a German agreement and explains it in English', async ({ extension }) => {
+  const { panel } = await extension.open(
+    `<html lang="de"><h1>Allgemeine Geschäftsbedingungen</h1>
+    <p>Mit der Registrierung erklären Sie sich mit diesen Nutzungsbedingungen einverstanden.</p>
+    <p>Wir können Ihr Konto jederzeit ohne Angabe von Gründen sperren.</p>
+    <p>Ihr Abonnement verlängert sich automatisch um jeweils einen Monat, wenn Sie nicht kündigen.</p>
+    <p>Die Haftung für leicht fahrlässig verursachte Schäden ist ausgeschlossen.</p>
+    <p>Personenbezogene Daten verarbeiten wir nur, soweit es für den Vertrag erforderlich ist.</p>
+    <p>Dritte sind an diesem Vertrag nicht beteiligt, und es gilt das Recht der Bundesrepublik Deutschland.</p>`,
+  );
+  await expect(panel.getByText('Can suspend or close your account')).toBeVisible();
+  await expect(panel.getByText('Renews and charges automatically')).toBeVisible();
+  await panel.getByText('Can suspend or close your account').click();
+  await expect(panel.locator('blockquote').first()).toContainText('ohne Angabe von Gründen');
 });

@@ -5,8 +5,8 @@ export const KINDS: readonly AgreementKind[] = ['terms', 'privacy', 'cookies'];
 /** Reads the kind from a link's label or a page's title. */
 export function kindOf(label: string): AgreementKind | undefined {
   if (/\bcookies?\b/i.test(label)) return 'cookies';
-  if (/\bprivacy\b|\bdata (?:policy|protection)\b/i.test(label)) return 'privacy';
-  if (/\b(?:terms|conditions|agreement|eula|tos)\b/i.test(label)) return 'terms';
+  if (/\bprivacy\b|\bdata (?:policy|protection)\b|\bdatenschutz/i.test(label)) return 'privacy';
+  if (/\b(?:terms|conditions|agreement|eula|tos|agb)\b|bedingungen\b/i.test(label)) return 'terms';
   return undefined;
 }
 
@@ -17,7 +17,8 @@ function siteOf(host: string): string {
   return parts.slice(-size).join('.');
 }
 
-const FULL_NAME = /\b(?:policy|notice|statement|terms (?:of|and|&)|conditions|agreement)\b/i;
+const FULL_NAME =
+  /\b(?:policy|notice|statement|terms (?:of|and|&)|conditions|agreement)\b|erklärung\b|bedingungen\b|richtlinie\b/i;
 
 /**
  * At most one link for each kind that isn't covered yet. Links to other companies, such as

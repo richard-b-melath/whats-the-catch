@@ -167,6 +167,23 @@ checks now hide. This is a small sample with one reader, and the checks were
 adjusted while testing. **Expect some shown explanations to be wrong.** Smaller
 models such as `llama3.2` were tried only briefly.
 
+## German agreements
+
+The German rules were written from ten German agreements. Then parts of other agreements
+were labelled by Claude before the rules had been run on them.
+
+| Passages                                                        | Labelled | Precision | Recall |
+| --------------------------------------------------------------- | -------- | --------- | ------ |
+| First unseen set: WhatsApp, Duolingo, Proton, WetterOnline      | 33       | 91%       | 61%    |
+| Second unseen set: later parts of Duolingo and Proton, and Otto | 19       | 85%       | 58%    |
+
+After each run, the missed wording was added. The same passages now score 94% and 88%,
+and 95% and 95%, but that is no longer an unseen result. **The current German rules have no
+unseen score**, and the sets are small. One finding counted as wrong in the second set was
+a real clause that the labels had missed. Expect German to miss more than English.
+
+Run `node evaluation/score.mjs --german` or `--german-follow-up`.
+
 ## Limitations
 
 - **One labeller.** Claude wrote both the labels and the rules, and knows

@@ -8,12 +8,12 @@ const UNWRAPPED_LENGTH = 120;
 
 const BULLET = /^[•●▪◦‣·*–—-]\s+/u;
 const NUMBERED =
-  /^(?:\(?(?:\d{1,3}(?:\.\d{1,3})*|[a-z]|[ivxlc]{1,6})[.)]|\d{1,3}(?:\.\d{1,3})+|(?:section|article)\s+\d+[.:]?)(?:\s+|$)/iu;
+  /^(?:\(?(?:\d{1,3}(?:\.\d{1,3})*|[a-z]|[ivxlc]{1,6})[.)]|\d{1,3}(?:\.\d{1,3})+|(?:section|article|artikel|abschnitt|ziffer)\s+\d+[.:]?|§\s?\d{1,3}[a-z]?[.:]?)(?:\s+|$)/iu;
 const MARKER_ONLY = /^\(?(?:\d{1,3}(?:\.\d{1,3})*|[a-z]|[ivxlc]{1,6})[.)]?$/iu;
 /** A section title at the start of its paragraph: "4. Account Access. Your login details..." */
 const RUN_IN_HEADING = /^(\d{1,3}\.\s+\p{Lu}[^.!?;:]{1,80})\.\s/u;
 const ENDS_SENTENCE = /[.!?;:]["'”’)\]]*$/u;
-const LIST_CONTINUES = /(?:[;,]|\b(?:and|or))$/iu;
+const LIST_CONTINUES = /(?:[;,]|\b(?:and|or|und|oder))$/iu;
 
 interface Line {
   start: number;

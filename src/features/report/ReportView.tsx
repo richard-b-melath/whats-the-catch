@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { groupFindings } from '../../core/rules/group.ts';
 import { RISK_CATEGORIES, SEVERITIES } from '../../core/schemas.ts';
 import type { Report, SourceDocument } from '../../core/types.ts';
-import { looksEnglish } from '../../ingest/language.ts';
+import { languageOf } from '../../core/document/language.ts';
 import type { FileInfo } from '../analyze/AgreementForm.tsx';
 import { AiOptions } from '../explain/AiOptions.tsx';
 import type { AiControls } from '../explain/useAi.ts';
@@ -25,7 +25,7 @@ export function ReportView({ document, report, file, ai, onEdit, onRestart }: Pr
     () => new Map(report.clauses.map((clause) => [clause.id, clause])),
     [report],
   );
-  const english = useMemo(() => looksEnglish(document.text), [document]);
+  const readable = useMemo(() => languageOf(document.text) !== undefined, [document]);
   const found = new Set(report.findings.map(({ category }) => category));
   const notFound = RISK_CATEGORIES.filter((category) => !found.has(category));
 
@@ -59,10 +59,10 @@ export function ReportView({ document, report, file, ai, onEdit, onRestart }: Pr
             Scans and pictures can’t be read, so any terms in them weren’t checked.
           </p>
         )}
-        {!english && (
+        {!readable && (
           <p className="warning">
-            <strong>This text doesn’t look like English.</strong> The check only reads English, so
-            it may have missed important terms.
+            <strong>This text doesn’t look like English or German.</strong> The check only reads
+            those languages, so it may have missed important terms.
           </p>
         )}
         {groups.length === 0 ? (

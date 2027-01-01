@@ -134,8 +134,8 @@ export function AgreementForm({
         <label htmlFor="agreement">Paste an agreement or choose a PDF</label>
       </h2>
       <p id="agreement-hint" className="hint">
-        Terms of service, privacy policies and similar documents, in English. The text is checked in
-        this browser. It isn’t saved or sent over the internet.
+        Terms of service, privacy policies and similar documents, in English or German. The text is
+        checked in this browser. It isn’t saved or sent over the internet.
       </p>
       {/* Spell checking is off because some browsers send the text to a server for it. */}
       <textarea

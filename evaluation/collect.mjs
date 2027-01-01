@@ -20,8 +20,8 @@ const browser = await chromium.launch();
 await Promise.all(
   sources
     .filter(({ id }) => wanted.length === 0 || wanted.includes(id))
-    .map(async ({ id, url, set }) => {
-      const page = await browser.newPage({ locale: 'en-US' });
+    .map(async ({ id, url, set, locale = 'en-US' }) => {
+      const page = await browser.newPage({ locale });
       try {
         const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30_000 });
         await page.waitForTimeout(4000);

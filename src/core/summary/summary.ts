@@ -1,3 +1,4 @@
+import { languageOf } from '../document/language.ts';
 import { checkExplanation } from '../explain/check.ts';
 import type { FindingGroup } from '../rules/group.ts';
 import { ruleTitle } from '../rules/rules.ts';
@@ -76,8 +77,13 @@ Rules:
 
 Answer as JSON: {"points": [{"quote": "...", "kind": "...", "meaning": "..."}]}`;
 
+/** Only added when needed, so English agreements are read exactly as they were tested. */
+const GERMAN_TEXT = `
+
+The text is in German. Copy "quote" in German, exactly as written. Write "meaning" in English.`;
+
 export const partPrompt = (text: string, part: SourceSpan): Prompt => ({
-  system: READ_PART,
+  system: READ_PART + (languageOf(text.slice(part.start, part.end)) === 'de' ? GERMAN_TEXT : ''),
   user: JSON.stringify({ text: text.slice(part.start, part.end) }),
   format: POINTS_FORMAT,
   maxTokens: 700,
@@ -90,7 +96,7 @@ const pointsSchema = z.object({
 const isDanger = (kind: string) => DANGERS.some((danger) => danger === kind);
 /** "You will not post ...", "You may only use ...": rules for the reader. */
 const isDuty = (quote: string) =>
-  /^\W*(?:you (?:agree|understand|represent|warrant|promise|confirm)[^.]{0,30} )?you (?:may|must|shall|will|can|are) (?:not|only)\b/i.test(
+  /^\W*(?:sie|du) (?:dürfen|darfst|müssen|musst)\b|^\W*(?:you (?:agree|understand|represent|warrant|promise|confirm)[^.]{0,30} )?you (?:may|must|shall|will|can|are) (?:not|only)\b/i.test(
     quote,
   );
 

@@ -55,6 +55,20 @@
     "characters": 25397,
     "sha256": "5569aeb70fc5b1fa5b115f1754bcdd7cc80e649074ac8ebacb81400c2cd7255e"
   },
+  "duolingo-german": {
+    "set": "german",
+    "url": "https://www.duolingo.com/terms?ui=de",
+    "retrieved": "2027-01-01",
+    "characters": 40388,
+    "sha256": "1489a0f1efa52da20ceb713e5178fc55b23a72c1cc735238aab9fde60e1879ad"
+  },
+  "duolingo-german-2": {
+    "set": "german-follow-up",
+    "url": "https://www.duolingo.com/terms?ui=de",
+    "retrieved": "2027-01-01",
+    "characters": 40388,
+    "sha256": "1489a0f1efa52da20ceb713e5178fc55b23a72c1cc735238aab9fde60e1879ad"
+  },
   "duolingo-privacy": {
     "set": "development",
     "url": "https://www.duolingo.com/privacy",
@@ -104,6 +118,13 @@
     "characters": 58275,
     "sha256": "0665d4e9a913e8f9c63c20e793087a6e9cc970264097a70449244a02499811b9"
   },
+  "ottodata-german-2": {
+    "set": "german-follow-up",
+    "url": "https://www.otto.de/service/datenschutz/",
+    "retrieved": "2027-01-01",
+    "characters": 148489,
+    "sha256": "8875cf032fef4a472df904ef6f1c9f81797ac8e75c711e20dcec924e213d2211"
+  },
   "patreon-terms": {
     "set": "held-out",
     "url": "https://www.patreon.com/policy/legal",
@@ -124,6 +145,20 @@
     "retrieved": "2026-12-31",
     "characters": 32268,
     "sha256": "14f90de3d37b6482df0cfd643accbe2fdf6874097ce2a04c65ca10429f33bd5e"
+  },
+  "proton-german": {
+    "set": "german",
+    "url": "https://proton.me/de/legal/terms",
+    "retrieved": "2027-01-01",
+    "characters": 54474,
+    "sha256": "de0dd0e02bc691ac561ff5e1eaf8f7fd378f6f562461730931e48c0222f47729"
+  },
+  "proton-german-2": {
+    "set": "german-follow-up",
+    "url": "https://proton.me/de/legal/terms",
+    "retrieved": "2027-01-01",
+    "characters": 54474,
+    "sha256": "de0dd0e02bc691ac561ff5e1eaf8f7fd378f6f562461730931e48c0222f47729"
   },
   "proton-terms": {
     "set": "follow-up",
@@ -229,6 +264,20 @@
     "retrieved": "2026-12-31",
     "characters": 47003,
     "sha256": "d51f586765431929671afc700ede847eefd309aa522069cf4621d3a3259c70da"
+  },
+  "wetter-german": {
+    "set": "german",
+    "url": "https://www.wetteronline.de/datenschutz",
+    "retrieved": "2027-01-01",
+    "characters": 37745,
+    "sha256": "a4366064e5c995bae4f2d7d9f2d1d248fcdcfb80e695444d7a1d80abf92aedfd"
+  },
+  "whatsapp-german": {
+    "set": "german",
+    "url": "https://www.whatsapp.com/legal/terms-of-service-eea?lang=de",
+    "retrieved": "2027-01-01",
+    "characters": 30343,
+    "sha256": "5ad368692f480df543fbc32d1825810300a96c06d508fa61bf33bbf06e9f45dd"
   },
   "wikimedia-terms": {
     "set": "development",

@@ -144,5 +144,44 @@
       "id": "proton-terms",
       "url": "https://proton.me/legal/terms"
     }
+  ],
+  "german": [
+    {
+      "id": "whatsapp-german",
+      "url": "https://www.whatsapp.com/legal/terms-of-service-eea?lang=de",
+      "locale": "de-DE"
+    },
+    {
+      "id": "duolingo-german",
+      "url": "https://www.duolingo.com/terms?ui=de",
+      "locale": "de-DE"
+    },
+    {
+      "id": "proton-german",
+      "url": "https://proton.me/de/legal/terms",
+      "locale": "de-DE"
+    },
+    {
+      "id": "wetter-german",
+      "url": "https://www.wetteronline.de/datenschutz",
+      "locale": "de-DE"
+    }
+  ],
+  "german-follow-up": [
+    {
+      "id": "duolingo-german-2",
+      "url": "https://www.duolingo.com/terms?ui=de",
+      "locale": "de-DE"
+    },
+    {
+      "id": "proton-german-2",
+      "url": "https://proton.me/de/legal/terms",
+      "locale": "de-DE"
+    },
+    {
+      "id": "ottodata-german-2",
+      "url": "https://www.otto.de/service/datenschutz/",
+      "locale": "de-DE"
+    }
   ]
 }

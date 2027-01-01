@@ -59,9 +59,9 @@ test('explains that finding nothing is not proof of safety', async ({ page }) =>
   await expect(page.locator('.warning')).toHaveCount(0);
 });
 
-test('warns when the text is not in English', async ({ page }) => {
-  await analyze(page, 'Wir können Ihr Konto jederzeit ohne Vorankündigung schließen.');
-  await expect(page.locator('.warning')).toContainText('doesn’t look like English');
+test('warns when the text is not in English or German', async ({ page }) => {
+  await analyze(page, 'Nous pouvons fermer votre compte à tout moment et sans préavis.');
+  await expect(page.locator('.warning')).toContainText('doesn’t look like English or German');
 });
 
 test('explains input it cannot check and returns to the field', async ({ page }) => {

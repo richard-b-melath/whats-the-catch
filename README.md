@@ -24,7 +24,8 @@ severity rating, and the page's exact wording for each one.
   another site in a frame can't be read.
 - It can read a page only after you click the icon there (or press Alt+Shift+T). For a
   linked page, Chrome asks you to allow that site, and the access is removed afterwards.
-- It can't read PDFs or Chrome's own pages, and it works on English text.
+- It can't read PDFs or Chrome's own pages, and it works on English and German text. Explanations are in
+  English, and quotes stay in the page's language.
 
 The repository also has a web version, where you paste an agreement or choose a PDF.
 

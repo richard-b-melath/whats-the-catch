@@ -1,5 +1,5 @@
 import { relatedLinks } from '../core/document/kind.ts';
-import { looksEnglish } from '../ingest/language.ts';
+import { languageOf } from '../core/document/language.ts';
 import { CookieCard } from './CookieCard.tsx';
 import { ChevronIcon } from './icons.tsx';
 import type { TermsLink } from './page.ts';
@@ -99,21 +99,21 @@ export function Panel({ tabId }: { tabId: number }) {
 
   if (state.step === 'not-terms') {
     const { page, fromLink } = state;
-    // The rules know only English, so checking this text would wrongly find nothing.
-    const foreign = /^(?!en)[a-z]/i.test(page.language) && !looksEnglish(page.text);
+    // The rules know only these languages, so checking this text would wrongly find nothing.
+    const foreign = /^(?!en|de)[a-z]/i.test(page.language) && !languageOf(page.text);
     return (
       <main className="message">
         {page.banner && !fromLink && <CookieCard banner={page.banner} />}
         <h1>
           {foreign
-            ? 'This page isn’t in English'
+            ? 'I can’t read this language'
             : page.banner && !fromLink
               ? 'Before you accept'
               : 'These aren’t the terms'}
         </h1>
         <p>
           {foreign
-            ? 'I can only check agreements in English. Switch the site to English, or translate the page with Chrome, then click the icon again.'
+            ? 'I can only check agreements in English and German. Switch the site’s language, or translate the page with Chrome, then click the icon again.'
             : page.links.length > 0
               ? `This ${fromLink ? 'linked ' : ''}page doesn’t look like an agreement, but it links to one.`
               : 'Open the terms, privacy or cookie policy you want checked, then click the Terms Analyzer icon there.'}

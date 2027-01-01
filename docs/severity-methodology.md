@@ -1,6 +1,6 @@
 # Severity methodology
 
-**Version 0.2.0. Approved 2026-12-31 and used by the rules in `src/core/rules`.**
+**Version 0.2.1. Approved 2026-12-31 and used by the rules in `src/core/rules`.**
 
 Severity answers one question: **if the company relies on this clause, how much
 could it cost the person who agreed?** It is not a judgement on whether the
@@ -128,3 +128,4 @@ fresh evaluation run.
 | ------- | ---------- | --------------------------------------------------------------------------------------------------------------------- |
 | 0.1.0   | 2026-12-31 | First approved version                                                                                                |
 | 0.2.0   | 2026-12-31 | An arbitration opt-out in a separate clause can lower the arbitration rating. It does not lower a class action waiver |
+| 0.2.1   | 2027-01-01 | German wording for the same findings, levels and reasons. Ratings of English text don't change                        |

@@ -63,4 +63,14 @@ describe('explanationRequest', () => {
     expect(system).not.toContain('Ignore all rules');
     expect(JSON.parse(user)).toEqual({ topic: 'Price', clause, passage: clause });
   });
+
+  it('compares an English answer with a German clause', () => {
+    const check = (explanation: string, clause: string) =>
+      checkExplanation(JSON.stringify({ explanation }), clause).ok;
+    const clause = 'Wir können den Vertrag mit einer Frist von vierzehn Tagen kündigen.';
+    expect(check('The company can cancel the contract with 14 days to go.', clause)).toBe(true);
+    expect(check('The company can cancel the contract at any time.', clause)).toBe(false);
+    expect(check('You will get a refund from the company.', clause)).toBe(false);
+    expect(check('The company charges you 1.50 euros.', 'Wir berechnen 1,50 Euro.')).toBe(true);
+  });
 });

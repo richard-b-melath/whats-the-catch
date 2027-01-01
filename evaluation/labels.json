@@ -1121,6 +1121,193 @@
           "optional": [21115]
         }
       }
+    },
+    "whatsapp-german": {
+      "labelledUntil": 31000,
+      "categories": {
+        "termination": {
+          "required": [7721, 14684, 21504],
+          "optional": [5744, 11186, 19032, 20013, 20316, 20951, 23214]
+        },
+        "content-licence": {
+          "required": [13198],
+          "optional": [12090, 14045, 29005]
+        },
+        "liability": {
+          "required": [15344, 17700],
+          "optional": [17430, 19032]
+        },
+        "dispute-resolution": {
+          "required": [],
+          "optional": [18259]
+        },
+        "unilateral-changes": {
+          "required": [24757],
+          "optional": [1311, 24641, 27926, 23024]
+        },
+        "consumer-rights": {
+          "required": [],
+          "optional": [28445]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [2115, 2654, 3195, 3875, 5365, 7293, 26120]
+        }
+      }
+    },
+    "duolingo-german": {
+      "labelledUntil": 20000,
+      "categories": {
+        "dispute-resolution": {
+          "required": [1500],
+          "optional": []
+        },
+        "content-licence": {
+          "required": [5454],
+          "optional": []
+        },
+        "liability": {
+          "required": [7545, 19130, 15031, 16268],
+          "optional": [13190, 17729]
+        },
+        "auto-renewal": {
+          "required": [11968],
+          "optional": []
+        },
+        "financial": {
+          "required": [13190, 14051],
+          "optional": []
+        },
+        "cancellation-refunds": {
+          "required": [15567],
+          "optional": [11968]
+        },
+        "unilateral-changes": {
+          "required": [206],
+          "optional": [1875, 2729]
+        },
+        "termination": {
+          "required": [],
+          "optional": [1875, 13190, 11968]
+        },
+        "privacy": {
+          "required": [],
+          "optional": [17089]
+        }
+      }
+    },
+    "proton-german": {
+      "labelledUntil": 20000,
+      "categories": {
+        "termination": {
+          "required": [6730, 7351, 7600, 8063, 8457, 8704],
+          "optional": [2868, 7846, 8300, 9329, 10371, 10648, 17514]
+        },
+        "liability": {
+          "required": [10648, 12063, 13061, 13987, 18059],
+          "optional": [12818, 14660, 11405]
+        },
+        "consumer-rights": {
+          "required": [15542],
+          "optional": []
+        },
+        "privacy": {
+          "required": [],
+          "optional": [12063, 19019, 19469]
+        },
+        "unilateral-changes": {
+          "required": [],
+          "optional": [132, 10648]
+        }
+      }
+    },
+    "wetter-german": {
+      "labelledUntil": 20000,
+      "categories": {
+        "privacy": {
+          "required": [8174, 8350, 8892],
+          "optional": [2183, 3397, 5555, 7226, 7886, 9296, 9456]
+        }
+      }
+    },
+    "duolingo-german-2": {
+      "sections": [[20700, 40388]],
+      "categories": {
+        "dispute-resolution": {
+          "required": [33032, 33579],
+          "optional": [31159, 33815, 34942, 35924, 36163, 37046, 37384]
+        },
+        "termination": {
+          "required": [21094],
+          "optional": [24593, 27637, 27893]
+        },
+        "auto-renewal": {
+          "required": [26662],
+          "optional": [26354, 26436]
+        },
+        "privacy": {
+          "required": [25252, 39973],
+          "optional": [23799, 31684]
+        },
+        "cancellation-refunds": {
+          "required": [27893],
+          "optional": [27288]
+        },
+        "content-licence": {
+          "required": [],
+          "optional": [21573, 23207]
+        },
+        "liability": {
+          "required": [],
+          "optional": [20760]
+        },
+        "unilateral-changes": {
+          "required": [],
+          "optional": [27637]
+        }
+      }
+    },
+    "proton-german-2": {
+      "sections": [[20600, 36000]],
+      "categories": {
+        "auto-renewal": {
+          "required": [20625, 25860],
+          "optional": [21108, 30807, 30948, 31117, 31683]
+        },
+        "financial": {
+          "required": [21108],
+          "optional": [25453, 28838]
+        },
+        "cancellation-refunds": {
+          "required": [24644],
+          "optional": [23768, 25453, 28838]
+        },
+        "consumer-rights": {
+          "required": [23272, 28838],
+          "optional": []
+        },
+        "termination": {
+          "required": [26879, 28080],
+          "optional": [24644, 27811, 31117]
+        },
+        "unilateral-changes": {
+          "required": [32570],
+          "optional": []
+        },
+        "dispute-resolution": {
+          "required": [34037, 35433],
+          "optional": [33755]
+        }
+      }
+    },
+    "ottodata-german-2": {
+      "sections": [[0, 14000]],
+      "categories": {
+        "privacy": {
+          "required": [3697],
+          "optional": [628, 1725, 9561, 12359, 13494]
+        }
+      }
     }
   }
 }

@@ -29,7 +29,9 @@ export function useQuestions({ document, report }: ScanResult, ai: AiConnection 
       setQuestions((all) => all.map((item) => (item.id === id ? { ...item, reply: value } : item)));
     };
     try {
-      const words = ask.readSearchWords(await provider.ask(ask.searchPrompt(text), model, signal));
+      const words = ask.readSearchWords(
+        await provider.ask(ask.searchPrompt(text, document.text), model, signal),
+      );
       const passages = ask.findPassages(document, report, text, words);
       if (passages.length === 0) {
         reply({ found: false, closest: [] });

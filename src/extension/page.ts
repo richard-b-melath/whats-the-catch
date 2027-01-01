@@ -87,9 +87,18 @@ function readPage(includeHidden: boolean): PageContent {
     // Links inside drawings have neither text nor a plain address.
     if (!(link instanceof HTMLAnchorElement)) continue;
     const label = link.innerText.replace(/\s+/g, ' ').trim();
-    if (!/\b(?:terms|privacy|cookies?|conditions|agreement|eula)\b/i.test(label)) continue;
+    if (
+      !/\b(?:terms|privacy|cookies?|conditions|agreement|eula|agb)\b|bedingungen\b|\bdatenschutz|\bcookie-/i.test(
+        label,
+      )
+    )
+      continue;
     // "Cookie settings" opens a dialog, not a document.
-    if (label.length > 60 || /\b(?:settings|preferences|choices|manage)\b/i.test(label)) continue;
+    if (
+      label.length > 60 ||
+      /\b(?:settings|preferences|choices|manage)\b|einstellungen\b/i.test(label)
+    )
+      continue;
     const url = link.href.split('#')[0] ?? '';
     if (/^https?:/.test(url) && url !== location.href.split('#')[0]) {
       links.set(url, links.get(url) ?? { text: label, url });

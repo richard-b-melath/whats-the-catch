@@ -1,3 +1,4 @@
+import { languageOf } from '../document/language.ts';
 import { checkExplanation } from '../explain/check.ts';
 import { groupFindings } from '../rules/group.ts';
 import { ruleTitle } from '../rules/rules.ts';
@@ -19,8 +20,8 @@ const WORDS_FORMAT = {
 };
 
 /** People ask in everyday words, so the model suggests the words an agreement would use. */
-export const searchPrompt = (question: string): Prompt => ({
-  system: `A person asks a question about an online agreement. List up to 12 single words that the clause with the answer would probably contain. Include legal synonyms, for example "terminate" for "close" and "refundable" for "money back".
+export const searchPrompt = (question: string, text = ''): Prompt => ({
+  system: `A person asks a question about an online agreement. List up to 12 single words that the clause with the answer would probably contain. Include legal synonyms, for example "terminate" for "close" and "refundable" for "money back".${languageOf(text) === 'de' ? ' The agreement is in German, so list German words, such as "Kündigung" or "Erstattung".' : ''}
 
 Answer as JSON: {"words": ["..."]}`,
   user: JSON.stringify({ question }),
@@ -39,16 +40,16 @@ export function readSearchWords(answer: string): string[] {
 }
 
 const COMMON = new Set(
-  'the and for you your are can they them their this that with what when how does did will not any our who why which from have has was were would could should about into there company service page terms agreement happen happens'.split(
+  'der die das und nicht wir sie ihr ihre ist sind von für mit den dem des ein eine einer auf oder wird werden kann können sich bei nach the and for you your are can they them their this that with what when how does did will not any our who why which from have has was were would could should about into there company service page terms agreement happen happens'.split(
     ' ',
   ),
 );
 
 /** Rough stems, so that "refunds" finds "refundable". */
 const stems = (text: string): string[] =>
-  (text.toLowerCase().match(/[a-z]{3,}/g) ?? [])
+  (text.toLowerCase().match(/[a-zäöüß]{3,}/g) ?? [])
     .filter((word) => !COMMON.has(word))
-    .map((word) => word.replace(/(?:ations?|able|ing|ed|es|s|e)$/, '').slice(0, 8))
+    .map((word) => word.replace(/(?:ations?|able|ing|ungen|ung|ed|en|es|s|e)$/, '').slice(0, 8))
     .filter((stem) => stem.length >= 3);
 
 const MAX_PASSAGES_LENGTH = 7_000;
@@ -149,7 +150,11 @@ export const answerPrompt = (
   passages: readonly SourceSpan[],
   question: string,
 ): Prompt => ({
-  system: ANSWER,
+  system:
+    ANSWER +
+    (languageOf(document.text) === 'de'
+      ? '\n\nThe passages are in German. Copy "quote" in German, exactly as written. Write "answer" in English.'
+      : ''),
   user: JSON.stringify({
     passages: passageText(document, passages),
     known: relatedFindings(report, question).flatMap(({ findings: [main] }) =>
